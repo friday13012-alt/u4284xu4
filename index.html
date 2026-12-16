@@ -1404,6 +1404,18 @@ function getFilteredCatSpots(){
     return matchCat&&matchCity;
   });
 }
+function setYtMapVisible(visible){
+  const card=document.getElementById('yt-sticky-map-card');
+  const btn=document.getElementById('yt-toggle-map-btn');
+  const scrollBox=document.getElementById('yt-table-scroll');
+  if(!card||!btn)return;
+  card.classList.toggle('map-hidden',!visible);
+  if(scrollBox)scrollBox.classList.toggle('map-collapsed',!visible);
+  btn.textContent=visible?'🙈 隱藏地圖':'🗺️ 開啟地圖';
+  btn.setAttribute('aria-expanded',visible?'true':'false');
+  state.ytMapVisible=visible;
+  save();
+}
 function renderYtCatTabs(){
   const bar=document.getElementById('yt-cat-tabs');
   if(!bar)return;
@@ -1421,19 +1433,7 @@ function renderYtCatTabs(){
       activeSpotIndex=null;
       const sel=document.getElementById('yt-cat-filter');
       if(sel)sel.value=c.key;
-      function setYtMapVisible(visible){
-  const card=document.getElementById('yt-sticky-map-card');
-  const btn=document.getElementById('yt-toggle-map-btn');
-  const scrollBox=document.getElementById('yt-table-scroll');
-  if(!card||!btn)return;
-  card.classList.toggle('map-hidden',!visible);
-  if(scrollBox)scrollBox.classList.toggle('map-collapsed',!visible);
-  btn.textContent=visible?'🙈 隱藏地圖':'🗺️ 開啟地圖';
-  btn.setAttribute('aria-expanded',visible?'true':'false');
-  state.ytMapVisible=visible;
-  save();
-}
-document.getElementById('yt-toggle-map-btn').addEventListener('click',()=>{
+      document.getElementById('yt-toggle-map-btn').addEventListener('click',()=>{
   const nextVisible=(state.ytMapVisible===false);
   setYtMapVisible(nextVisible);
 });
