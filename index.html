@@ -91,7 +91,7 @@ details:not([open])>.card-head-toggle::after{content:'▾';color:var(--muted)}
   .day-atlas-head-wrap h2{font-size:19px}
   .day-atlas-btn{padding:3px 9px;font-size:12px}
 }
-</style></head><body><div class="shell"><aside class="side"><div class="brand">🇮🇹 義大利蜜月<br>TRAVEL BOOK</div><small>2027.04.22 – 05.05 (v1.8.2-beta_2)</small><nav class="nav" id="nav"></nav></aside><main class="content"><section class="page active" id="page-home"><div class="hero"><div class="eyebrow">Your Italy Honeymoon</div><h1>14天13晚・義大利旅遊書</h1><p>米蘭快閃 → 威尼斯 → 佛羅倫斯（含比薩斜塔） → Sorrento → 羅馬</p><span class="pill">米進羅出・直飛</span> <span class="pill">4個住宿據點</span> <span class="pill">4/30 大眾運輸為主・Vespa 現地選配</span></div><div class="card"><h2>✈️ 已確認航班資訊</h2><div class="grid"><div class="mini"><b>🛫 去程（直飛・14.6h）</b>04/21 23:15 出發<br>04/22 07:50 抵達米蘭 MXP</div><div class="mini"><b>🛬 回程（直飛・12.5h）</b>05/05 11:15 羅馬 FCO 起飛<br>05/06 05:40 抵達</div></div></div><div class="card"><h2>🗺️ 義大利蜜月路線總覽地圖</h2><p class="muted" style="margin-top:-6px">標示本次行程規劃造訪的城市與主要據點（米蘭 → 威尼斯 → 佛羅倫斯 → 比薩 → 拿坡里／龐貝 → Sorrento／阿瑪菲海岸 → 羅馬）</p><div style="display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:16px;align-items:start" class="italy-map-grid"><div style="background:#eef5f2;border:1px solid #d5e2dd;border-radius:14px;padding:12px;text-align:center"><svg viewBox="0 0 380 482" style="width:100%;max-width:360px;height:auto;display:block;margin:auto" role="img" aria-label="義大利蜜月城市與景點階層路線圖（精緻手繪製圖風）">
+</style></head><body><div class="shell"><aside class="side"><div class="brand">🇮🇹 義大利蜜月<br>TRAVEL BOOK</div><small>2027.04.22 – 05.05 (v1.8.2)</small><nav class="nav" id="nav"></nav></aside><main class="content"><section class="page active" id="page-home"><div class="hero"><div class="eyebrow">Your Italy Honeymoon</div><h1>14天13晚・義大利旅遊書</h1><p>米蘭快閃 → 威尼斯 → 佛羅倫斯（含比薩斜塔） → Sorrento → 羅馬</p><span class="pill">米進羅出・直飛</span> <span class="pill">4個住宿據點</span> <span class="pill">4/30 大眾運輸為主・Vespa 現地選配</span></div><div class="card"><h2>✈️ 已確認航班資訊</h2><div class="grid"><div class="mini"><b>🛫 去程（直飛・14.6h）</b>04/21 23:15 出發<br>04/22 07:50 抵達米蘭 MXP</div><div class="mini"><b>🛬 回程（直飛・12.5h）</b>05/05 11:15 羅馬 FCO 起飛<br>05/06 05:40 抵達</div></div></div><div class="card"><h2>🗺️ 義大利蜜月路線總覽地圖</h2><p class="muted" style="margin-top:-6px">標示本次行程規劃造訪的城市與主要據點（米蘭 → 威尼斯 → 佛羅倫斯 → 比薩 → 拿坡里／龐貝 → Sorrento／阿瑪菲海岸 → 羅馬）</p><div style="display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:16px;align-items:start" class="italy-map-grid"><div style="background:#eef5f2;border:1px solid #d5e2dd;border-radius:14px;padding:12px;text-align:center"><svg viewBox="0 0 380 482" style="width:100%;max-width:360px;height:auto;display:block;margin:auto" role="img" aria-label="義大利蜜月城市與景點階層路線圖（精緻手繪製圖風）">
 <defs>
   <linearGradient id="seaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#e3eef2"/>
@@ -1269,6 +1269,16 @@ const removedAttractions=[
 
 const changelog=[
   {
+    "version": "v1.8.2",
+    "date": "2026-12-17",
+    "summary": "正式進版 v1.8.2：由 v1.8.2-beta_2 升版為正式版（影片時間格式由 Google 試算表直接處理）",
+    "details": [
+      "直接由 v1.8.2-beta_2 升版為正式版 v1.8.2，保留統一每日行程區塊階級與收合開關、新增「🏨 住宿資訊」卡片與威尼斯 Airbnb 住宿資料、支援 Google 試算表「住宿」分頁同步，以及當日經過地圖集總表「預設／全選／自訂」分類篩選按鈕。",
+      "影片時間欄位格式問題已由 Google 試算表端直接解決，HTML 旅遊書本體維持既有機制不另行修改。",
+      "更新全站版本標示與 KML 匯出檔名為 v1.8.2。"
+    ]
+  },
+  {
     "version": "v1.8.2-beta_2",
     "date": "2026-12-17",
     "summary": "當日經過地圖集總表新增「預設／全選／自訂」分類篩選按鈕",
@@ -1300,15 +1310,15 @@ const changelog=[
     ]
   },
   {
-  "version": "v1.8",
-  "date": "2026-12-17",
-  "summary": "正式進版 v1.8：同步最新共享景點牆資料庫（58 筆、新增交通站點與優先度標記），並於總表與每日地圖集最後面加上「優先等級」欄位",
-  "details": [
-    "正式由 1.8BETA 進版為 v1.8，更新全站版本標示與 KML 匯出檔名。",
-    "從共享景點牆資料庫同步最新 58 筆地點（含米蘭中央車站、威尼斯聖露西亞車站、佛羅倫斯新聖母瑪利亞車站、蘇連多車站、拿坡里、羅馬特米尼車站等交通站點與美食／景點／購物項目）。",
-    "在「影片地點總表」與每日行程「當日經過地圖集總表」最後面加上獨立「優先等級」欄位與篩選選單，支援「必去」、「想去」、「備選」、「避雷」標籤顯示。"
-  ]
-},
+    "version": "v1.8",
+    "date": "2026-12-17",
+    "summary": "正式進版 v1.8：同步最新共享景點牆資料庫（58 筆、新增交通站點與優先度標記），並於總表與每日地圖集最後面加上「優先等級」欄位",
+    "details": [
+      "正式由 1.8BETA 進版為 v1.8，更新全站版本標示與 KML 匯出檔名。",
+      "從共享景點牆資料庫同步最新 58 筆地點（含米蘭中央車站、威尼斯聖露西亞車站、佛羅倫斯新聖母瑪利亞車站、蘇連多車站、拿坡里、羅馬特米尼車站等交通站點與美食／景點／購物項目）。",
+      "在「影片地點總表」與每日行程「當日經過地圖集總表」最後面加上獨立「優先等級」欄位與篩選選單，支援「必去」、「想去」、「備選」、「避雷」標籤顯示。"
+    ]
+  },
   {
     "version": "v1.80-beta",
     "date": "2026-12-16",
@@ -2317,7 +2327,7 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
   const blob=new Blob([kmlContent],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download=`italy_honeymoon_2027_map_${citySlug}_${catSlug}_v1.8.2-beta.kml`;
+  a.download=`italy_honeymoon_2027_map_${citySlug}_${catSlug}_v1.8.2.kml`;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
