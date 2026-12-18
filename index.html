@@ -2518,14 +2518,21 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
     "拿坡里":[14.2681,40.8518]
   };
 
+  const skippedNoCoord=[];
+  const skippedFlag=[];
   const groups=new Map();
   list.forEach(sp=>{
+    if(String(sp.kmlExport||'').toUpperCase()==='N'){
+      skippedFlag.push(sp.name);
+      return;
+    }
     const cat=(sp.category||'景點').trim()||'景點';
     if(!groups.has(cat))groups.set(cat,[]);
     groups.get(cat).push(sp);
   });
 
   const foldersXml=[];
+  let exportedCount=0;
   groups.forEach((items,cat)=>{
     const placemarks=items.map(sp=>{
       const sec=parseSecondsInput(sp.seconds);
@@ -2535,16 +2542,16 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
       const q=sp.query||(sp.name+(cityLabel?' '+cityLabel:''));
       const cleanSummary=String(sp.summary||'').replace(/\*\*/g,'');
       const qNorm=normKey(q);
-      let stationCity=cityLabel;
-      if(cat==='交通'){
-        if(/venezia|santa lucia|威尼斯/i.test(q+' '+sp.name))stationCity='威尼斯';
-        else if(/firenze|novella|佛羅倫斯/i.test(q+' '+sp.name))stationCity='佛羅倫斯';
-        else if(/milano|米蘭/i.test(q+' '+sp.name))stationCity='米蘭';
-        else if(/sorrento|蘇連多/i.test(q+' '+sp.name))stationCity='Sorrento';
-        else if(/napoli|拿坡里/i.test(q+' '+sp.name))stationCity='拿坡里';
-        else if(/roma|giolitti|termini|羅馬/i.test(q+' '+sp.name))stationCity='羅馬';
+      // KML 座標順序必須是 [經度 lng, 緯度 lat]
+      const sheetPt=(typeof sp.lat==='number'&&typeof sp.lng==='number'&&!isNaN(sp.lat)&&!isNaN(sp.lng))
+        ?[sp.lng,sp.lat]
+        :null;
+      const pt=sheetPt||coordsLookup[sp.name]||normCoordsMap.get(normKey(sp.name))||queryCoordsLookup[qNorm]||null;
+      if(!pt){
+        skippedNoCoord.push(sp.name);
+        return '';
       }
-      const pt=coordsLookup[sp.name]||normCoordsMap.get(normKey(sp.name))||queryCoordsLookup[qNorm]||cityFallback[stationCity]||cityFallback[cityLabel]||[12.4964,41.9028];
+      exportedCount++;
       const descLines=[
         cityLabel?'城市：'+cityLabel:'',
         sp.priority?'優先度：'+sp.priority:'',
@@ -2575,12 +2582,14 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
         '        </Point>',
         '      </Placemark>'
       ].join('\n');
-    }).join('\n');
+    }).filter(Boolean).join('\n');
 
+    if(!placemarks)return;
+    const catCount=(placemarks.match(/<Placemark>/g)||[]).length;
     foldersXml.push([
       '    <Folder>',
       `      <name>${xmlEsc('【'+cat+'】')}</name>`,
-      `      <description>${xmlEsc(cat+'分類地點（共 '+items.length+' 處）')}</description>`,
+      `      <description>${xmlEsc(cat+'分類地點（共 '+catCount+' 處）')}</description>`,
       placemarks,
       '    </Folder>'
     ].join('\n'));
@@ -2593,7 +2602,7 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
     '<kml xmlns="http://www.opengis.net/kml/2.2">',
     '  <Document>',
     `    <name>${xmlEsc('2027 義大利蜜月｜地圖集（'+citySlug+'・'+catSlug+'）')}</name>`,
-    `    <description>${xmlEsc('依分類建立獨立圖層（Folder）與分類 Pin 樣式（共 '+list.length+' 處），可直接匯入 Google 我的地圖（My Maps）。')}</description>`,
+    `    <description>${xmlEsc('依分類建立獨立圖層（Folder）與分類 Pin 樣式（共 '+exportedCount+' 處），可直接匯入 Google 我的地圖（My Maps）。')}</description>`,
     stylesXml,
     foldersXml.join('\n'),
     '  </Document>',
@@ -2603,9 +2612,16 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
   const blob=new Blob([kmlContent],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download=`italy_honeymoon_2027_map_${citySlug}_${catSlug}_v1.8.4-syncfix.kml`;
+  a.download=`italy_honeymoon_2027_map_${citySlug}_${catSlug}_v1.8.4-syncfix_3.kml`;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  if(skippedNoCoord.length||skippedFlag.length){
+    alert(
+      `已匯出 ${exportedCount} 處地點。\n` +
+      (skippedFlag.length?`・略過（KML匯出=N）：${skippedFlag.length} 筆\n`:'') +
+      (skippedNoCoord.length?`・缺座標未匯出：${skippedNoCoord.length} 筆\n${skippedNoCoord.slice(0,10).join('、')}`:'')
+    );
+  }
 });
 
 document.getElementById('yt-export-all').addEventListener('click',()=>{
@@ -3109,7 +3125,30 @@ async function syncFromGoogleSheet(manual=false){
     const iCity=col('城市'),iCat=col('分類'),iName=col('名稱'),iSum=col('影片介紹摘要'),
           iQuery=col('Google 地圖搜尋關鍵字'),iYtber=col('YTber'),iTime=col('影片時間點'),
           iPrio=(col('想去程度／優先度')>=0?col('想去程度／優先度'):(col('優先度')>=0?col('優先度'):col('優先等級'))),iDate=col('排入日期'),iNote=col('共同備註'),
-          iDirectUrl=findUrlCol();
+          iDirectUrl=findUrlCol(),
+          iLatLng=col('經緯度'),
+          iLat=col('緯度'),
+          iLng=col('經度'),
+          iKmlExport=col('KML匯出');
+
+    const parseLatLng=(rawLatLng, rawLat, rawLng)=>{
+      const s=String(rawLatLng||'').trim();
+      if(s){
+        const m=s.match(/(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)/);
+        if(m){
+          const lat=parseFloat(m[1]), lng=parseFloat(m[2]);
+          if(!isNaN(lat)&&!isNaN(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180){
+            return {lat,lng};
+          }
+        }
+      }
+      const lat=parseFloat(String(rawLat||'').trim());
+      const lng=parseFloat(String(rawLng||'').trim());
+      if(!isNaN(lat)&&!isNaN(lng)&&lat>=-90&&lat<=90&&lng>=-180&&lng<=180){
+        return {lat,lng};
+      }
+      return {lat:null,lng:null};
+    };
 
     // Build lookup of known default videoUrls by name as fallback when sheet has no direct URL column value
     const knownVideoMap=new Map();
@@ -3137,10 +3176,19 @@ async function syncFromGoogleSheet(manual=false){
       const rowAnyUrl=extractYtUrl(line.join(' '));
       const videoUrl=directColUrl||rowAnyUrl||knownVideoMap.get(name)||'';
 
+      const ll=parseLatLng(
+        iLatLng>=0?line[iLatLng]:'',
+        iLat>=0?line[iLat]:'',
+        iLng>=0?line[iLng]:''
+      );
+      const kmlExportRaw=iKmlExport>=0?String(line[iKmlExport]||'').trim().toUpperCase():'';
+
       parsed.push({
         name,city,category,query,videoUrl,ytber,
         seconds:sec,timeLabel,summary,
-        priority,plannedDate,sharedNote
+        priority,plannedDate,sharedNote,
+        lat:ll.lat,lng:ll.lng,
+        kmlExport:kmlExportRaw
       });
     }
     if(!parsed.length)throw new Error('試算表無有效資料列');
