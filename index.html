@@ -1306,7 +1306,7 @@ const changelog=[
     "details": [
       "擴充 KML 匯出座標對照（coordsLookup、queryCoordsLookup 與正規化比對）及交通站點城市防呆，修正佛羅倫斯美食、拿坡里與車站定位錯位。",
       "景點牆分類、城市與優先等級篩選改為可多選的點擊展開下拉選單，並與地圖分頁及路線連結連動。",
-      "同步 Google 試算表最新分類（景點、餐廳、點心、購物、交通、其他）與 KML 獨立圖釘樣式，並整合優先等級順序（必去、想去、備選、普通、避雷、未指定）與動態補齊。"
+      "同步 Google 試算表最新分類（景點、餐廳、點心、購物、交通、其他）與優先等級順序（必去、想去、備選、普通、避雷、未指定）；KML 匯出保留 6 組分類圖標，顏色改為預設黑色、僅「必去」為紅色。"
     ]
   },
   {
@@ -2354,33 +2354,66 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
     .replace(/"/g,'&quot;')
     .replace(/'/g,'&apos;');
 
-  // KML colors are AABBGGRR hex
-  const styleDefs=[
-    {id:'style-sight',   color:'ff8b6a0d', icon:'https://maps.google.com/mapfiles/kml/paddle/blu-circle.png'},
-    {id:'style-food',    color:'ff1f5cd9', icon:'https://maps.google.com/mapfiles/kml/paddle/red-circle.png'},
-    {id:'style-dessert', color:'ff16b8f3', icon:'https://maps.google.com/mapfiles/kml/paddle/ylw-circle.png'},
-    {id:'style-shop',    color:'ff8f2c8e', icon:'https://maps.google.com/mapfiles/kml/paddle/purple-circle.png'},
-    {id:'style-other',   color:'ff5c6628', icon:'https://maps.google.com/mapfiles/kml/paddle/grn-circle.png'}
+  // My Maps compatible 6-category StyleMap icons with priority-based color (default black, 必去 red)
+  const iconHref='https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png';
+  const catIconIds={
+    '景點':'icon-1899',
+    '餐廳':'icon-1577',
+    '美食':'icon-1577',
+    '點心':'icon-1567',
+    '購物':'icon-1684',
+    '交通':'icon-1716',
+    '其他':'icon-1576'
+  };
+  const styleMapDefs=[
+    {id:'icon-1899-000000-nodesc', color:'ff000000', hotspot:true},
+    {id:'icon-1899-DB4436-nodesc', color:'ff3644db', hotspot:true},
+    {id:'icon-1577-000000-nodesc', color:'ff000000', hotspot:false},
+    {id:'icon-1577-DB4436-nodesc', color:'ff3644db', hotspot:false},
+    {id:'icon-1567-000000-nodesc', color:'ff000000', hotspot:false},
+    {id:'icon-1567-DB4436-nodesc', color:'ff3644db', hotspot:false},
+    {id:'icon-1684-000000-nodesc', color:'ff000000', hotspot:false},
+    {id:'icon-1684-DB4436-nodesc', color:'ff3644db', hotspot:false},
+    {id:'icon-1716-000000-nodesc', color:'ff000000', hotspot:false},
+    {id:'icon-1716-DB4436-nodesc', color:'ff3644db', hotspot:false},
+    {id:'icon-1576-000000-nodesc', color:'ff000000', hotspot:false},
+    {id:'icon-1576-DB4436-nodesc', color:'ff3644db', hotspot:false}
   ];
-  const getStyleId=(cat)=>{
-    if(cat==='景點')return '#style-sight';
-    if(cat==='餐廳'||cat==='美食')return '#style-food';
-    if(cat==='點心')return '#style-dessert';
-    if(cat==='購物')return '#style-shop';
-    if(cat==='交通'||cat==='其他')return '#style-other';
-    return '#style-other';
+  const getStyleId=(sp, cat)=>{
+    const c=cat||(sp&&sp.category)||'其他';
+    const prefix=catIconIds[c]||'icon-1576';
+    const prio=String((sp&&sp.priority)||'').trim();
+    const hex=prio==='必去'?'DB4436':'000000';
+    return `#${prefix}-${hex}-nodesc`;
   };
 
-  const stylesXml=styleDefs.map(st=>[
-    `    <Style id="${st.id}">`,
-    '      <IconStyle>',
-    `        <color>${st.color}</color>`,
-    '        <scale>1.1</scale>',
-    `        <Icon><href>${st.icon}</href></Icon>`,
-    '      </IconStyle>',
-    '      <LabelStyle><scale>0.95</scale></LabelStyle>',
-    '    </Style>'
-  ].join('\n')).join('\n');
+  const stylesXml=styleMapDefs.map(st=>{
+    const hs=st.hotspot?'\n        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>':'';
+    return [
+      `    <Style id="${st.id}-normal">`,
+      '      <IconStyle>',
+      `        <color>${st.color}</color>`,
+      '        <scale>1</scale>',
+      `        <Icon><href>${iconHref}</href></Icon>${hs}`,
+      '      </IconStyle>',
+      '      <LabelStyle><scale>0</scale></LabelStyle>',
+      '      <BalloonStyle><text><![CDATA[<h3>$[name]</h3>]]></text></BalloonStyle>',
+      '    </Style>',
+      `    <Style id="${st.id}-highlight">`,
+      '      <IconStyle>',
+      `        <color>${st.color}</color>`,
+      '        <scale>1</scale>',
+      `        <Icon><href>${iconHref}</href></Icon>${hs}`,
+      '      </IconStyle>',
+      '      <LabelStyle><scale>1</scale></LabelStyle>',
+      '      <BalloonStyle><text><![CDATA[<h3>$[name]</h3>]]></text></BalloonStyle>',
+      '    </Style>',
+      `    <StyleMap id="${st.id}">`,
+      `      <Pair><key>normal</key><styleUrl>#${st.id}-normal</styleUrl></Pair>`,
+      `      <Pair><key>highlight</key><styleUrl>#${st.id}-highlight</styleUrl></Pair>`,
+      '    </StyleMap>'
+    ].join('\n');
+  }).join('\n');
 
   const coordsLookup={
     "L’Antico Trippaio":[11.2535,43.7676],
@@ -2514,6 +2547,7 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
       const pt=coordsLookup[sp.name]||normCoordsMap.get(normKey(sp.name))||queryCoordsLookup[qNorm]||cityFallback[stationCity]||cityFallback[cityLabel]||[12.4964,41.9028];
       const descLines=[
         cityLabel?'城市：'+cityLabel:'',
+        sp.priority?'優先度：'+sp.priority:'',
         '分類：'+cat,
         sp.ytber?'YTber：'+sp.ytber:'',
         tLabel?'影片時間點：'+tLabel:'',
@@ -2525,11 +2559,12 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
       return [
         '      <Placemark>',
         `        <name>${xmlEsc(sp.name||'')}</name>`,
-        `        <styleUrl>${getStyleId(cat)}</styleUrl>`,
+        `        <styleUrl>${getStyleId(sp, cat)}</styleUrl>`,
         `        <description>${xmlEsc(descLines)}</description>`,
         '        <ExtendedData>',
         `          <Data name="city"><value>${xmlEsc(cityLabel)}</value></Data>`,
         `          <Data name="category"><value>${xmlEsc(cat)}</value></Data>`,
+`          <Data name="priority"><value>${xmlEsc(sp.priority||'')}</value></Data>`,
         `          <Data name="ytber"><value>${xmlEsc(sp.ytber||'')}</value></Data>`,
         `          <Data name="time_label"><value>${xmlEsc(tLabel)}</value></Data>`,
         `          <Data name="youtube_url"><value>${xmlEsc(ytUrl)}</value></Data>`,
