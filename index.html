@@ -2603,7 +2603,7 @@ document.getElementById('yt-export-kml').addEventListener('click',()=>{
   const blob=new Blob([kmlContent],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download=`italy_honeymoon_2027_map_${citySlug}_${catSlug}_v1.8.4.kml`;
+  a.download=`italy_honeymoon_2027_map_${citySlug}_${catSlug}_v1.8.4-syncfix.kml`;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 });
@@ -3108,7 +3108,7 @@ async function syncFromGoogleSheet(manual=false){
     };
     const iCity=col('城市'),iCat=col('分類'),iName=col('名稱'),iSum=col('影片介紹摘要'),
           iQuery=col('Google 地圖搜尋關鍵字'),iYtber=col('YTber'),iTime=col('影片時間點'),
-          iPrio=col('想去程度／優先度'),iDate=col('排入日期'),iNote=col('共同備註'),
+          iPrio=(col('想去程度／優先度')>=0?col('想去程度／優先度'):(col('優先度')>=0?col('優先度'):col('優先等級'))),iDate=col('排入日期'),iNote=col('共同備註'),
           iDirectUrl=findUrlCol();
 
     // Build lookup of known default videoUrls by name as fallback when sheet has no direct URL column value
