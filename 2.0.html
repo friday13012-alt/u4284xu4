@@ -20,6 +20,18 @@ details{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 label.ck{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}label.ck input{margin-top:5px;width:18px;height:18px;accent-color:var(--acc)}label.ck.d span{color:var(--mut);text-decoration:line-through}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
 nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 0 8px;font:inherit;font-size:12px;cursor:pointer}nav button b{display:block;font-size:20px;line-height:1.2;font-weight:400}nav button.on{color:var(--acc);font-weight:700}
+html{overscroll-behavior-y:contain}
+.lnk{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;font-weight:700;cursor:pointer;color:var(--ink)}
+.daybtn{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:8;border:0;border-radius:999px;background:var(--acc);color:#fff;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.daymenu{position:fixed;right:16px;bottom:calc(128px + env(safe-area-inset-bottom,0px));z-index:8;width:min(290px,82vw);max-height:55vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.daymenu[hidden]{display:none}
+.dayopt{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:11px 12px;border-radius:10px;font:inherit;font-size:15px;cursor:pointer}.dayopt.on{background:var(--soft);font-weight:700}.dayopt.now:after{content:' ·今天';color:var(--acc)}
+.fr{display:flex;gap:8px;margin:2px 0 10px}.sel{flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;margin-left:-70px;width:140px;text-align:center;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;opacity:0;z-index:20;pointer-events:none}
+html{scroll-behavior:auto}
+.srcs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -4px 0;padding:2px 4px 8px;-webkit-overflow-scrolling:touch}
+.src{flex:0 0 86%;scroll-snap-align:start;background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0}
+.srcs.one .src{flex-basis:100%}.src p{margin:6px 0 0;overflow-wrap:anywhere}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
 @media print{nav{display:none}details{break-inside:avoid}}
 </style></head><body><div id="app"></div>
 <nav id="tabs"></nav>
@@ -1387,7 +1399,8 @@ function normalizeSpotsList(list){
   });
   return out;
 }
-const NEWLOG=[{version:"v2.0.0-beta-1",date:"2026-12-19",summary:"全新介面重製（階段一）：底部分頁、「今天」首頁、資料與介面分離",details:["全新視覺與底部四分頁：今天／行程／景點／工具，支援深色模式。","「今天」首頁：旅途中顯示當日行程與下一天預覽，行前顯示倒數、待辦進度與預訂提醒。","行程、搶票表、待辦、Open Items 資料與介面分離（資料集中於檔案最上方，下階段搬到試算表）。","景點頁：搜尋、城市篩選、影片時間點與地圖按鈕，仍從 Google 試算表同步。","工具頁：待辦（沿用舊勾選）、搶票表、Open Items、備份匯出／匯入、更改紀錄。","舊版的「實用 APP」頁與手繪路線圖暫未移植。"]}];
+const NEWLOG=[{version:"v2.0.0-beta-4",date:"2026-12-20",summary:"景點牆：同一地點合併成一張卡片、改顯示 YouTuber 名稱",details:["同名（同城市）的地點合併為一張卡片；試算表資料不變，合併只發生在網頁顯示。","每位 YouTuber 的介紹各佔一格，卡片內可左右滑動；影片按鈕改顯示 YouTuber 名稱，不再顯示時間（連結仍會跳到對應時間點）。","搜尋範圍加入 YouTuber 名稱與各則介紹；優先度合併時取最高者；計數改為「個地點」。"]},{version:"v2.0.0-beta-3",date:"2026-12-20",summary:"配合試算表影片欄位整併",details:["景點同步改讀「影片連結」（純 YouTube 網址）搭配「影片時間點」（分:秒），播放連結由網頁自行加上時間；修正之前誤抓「YouTube 時間軸連結」欄的問題。","試算表端：影片時間點改為純文字、影片連結只放網址、新增自動產生的「▶ 觀看片段」按鈕欄。"]},{version:"v2.0.0-beta-2",date:"2026-12-19",summary:"單手操作優化：浮動日期選單、當日景點連結、景點篩選與下拉同步",details:["行程頁移除頂部日期列，改為右下角浮動日期按鈕，點開下拉選單選擇日期。","每日行程在「小提醒」上方新增「當日經過城市的景點」連結，點擊跳到景點頁並自動篩選當日城市（城市對照 DAYC 可自行調整）。","景點頁：城市可複選，新增分類與優先度篩選。","景點頁下拉即同步 Google 試算表（移除同步按鈕），開啟頁面時也會自動同步一次。"]},{version:"v2.0.0-beta-1",date:"2026-12-19",summary:"全新介面重製（階段一）：底部分頁、「今天」首頁、資料與介面分離",details:["全新視覺與底部四分頁：今天／行程／景點／工具，支援深色模式。","「今天」首頁：旅途中顯示當日行程與下一天預覽，行前顯示倒數、待辦進度與預訂提醒。","行程、搶票表、待辦、Open Items 資料與介面分離（資料集中於檔案最上方，下階段搬到試算表）。","景點頁：搜尋、城市篩選、影片時間點與地圖按鈕，仍從 Google 試算表同步。","工具頁：待辦（沿用舊勾選）、搶票表、Open Items、備份匯出／匯入、更改紀錄。","舊版的「實用 APP」頁與手繪路線圖暫未移植。"]}];
+const DAYC={'4/22':['米蘭','威尼斯'],'4/23':['威尼斯'],'4/24':['威尼斯'],'4/25':['佛羅倫斯','威尼斯'],'4/26':['佛羅倫斯'],'4/27':['佛羅倫斯'],'4/28':['拿坡里','蘇連多'],'4/29':['拿坡里','蘇連多'],'4/30':['蘇連多'],'5/1':['羅馬'],'5/2':['羅馬'],'5/3':['羅馬'],'5/4':['羅馬'],'5/5':['羅馬']};
 const $=s=>document.querySelector(s);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function A(h,x,c){const a=el('a','btn'+(c?' '+c:''),x);a.href=h;a.target='_blank';a.rel='noopener';return a}
@@ -1405,6 +1418,7 @@ function dayCard(d,full){
   if(d.note)c.append(el('p','mut','📝 '+d.note));
   if(d.planB)c.append(el('p','','🅱️ Plan B：'+d.planB));
   const row=el('div','row');row.append(A(routeUrl(d),'🧭 全日路線','p'));(d.places||[]).slice(0,full?9:3).forEach(p=>row.append(A(mapQ(p),'📍 '+p.split(/[,（(]/)[0].slice(0,18))));c.append(row);
+  const dc=DAYC[d.date]||[];if(dc.length){const k=el('a','lnk','🍝 當日經過城市的景點：'+dc.join('、')+' →');k.onclick=()=>{spotCities=new Set(dc);spotCat='全部';spotPri='全部';spotQ='';go('spots')};c.append(k)}
   if((d.tips||[]).length){const t=el('details');t.append(el('summary','','💡 小提醒（'+d.tips.length+'）'));d.tips.forEach(x=>t.append(el('p','mut',x)));c.append(t)}
   return c}
 function viewToday(r){
@@ -1420,19 +1434,29 @@ function viewToday(r){
   r.append(el('h2','','第一天預覽'),dayCard(trip[0],false))}
 let curDay=Math.max(0,todayIdx());
 function viewTrip(r){
-  const ch=el('div','chips'),ti=todayIdx();
-  trip.forEach((d,i)=>{const b=el('button','chip'+(i===curDay?' on':'')+(i===ti?' now':''),d.date+' '+(d.navTitle||d.title.split(/[（(]/)[0].slice(0,9)));b.onclick=()=>{curDay=i;render()};ch.append(b)});
-  r.append(ch,dayCard(trip[curDay],true));
-  setTimeout(()=>{const o=ch.querySelector('.on');if(o)ch.scrollLeft=o.offsetLeft-16},0)}
-const SPK='italy-v2-spots';let spots,spotCity='全部',spotQ='',syncMsg='';
+  r.append(dayCard(trip[curDay],true));r.style.paddingBottom='56px';
+  const b=el('button','daybtn',trip[curDay].date+'（'+trip[curDay].weekday+'）▾');b.id='daybtn';const m=el('div','daymenu');m.id='daymenu';m.hidden=true;
+  trip.forEach((d,i)=>{const o=el('button','dayopt'+(i===curDay?' on':'')+(i===todayIdx()?' now':''),d.date+'（'+d.weekday+'）'+(d.navTitle||d.title.split(/[（(]/)[0].slice(0,9)));o.onclick=()=>{curDay=i;scrollTo(0,0);render()};m.append(o)});
+  b.onclick=()=>{m.hidden=!m.hidden;if(!m.hidden){const on=m.querySelector('.on');if(on)m.scrollTop=on.offsetTop-80}};r.append(b,m)}
+document.addEventListener('click',e=>{const m=$('#daymenu');if(m&&!m.hidden&&!e.target.closest('#daymenu,#daybtn'))m.hidden=true});
+const SPK='italy-v2-spots';let spots,spotCities=new Set(),spotCat='全部',spotPri='全部',spotQ='',syncMsg='';
 try{spots=JSON.parse(localStorage.getItem(SPK))}catch(e){}
 if(!Array.isArray(spots)||!spots.length)spots=defaultYtSpots;spots=normalizeSpotsList(spots);
-const vurl=s=>s.videoUrl?s.videoUrl+(s.videoUrl.includes('?')?'&':'?')+'t='+(s.seconds||0)+'s':'';
+const PRK=['必去','想去','備選','普通','避雷'],prk=p=>{const i=PRK.indexOf(p);return i<0?9:i};
+const nameKey=s=>String(s.name||'').toLowerCase().replace(/[\s\u3000'’"“”()（）\-–—·.,，、&]/g,'');
+function groupSpots(list){const m=new Map();
+  list.forEach(s=>{if(!s||!s.name)return;const key=(s.city||'')+'|'+nameKey(s);let g=m.get(key);
+    if(!g){g={name:s.name.trim(),city:s.city||'',category:s.category||'',priority:s.priority||'',query:s.query||'',srcs:[]};m.set(key,g)}
+    else{if(!g.category)g.category=s.category||'';if(!g.query)g.query=s.query||'';if(s.priority&&(!g.priority||prk(s.priority)<prk(g.priority)))g.priority=s.priority}
+    const x={by:(s.ytber||'').trim(),url:vurl(s),sum:(s.summary||'').trim()};
+    if((x.by||x.url||x.sum)&&!g.srcs.some(y=>y.by===x.by&&y.url===x.url&&y.sum===x.sum))g.srcs.push(x)});
+  return [...m.values()]}
+const vurl=s=>{if(!s.videoUrl)return '';const u=s.videoUrl.replace(/[&?]t=\d+s?/,'');return s.seconds>0?u+(u.includes('?')?'&':'?')+'t='+s.seconds+'s':u};
 async function sync(){syncMsg='⏳ 同步試算表中…';render();
   try{const res=await fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes('?')?'&':'?')+'_ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
     const rows=parseCsvRows(await res.text()),hi=rows.findIndex(r=>r.some(c=>c.trim()==='名稱')&&r.some(c=>c.trim()==='城市'));if(hi<0)throw new Error('找不到表頭');
     const hd=rows[hi].map(c=>c.trim()),ix=l=>hd.findIndex(h=>h===l),ixp=(...a)=>{for(const l of a){const k=ix(l);if(k>=0)return k}return -1},
-    iU=hd.findIndex(h=>/(純網址|影片網址|youtube.*(網址|連結)|影片連結)/i.test(h)),iN=ix('名稱'),iC=ix('城市'),iK=ix('分類'),iS=ix('影片介紹摘要'),iQ=ix('Google 地圖搜尋關鍵字'),iT=ix('影片時間點'),iP=ixp('想去程度／優先度','優先度','優先等級'),iY=ix('YTber'),
+    iU=ix('影片連結')>=0?ix('影片連結'):hd.findIndex(h=>/(純網址|影片網址|youtube.*網址)/i.test(h)),iN=ix('名稱'),iC=ix('城市'),iK=ix('分類'),iS=ix('影片介紹摘要'),iQ=ix('Google 地圖搜尋關鍵字'),iT=ix('影片時間點'),iP=ixp('想去程度／優先度','優先度','優先等級'),iY=ix('YTber'),
     dv=new Map(defaultYtSpots.map(s=>[s.name,s.videoUrl])),out=[];
     rows.slice(hi+1).forEach(r=>{const g=k=>k>=0?(r[k]||'').trim():'';const name=g(iN);if(!name)return;const tl=normalizeSheetTimeLabel(g(iT)),m=g(iU).match(/https?:\/\/[^\s,"')]+/);
       out.push({name,city:g(iC),category:g(iK),query:g(iQ)||name,summary:g(iS),priority:g(iP),ytber:g(iY),timeLabel:tl,seconds:parseSecondsInput(tl),videoUrl:m?m[0]:(dv.get(name)||'')})});
@@ -1441,14 +1465,21 @@ async function sync(){syncMsg='⏳ 同步試算表中…';render();
   catch(e){syncMsg='⚠️ 同步失敗，顯示本機資料（'+e.message+'）'}render()}
 function viewSpots(r){
   const inp=el('input');inp.type='search';inp.placeholder='搜尋景點、餐廳、分類…';inp.value=spotQ;inp.oninput=()=>{spotQ=inp.value;list()};r.append(inp);
-  const cities=['全部',...new Set(spots.map(s=>s.city).filter(Boolean))],ch=el('div','chips');
-  cities.forEach(c=>{const b=el('button','chip'+(c===spotCity?' on':''),c);b.onclick=()=>{spotCity=c;render()};ch.append(b)});r.append(ch);
-  const meta=el('p','mut',syncMsg),sb=el('button','btn','🔄 同步試算表');sb.onclick=sync;const lst=el('div');r.append(sb,meta,lst);
-  function list(){lst.textContent='';const k=spotQ.trim().toLowerCase(),f=spots.filter(s=>(spotCity==='全部'||s.city===spotCity)&&(!k||[s.name,s.city,s.category,s.summary].join(' ').toLowerCase().includes(k)));
-    lst.append(el('p','mut',f.length+' 筆'));
-    f.slice(0,80).forEach(s=>{const c=el('div','card');c.append(el('h3','',s.name));const m=el('p','sub','');[s.city,s.category,s.priority].filter(Boolean).forEach(x=>m.append(el('span','pill',x)));c.append(m);
-      if(s.summary)c.append(el('p','mut',s.summary));const row=el('div','row');row.append(A(mapQ(s.query||s.name),'📍 地圖'));if(s.videoUrl)row.append(A(vurl(s),'▶ 影片'+(s.timeLabel?' '+s.timeLabel:'')));c.append(row);lst.append(c)});
-    if(f.length>80)lst.append(el('p','mut','僅顯示前 80 筆，請用搜尋縮小範圍'))}
+  const cities=[...new Set([...spots.map(s=>s.city).filter(Boolean),...spotCities])],ch=el('div','chips'),al=el('button','chip'+(!spotCities.size?' on':''),'全部城市');al.onclick=()=>{spotCities.clear();render()};ch.append(al);
+  cities.forEach(c=>{const b=el('button','chip'+(spotCities.has(c)?' on':''),c);b.onclick=()=>{spotCities.has(c)?spotCities.delete(c):spotCities.add(c);render()};ch.append(b)});r.append(ch);
+  const sel=(lb,vals,get,set)=>{const s=el('select','sel');[['全部',lb],...vals.map(v=>[v,v])].forEach(x=>{const o=el('option','',x[1]);o.value=x[0];s.append(o)});s.value=get();s.onchange=()=>{set(s.value);list()};return s},
+  uq=k=>[...new Set(spots.map(s=>s[k]).filter(Boolean))],fr=el('div','fr');fr.append(sel('全部分類',uq('category'),()=>spotCat,v=>spotCat=v),sel('全部優先度',uq('priority'),()=>spotPri,v=>spotPri=v));r.append(fr);
+  const meta=el('p','mut',(syncMsg||'')+(syncMsg?'　':'')+'↓ 下拉可同步試算表'),lst=el('div');r.append(meta,lst);
+  function list(){lst.textContent='';const k=spotQ.trim().toLowerCase(),
+    f=groupSpots(spots).filter(g=>(!spotCities.size||spotCities.has(g.city))&&(spotCat==='全部'||g.category===spotCat)&&(spotPri==='全部'||g.priority===spotPri)&&(!k||[g.name,g.city,g.category,...g.srcs.map(x=>x.by+' '+x.sum)].join(' ').toLowerCase().includes(k)));
+    lst.append(el('p','mut',f.length+' 個地點'));
+    f.slice(0,60).forEach(g=>{const c=el('div','card');c.append(el('h3','',g.name));const m=el('p','sub','');[g.city,g.category,g.priority].filter(Boolean).forEach(x=>m.append(el('span','pill',x)));c.append(m);
+      if(g.srcs.length>1)c.append(el('p','hint','👈 左右滑動，共 '+g.srcs.length+' 則介紹'));
+      if(g.srcs.length){const sl=el('div','srcs'+(g.srcs.length===1?' one':''));
+        g.srcs.forEach(x=>{const it=el('div','src');if(x.url){it.append(A(x.url,'▶ '+(x.by||'觀看影片')))}else if(x.by){it.append(el('span','pill',x.by))}
+          if(x.sum)it.append(el('p','mut',x.sum));sl.append(it)});c.append(sl)}
+      const row=el('div','row');row.append(A(mapQ(g.query||g.name),'📍 地圖'));c.append(row);lst.append(c)});
+    if(f.length>60)lst.append(el('p','mut','僅顯示前 60 個，請用搜尋或篩選縮小範圍'))}
   list()}
 function viewTools(r){
   const D=(t,open)=>{const d=el('details');if(open)d.open=true;d.append(el('summary','',t));r.append(d);return d};
@@ -1464,5 +1495,9 @@ const TABS=[['today','📍','今天',viewToday],['trip','🗓️','行程',viewT
 let cur=(location.hash||'#today').slice(1);if(!TABS.some(t=>t[0]===cur))cur='today';
 function go(k){cur=k;history.replaceState(null,'','#'+k);render();scrollTo(0,0)}
 function render(){const r=el('div');TABS.find(t=>t[0]===cur)[3](r);$('#app').replaceChildren(r);$('#tabs').replaceChildren(...TABS.map(t=>{const b=el('button',t[0]===cur?'on':'');b.append(el('b','',t[1]),t[2]);b.onclick=()=>go(t[0]);return b}))}
-render();
+let py=null,pull=0;const ptr=el('div','ptr');ptr.id='ptr';document.body.append(ptr);
+document.addEventListener('touchstart',e=>{py=(cur==='spots'&&scrollY<=0)?e.touches[0].clientY:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(py==null)return;pull=e.touches[0].clientY-py;if(pull>0){ptr.style.transform='translateY('+Math.min(pull,90)/2+'px)';ptr.style.opacity=Math.min(1,pull/80);ptr.textContent=pull>80?'↑ 放開同步試算表':'↓ 下拉同步試算表'}},{passive:true});
+document.addEventListener('touchend',()=>{if(py==null)return;ptr.style.opacity=0;ptr.style.transform='';const go2=pull>80;py=null;pull=0;if(go2)sync()},{passive:true});
+render();sync();
 </script></body></html>
