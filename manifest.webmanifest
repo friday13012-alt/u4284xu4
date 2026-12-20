@@ -1,0 +1,15 @@
+{
+  "name": "2027 義大利蜜月｜旅遊書",
+  "short_name": "義大利旅遊書",
+  "description": "行程、景點牆、搶票與待辦，離線也能看",
+  "start_url": "2.0.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#faf6ef",
+  "lang": "zh-Hant",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

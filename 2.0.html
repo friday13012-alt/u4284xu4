@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#faf6ef"><title>2027 義大利蜜月｜旅遊書</title>
+<meta name="theme-color" content="#faf6ef"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="義大利旅遊書"><title>2027 義大利蜜月｜旅遊書</title>
 <style>
 :root{--bg:#faf6ef;--card:#fff;--ink:#1f2a2e;--mut:#6b7478;--line:#e8dfd0;--acc:#c2562d;--acc2:#5c6b3a;--soft:#f3ebdd;--warn:#b7791f}
 @media(prefers-color-scheme:dark){:root{--bg:#14181a;--card:#1d2326;--ink:#ede8df;--mut:#9aa3a6;--line:#2c3538;--acc:#e5784a;--acc2:#a3b878;--soft:#232b2e;--warn:#e0a84a}}
@@ -38,7 +38,7 @@ html{scroll-behavior:auto}
 </style></head><body><div id="app"></div>
 <nav id="tabs"></nav>
 <script>
-const bookings=[
+let bookings=[
   {
     "date": "4/22 – 5/1",
     "item": "Italo / Trenitalia 城際高鐵（4段）",
@@ -132,7 +132,7 @@ const bookings=[
     "note": "大教堂免費入場，登頂（Cupola）於現場右側售票處買票；建議一早前往排隊較短。"
   }
 ];
-const trip=[
+let trip=[
   {
     "date": "4/22", "weekday": "四", "title": "米蘭快閃 → 威尼斯", "stay": "威尼斯", "level": 5,
     "places": ["Malpensa Airport", "Milano Centrale", "Duomo di Milano", "Galleria Vittorio Emanuele II", "Venezia Santa Lucia"],
@@ -1278,7 +1278,7 @@ const changelog=[
     ]
   }
 ];
-const openItems=[
+let openItems=[
   {
     id:'oi-self-drive',
     status:'🟡 暫緩／待評估',
@@ -1311,7 +1311,7 @@ const openItems=[
     note:'往返先暫定搭渡輪或巴士，Vespa 放在當天抵達海岸後依天氣、路況與興致再決定是否租借，不預先綁定。'
   }
 ];
-const todos=[
+let todos=[
   {id:'todo-passport',t:'確認護照效期，並查證最新入境規定（含 ETIAS／EES 實施時程）'},
   {id:'todo-insurance-sim',t:'投保旅平險／不便險，準備 eSIM 或網路方案'},
   {id:'todo-cards',t:'設定海外刷卡（開通海外交易、備用卡分開放、確認 PIN）'},
@@ -1401,8 +1401,8 @@ function normalizeSpotsList(list){
   });
   return out;
 }
-const NEWLOG=[{version:"v2.0.0-beta-8",date:"2026-12-20",summary:"景點牆：附近景點",details:["同步時讀取試算表「經緯度」欄（格式「緯度, 經度」，沒有座標的地點不會出現在附近結果）。","每張卡片的「附近」連結：以該地點為中心，列出半徑內的景點（300 m／500 m／1 km／2 km，預設 500 m），由近到遠排序並顯示直線距離與步行約略分鐘。","篩選面板新增「📍 我附近」：點了才會讀取目前位置，只在手機上計算、不上傳不儲存；若人在義大利以外會提示並建議改用「附近」連結。","附近模式可與城市、分類、優先度、搜尋一起使用；沒有選分類時預設略過「交通」「其他」。"]},{version:"v2.0.0-beta-7",date:"2026-12-20",summary:"景點卡片：地圖改為無框文字連結",details:["「📍地圖」去掉按鈕外框，改成與地點名稱同字級、同一行的文字連結（以強調色表示可點）。"]},{version:"v2.0.0-beta-6",date:"2026-12-20",summary:"景點卡片：地圖按鈕緊接在地點名稱後面",details:["「📍 地圖」按鈕由靠右改為緊跟在地點名稱後方，名稱換行時按鈕跟在最後一行文字後。"]},{version:"v2.0.0-beta-5",date:"2026-12-20",summary:"景點卡片更精簡、篩選可複選",details:["景點卡片的「📍 地圖」按鈕移到地點名稱右側，卡片底部那一排拿掉，單張卡片高度變矮。","篩選改為收合面板，城市、分類、優先度都可複選（同一類內為「或」、不同類之間為「且」），並有「清除全部篩選」；從每日行程點進景點頁時會自動展開並帶入當日城市。","試算表：佛羅倫斯中央市場（編號 9、10）與 Da Nerbone（編號 12、13）名稱統一，網頁會自動合併成同一張卡片。"]},{version:"v2.0.0-beta-4",date:"2026-12-20",summary:"景點牆：同一地點合併成一張卡片、改顯示 YouTuber 名稱",details:["同名（同城市）的地點合併為一張卡片；試算表資料不變，合併只發生在網頁顯示。","每位 YouTuber 的介紹各佔一格，卡片內可左右滑動；影片按鈕改顯示 YouTuber 名稱，不再顯示時間（連結仍會跳到對應時間點）。","搜尋範圍加入 YouTuber 名稱與各則介紹；優先度合併時取最高者；計數改為「個地點」。"]},{version:"v2.0.0-beta-3",date:"2026-12-20",summary:"配合試算表影片欄位整併",details:["景點同步改讀「影片連結」（純 YouTube 網址）搭配「影片時間點」（分:秒），播放連結由網頁自行加上時間；修正之前誤抓「YouTube 時間軸連結」欄的問題。","試算表端：影片時間點改為純文字、影片連結只放網址、新增自動產生的「▶ 觀看片段」按鈕欄。"]},{version:"v2.0.0-beta-2",date:"2026-12-19",summary:"單手操作優化：浮動日期選單、當日景點連結、景點篩選與下拉同步",details:["行程頁移除頂部日期列，改為右下角浮動日期按鈕，點開下拉選單選擇日期。","每日行程在「小提醒」上方新增「當日經過城市的景點」連結，點擊跳到景點頁並自動篩選當日城市（城市對照 DAYC 可自行調整）。","景點頁：城市可複選，新增分類與優先度篩選。","景點頁下拉即同步 Google 試算表（移除同步按鈕），開啟頁面時也會自動同步一次。"]},{version:"v2.0.0-beta-1",date:"2026-12-19",summary:"全新介面重製（階段一）：底部分頁、「今天」首頁、資料與介面分離",details:["全新視覺與底部四分頁：今天／行程／景點／工具，支援深色模式。","「今天」首頁：旅途中顯示當日行程與下一天預覽，行前顯示倒數、待辦進度與預訂提醒。","行程、搶票表、待辦、Open Items 資料與介面分離（資料集中於檔案最上方，下階段搬到試算表）。","景點頁：搜尋、城市篩選、影片時間點與地圖按鈕，仍從 Google 試算表同步。","工具頁：待辦（沿用舊勾選）、搶票表、Open Items、備份匯出／匯入、更改紀錄。","舊版的「實用 APP」頁與手繪路線圖暫未移植。"]}];
-const DAYC={'4/22':['米蘭','威尼斯'],'4/23':['威尼斯'],'4/24':['威尼斯'],'4/25':['佛羅倫斯','威尼斯'],'4/26':['佛羅倫斯'],'4/27':['佛羅倫斯'],'4/28':['拿坡里','蘇連多'],'4/29':['拿坡里','蘇連多'],'4/30':['蘇連多'],'5/1':['羅馬'],'5/2':['羅馬'],'5/3':['羅馬'],'5/4':['羅馬'],'5/5':['羅馬']};
+const NEWLOG=[{version:"v2.0.0-beta-10",date:"2026-12-20",summary:"離線可用（PWA）",details:["新增 sw.js、manifest.webmanifest 與圖示；網頁第一次連線載入後，沒有網路也能開啟，行程、景點、待辦、搶票皆可看（資料為上次同步的版本）。","可加入手機主畫面，以 App 模式開啟。","離線時頁面上方顯示提示；恢復網路時自動同步試算表。","工具頁新增「離線與安裝」說明與狀態。","部署時 sw.js、manifest.webmanifest、icon-180／192／512.png 需與網頁放在同一個資料夾；網頁檔名不限。"]},{version:"v2.0.0-beta-9",date:"2026-12-20",summary:"行程、搶票、待辦、待確認改由試算表管理",details:["試算表新增四個分頁：行程、搶票、待辦、待確認。網頁同步時讀取，之後改行程只要改試算表，不必改程式。","分頁欄位：一格內多筆資料（地圖地點、行程步驟、小提醒、連結）一行一筆，在儲存格內按 Alt+Enter（手機為換行）分行；連結格式為「名稱 | 網址」。","每個分頁都保留內建資料作備援：讀不到時沿用上次同步或內建內容，並在頁面提示。","今天／行程／工具頁也可下拉同步。","待辦與待確認的「編號」欄請勿更動，勾選狀態以編號對應；新增列可留空，系統會自動編號。","景點牆總表中 6 筆車站的城市欄位已更正。"]},{version:"v2.0.0-beta-8",date:"2026-12-20",summary:"景點牆：附近景點",details:["同步時讀取試算表「經緯度」欄（格式「緯度, 經度」，沒有座標的地點不會出現在附近結果）。","每張卡片的「附近」連結：以該地點為中心，列出半徑內的景點（300 m／500 m／1 km／2 km，預設 500 m），由近到遠排序並顯示直線距離與步行約略分鐘。","篩選面板新增「📍 我附近」：點了才會讀取目前位置，只在手機上計算、不上傳不儲存；若人在義大利以外會提示並建議改用「附近」連結。","附近模式可與城市、分類、優先度、搜尋一起使用；沒有選分類時預設略過「交通」「其他」。"]},{version:"v2.0.0-beta-7",date:"2026-12-20",summary:"景點卡片：地圖改為無框文字連結",details:["「📍地圖」去掉按鈕外框，改成與地點名稱同字級、同一行的文字連結（以強調色表示可點）。"]},{version:"v2.0.0-beta-6",date:"2026-12-20",summary:"景點卡片：地圖按鈕緊接在地點名稱後面",details:["「📍 地圖」按鈕由靠右改為緊跟在地點名稱後方，名稱換行時按鈕跟在最後一行文字後。"]},{version:"v2.0.0-beta-5",date:"2026-12-20",summary:"景點卡片更精簡、篩選可複選",details:["景點卡片的「📍 地圖」按鈕移到地點名稱右側，卡片底部那一排拿掉，單張卡片高度變矮。","篩選改為收合面板，城市、分類、優先度都可複選（同一類內為「或」、不同類之間為「且」），並有「清除全部篩選」；從每日行程點進景點頁時會自動展開並帶入當日城市。","試算表：佛羅倫斯中央市場（編號 9、10）與 Da Nerbone（編號 12、13）名稱統一，網頁會自動合併成同一張卡片。"]},{version:"v2.0.0-beta-4",date:"2026-12-20",summary:"景點牆：同一地點合併成一張卡片、改顯示 YouTuber 名稱",details:["同名（同城市）的地點合併為一張卡片；試算表資料不變，合併只發生在網頁顯示。","每位 YouTuber 的介紹各佔一格，卡片內可左右滑動；影片按鈕改顯示 YouTuber 名稱，不再顯示時間（連結仍會跳到對應時間點）。","搜尋範圍加入 YouTuber 名稱與各則介紹；優先度合併時取最高者；計數改為「個地點」。"]},{version:"v2.0.0-beta-3",date:"2026-12-20",summary:"配合試算表影片欄位整併",details:["景點同步改讀「影片連結」（純 YouTube 網址）搭配「影片時間點」（分:秒），播放連結由網頁自行加上時間；修正之前誤抓「YouTube 時間軸連結」欄的問題。","試算表端：影片時間點改為純文字、影片連結只放網址、新增自動產生的「▶ 觀看片段」按鈕欄。"]},{version:"v2.0.0-beta-2",date:"2026-12-19",summary:"單手操作優化：浮動日期選單、當日景點連結、景點篩選與下拉同步",details:["行程頁移除頂部日期列，改為右下角浮動日期按鈕，點開下拉選單選擇日期。","每日行程在「小提醒」上方新增「當日經過城市的景點」連結，點擊跳到景點頁並自動篩選當日城市（城市對照 DAYC 可自行調整）。","景點頁：城市可複選，新增分類與優先度篩選。","景點頁下拉即同步 Google 試算表（移除同步按鈕），開啟頁面時也會自動同步一次。"]},{version:"v2.0.0-beta-1",date:"2026-12-19",summary:"全新介面重製（階段一）：底部分頁、「今天」首頁、資料與介面分離",details:["全新視覺與底部四分頁：今天／行程／景點／工具，支援深色模式。","「今天」首頁：旅途中顯示當日行程與下一天預覽，行前顯示倒數、待辦進度與預訂提醒。","行程、搶票表、待辦、Open Items 資料與介面分離（資料集中於檔案最上方，下階段搬到試算表）。","景點頁：搜尋、城市篩選、影片時間點與地圖按鈕，仍從 Google 試算表同步。","工具頁：待辦（沿用舊勾選）、搶票表、Open Items、備份匯出／匯入、更改紀錄。","舊版的「實用 APP」頁與手繪路線圖暫未移植。"]}];
+let DAYC={'4/22':['米蘭','威尼斯'],'4/23':['威尼斯'],'4/24':['威尼斯'],'4/25':['佛羅倫斯','威尼斯'],'4/26':['佛羅倫斯'],'4/27':['佛羅倫斯'],'4/28':['拿坡里','蘇連多'],'4/29':['拿坡里','蘇連多'],'4/30':['蘇連多'],'5/1':['羅馬'],'5/2':['羅馬'],'5/3':['羅馬'],'5/4':['羅馬'],'5/5':['羅馬']};
 const $=s=>document.querySelector(s);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function A(h,x,c){const a=el('a','btn'+(c?' '+c:''),x);a.href=h;a.target='_blank';a.rel='noopener';return a}
@@ -1441,6 +1441,31 @@ function viewTrip(r){
   trip.forEach((d,i)=>{const o=el('button','dayopt'+(i===curDay?' on':'')+(i===todayIdx()?' now':''),d.date+'（'+d.weekday+'）'+(d.navTitle||d.title.split(/[（(]/)[0].slice(0,9)));o.onclick=()=>{curDay=i;scrollTo(0,0);render()};m.append(o)});
   b.onclick=()=>{m.hidden=!m.hidden;if(!m.hidden){const on=m.querySelector('.on');if(on)m.scrollTop=on.offsetTop-80}};r.append(b,m)}
 document.addEventListener('click',e=>{const m=$('#daymenu');if(m&&!m.hidden&&!e.target.closest('#daymenu,#daybtn'))m.hidden=true});
+const PLK='italy-v2-plan',PLAN_GIDS={trip:2001,book:2002,todo:2003,open:2004};
+function applyPlan(p){if(p.trip&&p.trip.length){trip=p.trip;DAYC=p.DAYC||DAYC;if(typeof curDay!=='undefined')curDay=Math.min(curDay,trip.length-1)}if(p.bookings&&p.bookings.length)bookings=p.bookings;if(p.todos&&p.todos.length)todos=p.todos;if(p.openItems&&p.openItems.length)openItems=p.openItems}
+try{const c=JSON.parse(localStorage.getItem(PLK));if(c)applyPlan(c)}catch(e){}
+const tabObjs=t=>{const rs=parseCsvRows(t).filter(r=>r.some(c=>c.trim()));if(rs.length<2)return [];const hd=rs[0].map(c=>c.trim());return rs.slice(1).map(r=>{const o={};hd.forEach((k,i)=>o[k]=(r[i]||'').trim());return o})};
+const LN=s=>String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),YES=s=>/^(y|yes|是|v|1|true|✓|✔)/i.test(String(s||'').trim());
+const md=s=>{const m=String(s).match(/^\d{4}[-\/](\d{1,2})[-\/](\d{1,2})$/);return m?(+m[1])+'/'+(+m[2]):s};
+const hsh=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))|0;return Math.abs(x).toString(36)};
+function planFrom(raw){const p={};
+  const tr=(raw.trip||[]).filter(o=>o['日期']&&o['標題']);
+  if(tr.length){p.DAYC={};p.trip=tr.map(o=>{const d=md(o['日期']);p.DAYC[d]=String(o['經過城市']||'').split(/[、,，]/).map(s=>s.trim()).filter(Boolean);
+    const x={date:d,weekday:o['星期'],title:o['標題'],stay:o['住宿'],level:+o['強度']||0,places:LN(o['地圖地點']),steps:LN(o['行程步驟']),tips:LN(o['小提醒']),note:o['備註']};
+    if(o['導覽標題'])x.navTitle=o['導覽標題'];if(YES(o['暫定']))x.tentative=true;if(o['交通模式'])x.travelMode=o['交通模式'];if(o['Plan B'])x.planB=o['Plan B'];return x})}
+  const bk=(raw.book||[]).filter(o=>o['項目']);
+  if(bk.length)p.bookings=bk.map(o=>({date:o['日期'],item:o['項目'],openDate:o['開賣時間'],links:LN(o['連結']).map(s=>{const i=s.indexOf('|');return i<0?{name:'連結',url:s}:{name:s.slice(0,i).trim(),url:s.slice(i+1).trim()}}).filter(l=>/^https?:\/\//.test(l.url)),note:o['備註'],hot:YES(o['重要'])}));
+  const td=(raw.todo||[]).filter(o=>o['待辦']);
+  if(td.length)p.todos=td.map(o=>({id:o['編號']||'td-'+hsh(o['待辦']),t:o['待辦']}));
+  const oi=(raw.open||[]).filter(o=>o['標題']);
+  if(oi.length)p.openItems=oi.map(o=>({id:o['編號']||'oi-'+hsh(o['標題']),status:o['狀態'],title:o['標題'],note:o['說明'],done:YES(o['已完成'])}));
+  return p}
+async function syncPlan(){const raw={},miss=[],names={trip:'行程',book:'搶票',todo:'待辦',open:'待確認'};
+  await Promise.all(Object.entries(PLAN_GIDS).map(async([k,g])=>{try{const r=await fetch(SHEET_CSV_URL.replace(/gid=\d+/,'gid='+g)+'&_ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw 0;raw[k]=tabObjs(t)}catch(e){miss.push(names[k])}}));
+  const p=planFrom(raw);const got=Object.keys(p).filter(k=>k!=='DAYC');
+  Object.entries({trip:'trip',book:'bookings',todo:'todos',open:'openItems'}).forEach(([k,v])=>{if(raw[k]&&!p[v]&&!miss.includes(names[k]))miss.push(names[k]+'（沒有資料列）')});
+  if(got.length){applyPlan(p);try{const c=JSON.parse(localStorage.getItem(PLK)||'{}');localStorage.setItem(PLK,JSON.stringify(Object.assign(c,p)))}catch(e){}}
+  return miss.length?'・⚠️ '+miss.join('、')+' 分頁沒讀到，沿用舊資料（請確認試算表已「發布到網路」整份文件）':(got.length?'・行程資料已同步':'')}
 const SPK='italy-v2-spots';let spots,spotCities=new Set(),spotCats=new Set(),spotPris=new Set(),filtOpen=false,spotQ='',syncMsg='',nearC=null,nearR=500,nearMsg='';
 try{spots=JSON.parse(localStorage.getItem(SPK))}catch(e){}
 if(!Array.isArray(spots)||!spots.length)spots=defaultYtSpots;spots=normalizeSpotsList(spots);
@@ -1458,7 +1483,7 @@ function groupSpots(list){const m=new Map();
     if((x.by||x.url||x.sum)&&!g.srcs.some(y=>y.by===x.by&&y.url===x.url&&y.sum===x.sum))g.srcs.push(x)});
   return [...m.values()]}
 const vurl=s=>{if(!s.videoUrl)return '';const u=s.videoUrl.replace(/[&?]t=\d+s?/,'');return s.seconds>0?u+(u.includes('?')?'&':'?')+'t='+s.seconds+'s':u};
-async function sync(){syncMsg='⏳ 同步試算表中…';render();
+async function sync(){if(!navigator.onLine){syncMsg='';render();return}syncMsg='⏳ 同步試算表中…';render();const pm=await syncPlan().catch(()=>'');
   try{const res=await fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes('?')?'&':'?')+'_ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
     const rows=parseCsvRows(await res.text()),hi=rows.findIndex(r=>r.some(c=>c.trim()==='名稱')&&r.some(c=>c.trim()==='城市'));if(hi<0)throw new Error('找不到表頭');
     const hd=rows[hi].map(c=>c.trim()),ix=l=>hd.findIndex(h=>h===l),ixp=(...a)=>{for(const l of a){const k=ix(l);if(k>=0)return k}return -1},
@@ -1467,8 +1492,8 @@ async function sync(){syncMsg='⏳ 同步試算表中…';render();
     rows.slice(hi+1).forEach(r=>{const g=k=>k>=0?(r[k]||'').trim():'';const name=g(iN);if(!name)return;const tl=normalizeSheetTimeLabel(g(iT)),m=g(iU).match(/https?:\/\/[^\s,"')]+/);
       const ll=parseLL(g(iG));out.push({name,city:g(iC),lat:ll?ll[0]:null,lng:ll?ll[1]:null,category:g(iK),query:g(iQ)||name,summary:g(iS),priority:g(iP),ytber:g(iY),timeLabel:tl,seconds:parseSecondsInput(tl),videoUrl:m?m[0]:(dv.get(name)||'')})});
     if(!out.length)throw new Error('沒有資料列');spots=normalizeSpotsList(out);try{localStorage.setItem(SPK,JSON.stringify(spots))}catch(e){}
-    syncMsg='✅ 已同步 '+spots.length+' 筆・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}
-  catch(e){syncMsg='⚠️ 同步失敗，顯示本機資料（'+e.message+'）'}render()}
+    syncMsg='✅ 已同步 '+spots.length+' 筆・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+pm}
+  catch(e){syncMsg='⚠️ 同步失敗，顯示本機資料（'+e.message+'）'+pm}render()}
 function locate(){nearMsg='⏳ 定位中…';render();
   if(!navigator.geolocation){nearMsg='⚠️ 這個瀏覽器不支援定位';render();return}
   navigator.geolocation.getCurrentPosition(p=>{const a=p.coords.latitude,b=p.coords.longitude;
@@ -1512,7 +1537,13 @@ function viewSpots(r){
     if(f.length>60)lst.append(el('p','mut','僅顯示前 60 個，請用搜尋或篩選縮小範圍'))}
   list()}
 function viewTools(r){
+  r.append(el('p','mut',(syncMsg||'')+(syncMsg?'　':'')+'↓ 下拉可同步試算表'));
   const D=(t,open)=>{const d=el('details');if(open)d.open=true;d.append(el('summary','',t));r.append(d);return d};
+  {const d0=D('📲 離線與安裝');const sw=navigator.serviceWorker&&navigator.serviceWorker.controller,st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+    d0.append(el('p','','離線快取：'+(sw?'✅ 已啟用，沒有網路也能開啟':'⏳ 尚未啟用（需用 https 網址開啟，且 sw.js 與網頁放在同一個資料夾；第一次載入後重開一次就會啟用）')));
+    d0.append(el('p','','主畫面：'+(st?'✅ 目前以 App 模式開啟':'尚未加到主畫面')));
+    d0.append(el('p','mut','iPhone：用 Safari 開啟 → 分享 → 加入主畫面。Android：Chrome 選單 → 安裝應用程式。'));
+    d0.append(el('p','mut','離線時行程、景點、待辦、搶票都可看；待辦勾選會存在這支手機。地圖與影片連結需要網路，建議出發前把重要地點先在 Google 地圖下載離線地圖。'))}
   let d=D('✅ 行前待辦（'+todos.filter(t=>S[t.id]).length+'/'+todos.length+'）',1);
   todos.forEach(t=>{const l=el('label','ck'+(S[t.id]?' d':'')),c=el('input');c.type='checkbox';c.checked=!!S[t.id];c.onchange=()=>{S[t.id]=c.checked;save();render()};l.append(c,el('span','',t.t));d.append(l)});
   d=D('🎟️ 搶票時程（'+bookings.length+'）');bookings.forEach(x=>{const c=el('div','card');c.append(el('h3','',x.date+' '+x.item),el('p','sub','開賣：'+x.openDate),el('p','mut',x.note||''));const row=el('div','row');(x.links||[]).forEach(l=>row.append(A(l.url,l.name)));c.append(row);d.append(c)});
@@ -1524,10 +1555,12 @@ function viewTools(r){
 const TABS=[['today','📍','今天',viewToday],['trip','🗓️','行程',viewTrip],['spots','🍝','景點',viewSpots],['tools','🧰','工具',viewTools]];
 let cur=(location.hash||'#today').slice(1);if(!TABS.some(t=>t[0]===cur))cur='today';
 function go(k){cur=k;history.replaceState(null,'','#'+k);render();scrollTo(0,0)}
-function render(){const r=el('div');TABS.find(t=>t[0]===cur)[3](r);$('#app').replaceChildren(r);$('#tabs').replaceChildren(...TABS.map(t=>{const b=el('button',t[0]===cur?'on':'');b.append(el('b','',t[1]),t[2]);b.onclick=()=>go(t[0]);return b}))}
+function render(){const r=el('div');TABS.find(t=>t[0]===cur)[3](r);if(!navigator.onLine){const ob=el('p','pill w','📴 離線中・顯示上次同步的資料');ob.style.cssText='display:block;margin:0 0 10px;text-align:center';r.prepend(ob)}$('#app').replaceChildren(r);$('#tabs').replaceChildren(...TABS.map(t=>{const b=el('button',t[0]===cur?'on':'');b.append(el('b','',t[1]),t[2]);b.onclick=()=>go(t[0]);return b}))}
 let py=null,pull=0;const ptr=el('div','ptr');ptr.id='ptr';document.body.append(ptr);
-document.addEventListener('touchstart',e=>{py=(cur==='spots'&&scrollY<=0)?e.touches[0].clientY:null},{passive:true});
+document.addEventListener('touchstart',e=>{py=(scrollY<=0&&!document.querySelector('#daymenu:not([hidden])'))?e.touches[0].clientY:null},{passive:true});
 document.addEventListener('touchmove',e=>{if(py==null)return;pull=e.touches[0].clientY-py;if(pull>0){ptr.style.transform='translateY('+Math.min(pull,90)/2+'px)';ptr.style.opacity=Math.min(1,pull/80);ptr.textContent=pull>80?'↑ 放開同步試算表':'↓ 下拉同步試算表'}},{passive:true});
 document.addEventListener('touchend',()=>{if(py==null)return;ptr.style.opacity=0;ptr.style.transform='';const go2=pull>80;py=null;pull=0;if(go2)sync()},{passive:true});
+addEventListener('offline',render);addEventListener('online',()=>{sync()});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{const u=location.href.split('#')[0];return caches.open('italy-book-v1').then(c=>c.match(u,{ignoreSearch:true}).then(x=>x||c.add(u)))}).then(()=>{if(cur==='tools')render()}).catch(()=>{})}
 render();sync();
 </script></body></html>
