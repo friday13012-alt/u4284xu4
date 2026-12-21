@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="義大利旅遊書"><title>2027 義大利蜜月｜旅遊書</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#1f2a2e;--mut:#6b7478;--line:#e8dfd0;--acc:#c2562d;--acc2:#5c6b3a;--soft:#f3ebdd;--warn:#b7791f}
+@media(prefers-color-scheme:dark){:root{--bg:#14181a;--card:#1d2326;--ink:#ede8df;--mut:#9aa3a6;--line:#2c3538;--acc:#e5784a;--acc2:#a3b878;--soft:#232b2e;--warn:#e0a84a}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Noto Sans TC","PingFang TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#app{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(88px + env(safe-area-inset-bottom,0px))}
+h1{font:700 28px/1.25 Georgia,"Noto Serif TC",serif;margin:.2em 0}h2{font-size:18px;margin:26px 0 10px}h3{font-size:16px;margin:0}
+.eyebrow{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.08em;margin:0}.sub,.mut{color:var(--mut);font-size:14px;margin:.2em 0}
+.hero{padding:22px 18px;border-radius:20px;background:linear-gradient(135deg,var(--soft),var(--card));border:1px solid var(--line);margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mut);margin-right:6px}.pill.w{color:var(--warn);background:transparent;border:1px solid var(--warn)}
+.steps{list-style:none;margin:8px 0;padding:0;border-left:2px solid var(--line)}.steps li{position:relative;padding:2px 0 10px 16px}.steps li:before{content:"";position:absolute;left:-6px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:none;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.now{border-color:var(--acc)}
+input[type=search]{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin:10px 0}summary{cursor:pointer;padding:10px 0;font-weight:700}
+label.ck{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}label.ck input{margin-top:5px;width:18px;height:18px;accent-color:var(--acc)}label.ck.d span{color:var(--mut);text-decoration:line-through}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 0 8px;font:inherit;font-size:12px;cursor:pointer}nav button b{display:block;font-size:20px;line-height:1.2;font-weight:400}nav button.on{color:var(--acc);font-weight:700}
+html{overscroll-behavior-y:contain}
+.lnk{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;font-weight:700;cursor:pointer;color:var(--ink)}
+.daybtn{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:8;border:0;border-radius:999px;background:var(--acc);color:#fff;padding:12px 18px;font:inherit;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.daymenu{position:fixed;right:16px;bottom:calc(128px + env(safe-area-inset-bottom,0px));z-index:8;width:min(290px,82vw);max-height:55vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.daymenu[hidden]{display:none}
+.dayopt{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:11px 12px;border-radius:10px;font:inherit;font-size:15px;cursor:pointer}.dayopt.on{background:var(--soft);font-weight:700}.dayopt.now:after{content:' ·今天';color:var(--acc)}
+.fr{display:flex;gap:8px;margin:2px 0 10px}.sel{flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100% - 32px);text-align:center;white-space:pre-line;font-size:13px;line-height:1.5;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;opacity:0;z-index:20;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.topstrip{position:fixed;top:0;left:0;right:0;height:6px;background:var(--bg);z-index:30;pointer-events:none}.spottools{margin-bottom:6px}.spotbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);margin:0 -16px;padding:6px 16px 4px;max-height:78vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.spotbar input[type=search]{display:block;margin:0 0 6px}.spotbar details{margin:0 0 4px;padding:0 16px}.spotbar summary{padding:9px 0}
+html{scroll-behavior:auto}label.ck.fut span{opacity:.7}
+@media(min-width:900px){
+body{padding-left:190px}
+nav{top:0;right:auto;width:190px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:20px 10px;gap:4px}
+nav button{flex:none;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:12px;font-size:16px}nav button:hover{background:var(--soft)}nav button b{display:inline;font-size:22px}
+#app{max-width:960px;padding:28px 28px 60px}
+.topstrip{left:190px}.ptr{left:190px}
+.spotbar{margin:0 -28px;padding:8px 28px 6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
+.srcs{flex-direction:column;overflow:visible;scroll-snap-type:none;margin:8px 0 0;padding:0}.src{flex:none!important}
+.chips{flex-wrap:wrap;overflow:visible}
+.daybtn{bottom:28px;right:28px}.daymenu{bottom:84px;right:28px}
+.syncbtn{display:block!important}
+h1{font-size:32px}
+.btn:hover,.chip:hover,.dayopt:hover{filter:brightness(.96)}
+}
+.syncbtn{display:none;position:fixed;top:14px;right:18px;z-index:12;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+
+.srcs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -4px 0;padding:2px 4px 8px;-webkit-overflow-scrolling:touch}
+.src{flex:0 0 86%;scroll-snap-align:start;background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0}
+.srcs.one .src{flex-basis:100%}.src p{margin:6px 0 0;overflow-wrap:anywhere}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.card h3{overflow-wrap:anywhere}a.mp{color:var(--acc);text-decoration:none;white-space:nowrap;font-weight:700}a.mp:active{opacity:.6}.pill.dist{background:var(--acc);color:#fff;font-weight:700}
+.chipw{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}.chipw .chip{flex:none}
+@media print{nav{display:none}.syncbtn{display:none!important}body{padding-left:0!important}details{break-inside:avoid}}
+</style></head><body><div id="app"></div>
+<nav id="tabs"></nav>
+<script>
+let bookings=[
+  {
+    "date": "4/22 – 5/1",
+    "item": "Italo / Trenitalia 城際高鐵（4段）",
+    "openDate": "2026/12 月底 – 2027/01 月中（提前 3–4 個月分批開賣）",
+    "links": [{"name": "Italo 官網", "url": "https://www.italotreno.com/"}, {"name": "Trenitalia 官網", "url": "https://www.trenitalia.com/"}],
+    "note": "現在起即可開始刷早鳥票！先註冊 Italo 會員收折扣碼，優先選 Prima 商務艙（約 €20，頭頂架可放 29 吋行李）。"
+  },
+  {
+    "date": "4/22 (四)",
+    "item": "米蘭大教堂 ＋ 登頂套票",
+    "openDate": "2027/02/22 起（提前 2 個月）",
+    "links": [{"name": "Duomo 官網", "url": "https://www.duomomilano.it/en/"}],
+    "note": "推薦買含登頂（Terraces）套票；注意教堂 17:00 後僅限禱告，觀光須在 17:00 前入場。"
+  },
+  {
+    "date": "4/23 (五)",
+    "item": "威尼斯總督宮（Doge's Palace）",
+    "openDate": "2027/01/23 起（提前 3 個月）",
+    "links": [{"name": "Palazzo Ducale 官網", "url": "https://palazzoducale.visitmuve.it/en/home/"}],
+    "note": "可買聖馬可博物館通票或單買總督宮預約時段，免現場排隊。"
+  },
+  {
+    "date": "4/23 (五)",
+    "item": "威尼斯聖馬可大教堂",
+    "openDate": "2027/02/23 起（提前 2 個月）",
+    "links": [{"name": "San Marco 官網", "url": "https://www.basilicasanmarco.it/"}],
+    "note": "官網預訂 Skip-the-line 快速通關時段（可加購登頂露台與黃金祭壇）。"
+  },
+  {
+    "date": "4/24 (六)",
+    "item": "多洛米蒂山一日遊（KKday 中文團）",
+    "openDate": "即日起可訂（付款前先確認 4/24 有開團）",
+    "links": [{"name": "KKday 商品頁", "url": "https://www.kkday.com/zh-tw/product/589425"}],
+    "note": "威尼斯 07:45 集合、不含餐。付款前確認 4/24 是否有出團（高海拔路段與景點可能有季節性限制）、集合地點與取消規則。"
+  },
+  {
+    "date": "4/25 (日)",
+    "item": "佛羅倫斯 烏菲茲美術館",
+    "openDate": "2027/01 月底起（已改至 4/25 週日，提前約 3 個月）",
+    "links": [{"name": "Uffizi 官網", "url": "https://www.uffizi.it/en"}],
+    "note": "已避開 4/26 週一休館並改至 4/25（日）參觀，請依 4/25 預約時段並留出高鐵抵達與寄放行李緩衝。"
+  },
+  {
+    "date": "4/26 (一)",
+    "item": "佛羅倫斯 聖母百花大教堂（含登頂）",
+    "openDate": "2027/02/26 起（提前 2 個月）",
+    "links": [{"name": "Duomo Firenze 官網", "url": "https://duomo.firenze.it/en/home"}],
+    "note": "Brunelleschi Pass 登頂時段搶手，開放後盡早鎖定；避雷跳過喬托鐘樓（窄陡無分流且頂部有鐵網）。"
+  },
+  {
+    "date": "4/27 (二)",
+    "item": "比薩斜塔（Leaning Tower of Pisa）",
+    "openDate": "2027/03 月中 – 03/25 起（約提前 30–40 天）",
+    "links": [{"name": "Pisa 奇蹟廣場官網", "url": "https://www.opapisa.it/en/"}],
+    "note": "從佛羅倫斯搭火車前往比薩（約 1 小時）；若欲登塔需提前預約時段並留意隨身包包寄放規定。"
+  },
+  {
+    "date": "4/29 (四)",
+    "item": "龐貝古城（Pompei）",
+    "openDate": "2027/03/29 起（提前 1 個月）",
+    "links": [{"name": "Pompeii 官網", "url": "https://pompeiisites.org/en/"}],
+    "note": "官網導向 TicketOne 系統購票，可選指定入場時段。"
+  },
+  {
+    "date": "4/30 (五)",
+    "item": "阿瑪菲海岸渡輪／巴士（Vespa 現地選配）",
+    "openDate": "2027/03 月底起（春季船班公布後；Vespa 當天視況決定）",
+    "links": [{"name": "Travelmar 官網", "url": "https://www.travelmar.it/en/timetable"}],
+    "note": "先以大眾運輸（渡輪／巴士）往返為主；Vespa 改為當天到海岸後可選擇的項目，不先預訂綁定。"
+  },
+  {
+    "date": "5/2 (日)",
+    "item": "羅馬競技場（含地下層導覽）＋ 古羅馬廣場",
+    "openDate": "2027/04/02（嚴格 30 天前）台灣 14:45 起逐批釋出",
+    "hot": true,
+    "links": [{"name": "Colosseo 官方售票", "url": "https://ticketing.colosseo.it/en/"}],
+    "note": "全趟最難搶！依義大利夏令時間 08:45 起按場次時間逐批開賣。若秒殺，4/03–4/05 隨時刷新常有撿漏；搶到義大利文導覽也可用現場多語系說明。"
+  },
+  {
+    "date": "5/3 (一)",
+    "item": "梵蒂岡博物館 ＋ 西斯汀禮拜堂",
+    "openDate": "2027/03/04 起（提前 60 天）",
+    "links": [{"name": "Musei Vaticani 官網", "url": "https://www.museivaticani.va/"}],
+    "note": "建議搶 08:30 或 09:00 第一批入場，避開午後旅行團人潮。"
+  },
+  {
+    "date": "5/3 (一)",
+    "item": "梵蒂岡 聖彼得大教堂（登頂）",
+    "openDate": "免提前搶票（現場排隊購票）",
+    "links": [{"name": "San Pietro 官網", "url": "https://www.basilicasanpietro.va/en"}],
+    "note": "大教堂免費入場，登頂（Cupola）於現場右側售票處買票；建議一早前往排隊較短。"
+  }
+];
+let trip=[
+  {
+    "date": "4/22", "weekday": "四", "title": "米蘭快閃 → 威尼斯", "stay": "威尼斯", "level": 5,
+    "places": ["Malpensa Airport", "Milano Centrale", "Duomo di Milano", "Galleria Vittorio Emanuele II", "Venezia Santa Lucia"],
+    "steps": [
+      "07:50 抵達 MXP，入境領行李後搭 Malpensa Express 到 Milano Centrale。",
+      "車站寄放行李，前往米蘭大教堂（登頂）、拱廊與精品街，購物以市中心為主。",
+      "下午取行李，搭高速列車至 Venezia Santa Lucia，入住威尼斯。"
+    ],
+    "note": "長途飛行後不要把購物排太滿；火車票與機場入境時間保留緩衝。",
+    "tips": [
+      "米蘭大教堂推薦登頂（上下分流路線順暢、可走在大理石屋簷上）；注意教堂 17:00 後僅限禱告者進入，一般觀光務必在 17:00 前入場。",
+      "米蘭 Goyard 分店包款顏色齊全，但排隊消化慢，須視時間斟酌。",
+      "高鐵實戰：列車進站前約 5 分鐘才公布月台，提早刷卡候車；務必「一人一機」存各自車票，閘門感應較慢需多停頓幾秒。"
+    ]
+  },
+  {
+    "date": "4/23", "weekday": "五", "title": "威尼斯經典水都", "stay": "威尼斯", "level": 5,
+    "places": ["Piazza San Marco Venice", "Doge’s Palace Venice", "Rialto Bridge Venice"],
+    "steps": [
+      "聖馬可廣場與聖馬可大教堂周邊散步。",
+      "總督宮參觀，建議提前訂票。",
+      "午後走到里亞托橋，傍晚沿運河散步、吃 Cicchetti。"
+    ],
+    "note": "景點入場時間與服裝要求以官方公告為準。",
+    "tips": [
+      "天主教教堂嚴格禁止短褲與無袖上衣，隨身攜帶一條大絲巾或薄外套方便隨時遮蔽。"
+    ]
+  },
+  {
+    "date": "4/24", "weekday": "六", "travelMode": "driving", "navTitle": "多洛米蒂山一日遊", "title": "多洛米蒂山一日遊（米蘇里納湖＆科爾蒂納）", "stay": "威尼斯", "level": 5,
+    "places": ["Venezia Santa Lucia", "Pieve di Cadore", "Lago di Auronzo", "Lago di Misurina", "Cortina d'Ampezzo"],
+    "steps": [
+      "07:45 於威尼斯集合出發（KKday 中文團一日遊，總行程約 10 小時，不含餐）。",
+      "途經提香故鄉皮耶韋-迪卡多雷（Pieve di Cadore），前往奧龍佐湖（Lago di Auronzo）欣賞碧綠湖水與三峰山遠景。",
+      "造訪多洛米蒂最大天然湖「米蘇里納湖（Lago di Misurina）」拍照散步，接著漫步冬奧小鎮科爾蒂納丹佩佐（Cortina d'Ampezzo）。",
+      "傍晚返回威尼斯本島休息（回程時間視當日山區路況調整）。"
+    ],
+    "note": "參考行程：https://www.kkday.com/zh-tw/product/589425 。行程不含餐且山區餐廳選擇有限，建議自備零食與飲用水；回程受交通影響大，請勿於當晚安排其他緊湊票券。",
+    "tips": [
+      "溫差與穿著：多洛米蒂海拔高，氣溫比威尼斯低約 5–8°C，請備妥防風薄外套、好走的運動鞋、太陽眼鏡與折疊傘。",
+      "山路防暈：全程山路彎道多、單程車程較長，易暈車者建議提前備妥暈車藥；部分山區訊號較弱，建議先下載離線地圖。",
+      "拼團提醒：集合逾時司機最多等候約 5–10 分鐘，且車內禁止攜帶熱食熱飲與氣味較重食物。"
+    ]
+  },
+  {
+    "date": "4/25", "weekday": "日", "navTitle": "威尼斯 → 佛羅倫斯", "title": "威尼斯 → 佛羅倫斯（烏菲茲美術館）", "stay": "佛羅倫斯", "level": 4,
+    "places": ["Venezia Santa Lucia", "Firenze Santa Maria Novella", "Uffizi Gallery Florence", "Ponte Vecchio Florence", "Piazza della Signoria Florence"],
+    "steps": [
+      "上午搭高速火車前往佛羅倫斯，入住或寄放行李。",
+      "安排參觀烏菲茲美術館（避開週一休館，已改至週日 4/25）。",
+      "午後逛領主廣場、老橋，晚上享用托斯卡尼料理。"
+    ],
+    "note": "4/25 義大利解放日且為週日，烏菲茲美術館已調整至此日參觀，請提前預約時段並預留假日人潮與交通緩衝。",
+    "tips": [
+      "高鐵提醒：提前 5 分鐘盯緊月台資訊，一人一機存票進站；Prima 車廂頭頂架可放 29 吋行李箱。",
+      "購物情報：佛羅倫斯領主廣場旁的 Chanel 分店貨源通常比米蘭更齊全。"
+    ]
+  },
+  {
+    "date": "4/26", "weekday": "一", "title": "佛羅倫斯聖母百花與全景", "stay": "佛羅倫斯", "level": 4,
+    "places": ["Cathedral of Santa Maria del Fiore Florence", "Piazzale Michelangelo Florence"],
+    "steps": [
+      "上午參觀聖母百花大教堂周邊，登頂需另行預約。",
+      "下午佛羅倫斯市區散步、咖啡與購物休息（烏菲茲美術館已改至週日 4/25 參觀，避開週一休館）。",
+      "傍晚前往米開朗基羅廣場看城市全景。"
+    ],
+    "note": "4/26 為週一，烏菲茲美術館已改排至 4/25（日）；當日仍需留意部分博物館或小店週一公休狀況。",
+    "tips": [
+      "登頂選擇：推薦爬「聖母百花大教堂」（有工作人員控管上下人流不會會車）；避雷建議跳過「喬托鐘樓」（樓梯極窄陡且無分流管制、頂部鐵網遮擋視線）。",
+      "百花大教堂附近有老夫妻經營的手工真皮包店，款式多但購買時記得檢查拉鍊細節；入教堂記得備好絲巾遮蔽肩膝。"
+    ]
+  },
+  {
+    "date": "4/27", "weekday": "二", "navTitle": "比薩斜塔", "title": "比薩斜塔（Pisa）一日／半日遊", "stay": "佛羅倫斯", "level": 4,
+    "places": ["Firenze Santa Maria Novella", "Leaning Tower of Pisa", "Piazza dei Miracoli Pisa"],
+    "steps": [
+      "自佛羅倫斯搭火車前往比薩（Pisa），前往奇蹟廣場（Piazza dei Miracoli）參觀比薩斜塔。",
+      "拍照與周邊散步（若欲登塔需事先預約時段並寄放隨身大件行李）。",
+      "視當天體力與時間返回佛羅倫斯市區休息或晚餐。"
+    ],
+    "note": "已移除原規劃的葡萄園品酒；若欲順遊托斯卡尼小鎮，請留意單日拉車時間與體力負荷。",
+    "tips": [
+      "火車往返比薩單程約 1 小時，奇蹟廣場停留約 1.5–2.5 小時即可掌握核心地標，午後回佛羅倫斯步調較輕鬆。"
+    ]
+  },
+  {
+    "date": "4/28", "weekday": "三", "navTitle": "佛羅倫斯 → Sorrento", "title": "佛羅倫斯 → 拿坡里順遊 → Sorrento", "stay": "Sorrento", "level": 4,
+    "places": ["Firenze Santa Maria Novella", "Napoli Centrale", "Spaccanapoli Naples", "Sorrento Italy"],
+    "steps": [
+      "上午搭高速火車至 Napoli Centrale，先寄放行李。",
+      "拿坡里老城、Via dei Tribunali 吃披薩，停留約2–3小時。",
+      "取行李後搭地方鐵路／其他接駁前往 Sorrento 入住。"
+    ],
+    "note": "這是長移動日；若疲勞，直接前往 Sorrento，拿坡里半日遊可取消。",
+    "tips": [
+      "長途移動日高鐵提醒：一人一機存好車票，大件行李放頭頂架或自備歐元硬幣上鎖專用行李區。"
+    ]
+  },
+  {
+    "date": "4/29", "weekday": "四", "title": "龐貝古城一日遊", "stay": "Sorrento", "level": 4,
+    "places": ["Sorrento railway station", "Pompei Scavi Villa dei Misteri", "Parco Archeologico di Pompei"],
+    "steps": [
+      "從 Sorrento 搭地方鐵路至 Pompei Scavi–Villa dei Misteri。",
+      "龐貝古城預留4–5小時，穿好走的鞋並攜水。",
+      "下午返回 Sorrento，晚上早點休息。"
+    ],
+    "note": "門票、入場時段與開放區域請以龐貝官方網站為準。"
+  },
+  {
+    "date": "4/30", "weekday": "五", "navTitle": "阿瑪菲海岸", "tentative": true, "travelMode": "transit", "title": "阿瑪菲海岸（渡輪／巴士・Vespa 現地選配）", "stay": "Sorrento", "level": 5,
+    "places": ["Sorrento Port", "Amalfi Italy", "Positano Italy"],
+    "steps": [
+      "先以大眾運輸（渡輪或海岸巴士）往返 Sorrento、Amalfi 與 Positano 之間，不先綁定預訂租車。",
+      "抵達海岸／當地後視當天交通、天氣、體力與駕照／保險資格，再決定是否臨時租借 Vespa 短程體驗或改以渡輪／巴士全程移動。",
+      "傍晚搭船或巴士返回 Sorrento 休息。"
+    ],
+    "note": "4/30 先暫定以大眾運輸（渡輪／巴士）為主，Vespa 列為當天抵達後可選擇的加碼方案（不預先綁定）；若現場決定租車，仍須核對駕照、雙載保險、天氣與海岸道路車流。",
+    "tips": [
+      "渡輪（如 Travelmar 或其他航線）較能避開海岸公路塞車與暈車，建議先查好春季航班與末班船時間。",
+      "Vespa 改為「到了當地再評估是否租借」可保有高度彈性，若當天人潮多或路況緊湊，直接搭船／巴士會更從容。"
+    ]
+  },
+  {
+    "date": "5/1", "weekday": "六", "navTitle": "Sorrento → 羅馬", "title": "Sorrento → 羅馬", "stay": "羅馬", "level": 4,
+    "places": ["Sorrento Italy", "Napoli Centrale", "Roma Termini", "Pantheon Rome"],
+    "steps": [
+      "上午退房，經拿坡里轉高速火車前往羅馬。",
+      "下午入住，輕鬆逛萬神殿、納沃納廣場周邊。",
+      "晚上安排羅馬餐廳。"
+    ],
+    "note": "5/1 義大利勞動節，核對交通班次與景點營業。",
+    "tips": [
+      "晚餐可開啟 TheFork App 搜尋萬神殿或納沃納周邊餐廳，部分指定時段結帳可直接享單點 8 折優惠。"
+    ]
+  },
+  {
+    "date": "5/2", "weekday": "日", "title": "羅馬競技場與古羅馬", "stay": "羅馬", "level": 4,
+    "places": ["Colosseum Rome", "Roman Forum Rome", "Palatine Hill Rome"],
+    "steps": [
+      "競技場、古羅馬廣場、帕拉提諾山安排同一區域。",
+      "建議提早預約官方入場時段。",
+      "晚上可去 Monti 街區用餐。"
+    ],
+    "note": "熱門門票須提前預訂；注意日曬與步行量。",
+    "tips": [
+      "若搶到非英語導覽場次（如義大利文地下層導覽），集合前可依現場工作人員指引下載官方多語系導覽說明輔助。"
+    ]
+  },
+  {
+    "date": "5/3", "weekday": "一", "title": "梵蒂岡", "stay": "羅馬", "level": 4,
+    "places": ["Vatican Museums", "Sistine Chapel Vatican", "St Peters Basilica Vatican"],
+    "steps": [
+      "梵蒂岡博物館、西斯汀禮拜堂與聖彼得大教堂。",
+      "視門票時段安排先後，預留安檢排隊。",
+      "晚上在羅馬市區自由活動。"
+    ],
+    "note": "博物館開放時間與宗教活動可能調整，依官方公告為準。",
+    "tips": [
+      "登頂首推：聖彼得大教堂登頂（360 度俯瞰梵蒂岡全景體驗第一名）。",
+      "語音導覽：參觀西斯汀禮拜堂壁畫時，建議搭配 Rick Steves Audio Europe 語音導覽，會清楚指引眼睛該看哪個方位。",
+      "服裝審查極嚴，禁短褲與無袖，務必隨身攜帶大絲巾或薄外套。"
+    ]
+  },
+  {
+    "date": "5/4", "weekday": "二", "title": "羅馬購物與經典廣場", "stay": "羅馬", "level": 4,
+    "places": ["Spanish Steps Rome", "Via dei Condotti Rome", "Trevi Fountain Rome", "Via del Corso Rome"],
+    "steps": [
+      "西班牙廣場、Via dei Condotti 精品街。",
+      "Via del Corso 購物，順遊特雷維噴泉。",
+      "整理行李、確認隔日機場接送與退稅。"
+    ],
+    "note": "最後一晚建議確認機場交通，購物保留退稅文件。",
+    "tips": [
+      "伴手禮情報：可順道逛羅馬的家樂福（Carrefour），找義大利麵、氣泡水造型的可愛冰箱磁鐵（非每間分店都有，遇到可入手）。"
+    ]
+  },
+  {
+    "date": "5/5", "weekday": "三", "navTitle": "返程 FCO 起飛", "title": "11:15 羅馬 FCO 起飛返程", "stay": "—", "level": 0,
+    "places": ["Rome city centre", "Leonardo da Vinci Fiumicino Airport"],
+    "steps": [
+      "早餐後退房，最晚 07:30 左右出發前往羅馬達文西機場（FCO）。",
+      "11:15 直飛班機起飛（飛行約 12.5 小時，05/06 05:40 抵達），預留退稅與國際線報到時間。"
+    ],
+    "note": "已確認出境機場為羅馬達文西機場（FCO），建議 08:15 前抵達機場辦理報到與退稅。"
+  }
+];
+const defaultYtSpots=[
+  {
+    "name": "Goyard 米蘭分店",
+    "city": "米蘭",
+    "category": "購物",
+    "query": "Goyard Milano",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 871,
+    "timeLabel": "14:31",
+    "summary": "包款顏色與款式齊全，但外頭排隊消化速度較慢，逛街需預留排隊時間。"
+  },
+  {
+    "name": "米蘭大教堂登頂",
+    "city": "米蘭",
+    "category": "景點",
+    "query": "Duomo di Milano Terraces",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 573,
+    "timeLabel": "9:33",
+    "summary": "可走上大理石屋簷近距離看雕刻與建築，上下動線分流順暢、體驗極佳；教堂一般觀光需在 17:00 前入場（之後僅限禱告）。"
+  },
+  {
+    "name": "米蘭中央車站",
+    "city": "米蘭",
+    "category": "交通",
+    "query": "Casa Italo Milano Centrale",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "",
+    "seconds": 0,
+    "timeLabel": "",
+    "summary": "米蘭 → 威尼斯 Milano Centrale to Venezia Santa Lucia"
+  },
+  {
+    "name": "威尼斯聖露西亞車站",
+    "city": "威尼斯",
+    "category": "交通",
+    "query": "Venezia Santa Lucia",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "",
+    "seconds": 0,
+    "timeLabel": "",
+    "summary": "Milano Centrale to Venezia Santa Lucia ／ 威尼斯 → 佛羅倫斯 Venezia Santa Lucia to Firenze Santa Maria Novella"
+  },
+  {
+    "name": "佛羅倫斯新聖母瑪利亞車站",
+    "city": "佛羅倫斯",
+    "category": "交通",
+    "query": "Firenze Santa Maria Novella",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "",
+    "seconds": 0,
+    "timeLabel": "",
+    "summary": "Venezia Santa Lucia to Firenze Santa Maria Novella ／ 佛羅倫斯 →  拿坡里 Firenze Santa Maria Novella to Napoli Centrale"
+  },
+  {
+    "name": "Chanel（領主廣場旁）",
+    "city": "佛羅倫斯",
+    "category": "購物",
+    "query": "Chanel Piazza della Signoria Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 856,
+    "timeLabel": "14:16",
+    "summary": "佛羅倫斯領主廣場旁分店貨源較齊全；相較之下米蘭分店可選品項較少。"
+  },
+  {
+    "name": "Flavia Leather Shop",
+    "city": "佛羅倫斯",
+    "category": "購物",
+    "query": "FP Pelletterie - Flavia Leather Shop",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 895,
+    "timeLabel": "14:55",
+    "summary": "由一對親切老夫妻經營的兩間小店，包款多且容量實用，但購買時需留意拉鍊耐用度。"
+  },
+  {
+    "name": "百花大教堂",
+    "city": "佛羅倫斯",
+    "category": "景點",
+    "query": "Cathedral of Santa Maria del Fiore Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 786,
+    "timeLabel": "13:06",
+    "summary": "旁邊有文藝復興前的洗禮堂；登頂爬樓梯會喘但俯瞰全景很美、值得一爬，上下交會處空間較小需留意。"
+  },
+  {
+    "name": "烏菲茲美術館",
+    "city": "佛羅倫斯",
+    "category": "景點",
+    "query": "Uffizi Gallery Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1610,
+    "timeLabel": "26:50",
+    "summary": "館藏豐富，影片中提到波提切利《春》與美第奇家族象徵的橘子意象，畫廊外走廊天花板也值得欣賞。"
+  },
+  {
+    "name": "學院美術館",
+    "city": "佛羅倫斯",
+    "category": "景點",
+    "query": "Galleria dell'Accademia di Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1748,
+    "timeLabel": "29:08",
+    "summary": "欣賞《大衛》雕像本尊，影片中也順帶分享佛羅倫斯大理石在雕塑與保冰保存上的運用。"
+  },
+  {
+    "name": "聖母百花大教堂登頂",
+    "city": "佛羅倫斯",
+    "category": "景點",
+    "query": "Brunelleschi Dome Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 463,
+    "timeLabel": "7:43",
+    "summary": "登頂視野開闊可遠眺山景，樓梯較窄陡但有工作人員控管上下人流、不會會車，值得安排。"
+  },
+  {
+    "name": "喬托鐘樓登頂（避雷）",
+    "city": "佛羅倫斯",
+    "category": "景點",
+    "query": "Giotto's Campanile Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 507,
+    "timeLabel": "8:27",
+    "summary": "樓梯極窄陡且無分流管制需會車，頂部視野受圍欄與鐵網遮擋，體驗較差、可考慮跳過。",
+    "priority": "避雷"
+  },
+  {
+    "name": "L’Antico Trippaio",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "L'Antico Trippaio Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 78,
+    "timeLabel": "1:18",
+    "summary": "巷弄內傳統牛肚包與燉牛肚；搭配巴西里、酸豆與鯷魚熬煮的綠色醬汁及辣粉，另有燉牛脖子肉可選，價格偏高。"
+  },
+  {
+    "name": "Vivoli",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Vivoli Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 238,
+    "timeLabel": "3:58",
+    "summary": "轉角老店，開心果口味搭配濃縮咖啡（Affogato）與脆口開心果粒，甜度較高、偏甜點口感。"
+  },
+  {
+    "name": "il Mercato Centrale Firenze 中央市場",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Mercato Centrale Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 328,
+    "timeLabel": "5:28",
+    "summary": "佛羅倫斯必逛市場，一樓有各式攤位與排隊小吃，二樓為乾淨美食街；建議早上 10 點多前往可避開排隊人潮，可安排半天逛逛。"
+  },
+  {
+    "name": "bufet F.lli Perini",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "bufet F.lli Perini Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 390,
+    "timeLabel": "6:30",
+    "summary": "中央市場旁招牌烤肉三明治，層層疊上燉滷肉、烤豬肉、甜洋蔥、綠醬、甜辣醬與大塊馬鈴薯，份量足、口味豐富。"
+  },
+  {
+    "name": "Da Nerbone",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Da Nerbone Mercato Centrale Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 514,
+    "timeLabel": "8:34",
+    "summary": "中央市場知名牛肚攤，可點牛肚包或牛肉＋牛肚拼盤（有原味燉煮與意式風味），搭配特製辣醬與烤豬肉捲，建議早點來。"
+  },
+  {
+    "name": "Edoardo il Gelato Biologico",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Edoardo il Gelato Biologico Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 890,
+    "timeLabel": "14:50",
+    "summary": "就在百花大教堂旁，傳統桶裝義式冰淇淋；推薦檸檬皮＋鼠尾草雪酪（偏酸清爽）與經典原味，開心果口味偏鹹帶甜、尾韻較甜。"
+  },
+  {
+    "name": "I'Tuscani",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "I'Tuscani Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1055,
+    "timeLabel": "17:35",
+    "summary": "佛羅倫斯丁骨牛排（Chianina 白牛），約 1.5 公斤（約 40 盎司）三分熟與生牛肉塔塔，炭火香與油花表現佳，菲力軟嫩，三人用餐約 6,500 元台幣左右（含塔塔與馬鈴薯）。"
+  },
+  {
+    "name": "Trattoria Sostanza",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Trattoria Sostanza Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1215,
+    "timeLabel": "20:15",
+    "summary": "在地家庭小餐館，需提前訂位；室內無法攝影（可用拍照紀錄），推薦奶油雞肉、朝鮮薊蛋料理與蛋白霜＋覆盆子＋巧克力豆甜點。"
+  },
+  {
+    "name": "Gelateria Della Passera",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Gelateria Della Passera Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1345,
+    "timeLabel": "22:25",
+    "summary": "過河後散步順路吃的冰淇淋店，奇異果口味表現亮眼，另有水果與堅果類口味。"
+  },
+  {
+    "name": "La Strega Nocciola",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "La Strega Nocciola Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1380,
+    "timeLabel": "23:00",
+    "summary": "傳統桶裝義式冰淇淋店，點了開心果、薰衣草與柑橘雪酪；柑橘雪酪清爽，開心果前段香甜、後段轉鹹。"
+  },
+  {
+    "name": "Gelateria La Carraia",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Gelateria La Carraia Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1447,
+    "timeLabel": "24:07",
+    "summary": "河橋對面熱門冰淇淋店，白巧克力開心果、Ricotta 起司西洋梨與百香果優格都很有特色，奶香清爽不膩。"
+  },
+  {
+    "name": "Buchetta del Vino di BABAE",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Babae Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1523,
+    "timeLabel": "25:23",
+    "summary": "佛羅倫斯特色「酒窗（Buvette）」文化代表之一，可在窗戶點酒或飲品，搭配外帶披薩或輕食。"
+  },
+  {
+    "name": "All’Antico Vinaio",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "All'Antico Vinaio Florence",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1670,
+    "timeLabel": "27:50",
+    "summary": "離烏菲茲美術館很近的知名義式三明治店，可選招牌搭配或自選最多 4 種配料（如開心果醬、火腿、櫛瓜、辣茄子等），份量很有飽足感。"
+  },
+  {
+    "name": "Carabè",
+    "city": "佛羅倫斯",
+    "category": "美食",
+    "query": "Carabè Firenze",
+    "videoUrl": "https://www.youtube.com/watch?v=GhJsnoFpda4",
+    "videoTitle": "世界好吃的牛排出現了！把牛用到極致的城市！文藝復興美食！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1794,
+    "timeLabel": "29:54",
+    "summary": "傳統鐵桶裝義式冰淇淋店，開心果口味連皮打製、偏鹹且越吃越清爽，也是影片結尾最推薦的一家 Gelato。"
+  },
+  {
+    "name": "拿坡里",
+    "city": "拿坡里",
+    "category": "交通",
+    "query": "Napoli Centrale",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "",
+    "seconds": 0,
+    "timeLabel": "",
+    "summary": "拿坡里 → 蘇連多 Napoli Centrale to Sorrento Train Station"
+  },
+  {
+    "name": "蘇連多車站",
+    "city": "蘇連多",
+    "category": "交通",
+    "query": "Sorrento Train Station",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "",
+    "seconds": 0,
+    "timeLabel": "",
+    "summary": "拿坡里 → 蘇連多 Napoli Centrale to Sorrento Train Station ／ 蘇連多 → 拿坡里 Sorrento Train Station to Napoli Centrale"
+  },
+  {
+    "name": "比薩（佛羅倫斯當日來回參考）",
+    "city": "佛羅倫斯",
+    "category": "景點",
+    "query": "Pisa Italy",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "",
+    "seconds": 0,
+    "timeLabel": "",
+    "summary": "跨城路線參考：佛羅倫斯 → 比薩當日來回約 1:18。"
+  },
+  {
+    "name": "羅馬特米尼車站",
+    "city": "羅馬",
+    "category": "交通",
+    "query": "Via Giovanni Giolitti",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "",
+    "seconds": 0,
+    "timeLabel": "",
+    "summary": "拿坡里 →  羅馬  Napoli Centrale to Via Giovanni Giolitti"
+  },
+  {
+    "name": "拿坡里老城區大教堂與廣場",
+    "city": "拿坡里",
+    "category": "景點",
+    "query": "Piazza del Gesu Nuovo Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 90,
+    "timeLabel": "01:30",
+    "summary": "剛抵達拿坡里途中經過的大型教堂與外圍熱鬧廣場，周邊巷弄有街頭表演與擺攤，充滿南義街頭生活感。"
+  },
+  {
+    "name": "拿坡里皇宮（Palazzo Reale di Napoli）",
+    "city": "拿坡里",
+    "category": "景點",
+    "query": "Palazzo Reale di Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 584,
+    "timeLabel": "09:44",
+    "summary": "緊鄰百年咖啡廳外的壯觀皇宮建築與廣場，周邊可見拿坡里特色的街頭塗鴉文化與戶外活動氛圍。"
+  },
+  {
+    "name": "翁貝托一世拱廊（Galleria Umberto I）",
+    "city": "拿坡里",
+    "category": "景點",
+    "query": "Galleria Umberto I Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 727,
+    "timeLabel": "12:07",
+    "summary": "拿坡里經典室內購物拱廊，以華麗浮誇的建築雕刻與浮雕裝飾聞名，適合散步拍照與避暑。"
+  },
+  {
+    "name": "Toledo 地鐵站",
+    "city": "拿坡里",
+    "category": "景點",
+    "query": "Toledo Metro Station Naples",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 809,
+    "timeLabel": "13:29",
+    "summary": "被評選為全球最美 15 大地鐵站之一，站內藍色馬賽克設計宛如閃亮水底世界，且幾乎沒有塗鴉，搭車順路必看（單程票約 1.3 歐）。"
+  },
+  {
+    "name": "Spaccanapoli 拿坡里老城區主街",
+    "city": "拿坡里",
+    "category": "景點",
+    "query": "Spaccanapoli Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 1092,
+    "timeLabel": "18:12",
+    "summary": "將拿坡里老城區一分為二的熱鬧街區，巷弄內隨處可見球王馬拉杜娜的壁畫、頭像與藍白彩帶應援元素。"
+  },
+  {
+    "name": "拿坡里纜車與高處夕陽夜景觀景區（Sant'Elmo／Vomero 一帶）",
+    "city": "拿坡里",
+    "category": "景點",
+    "query": "Castel Sant'Elmo Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 1159,
+    "timeLabel": "19:19",
+    "summary": "搭乘纜車上山至高處觀景區，傍晚 7 點左右可欣賞橘色夕陽、遠處維蘇威火山與如火光般點亮整座城市的百萬夜景。"
+  },
+  {
+    "name": "Gino e Toto Sorbillo",
+    "city": "拿坡里",
+    "category": "美食",
+    "query": "Gino e Toto Sorbillo Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 141,
+    "timeLabel": "02:21",
+    "summary": "拿坡里暖身首站披薩店，排隊需先登記叫號（約等30分鐘，尖峰可能更久）；品嚐炸披薩（Pizza fritta，餅皮酥脆帶油香、類似少蔥炸蔥油餅）、經典瑪格麗特（餅皮超薄軟、帶烤焦香）與披薩口味，餅皮Q彈。"
+  },
+  {
+    "name": "L'antica Pizzeria Da Michele",
+    "city": "拿坡里",
+    "category": "美食",
+    "query": "L'antica Pizzeria Da Michele Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 865,
+    "timeLabel": "14:25",
+    "summary": "拿坡里知名百年披薩老店（電影《享受吧！一個人的旅行》取景名店），人潮極旺、餅皮Q彈且番茄醬汁水潤酸香，品嚐瑪格麗特與無起司蒜香番茄口味，影片中獲得高分評價。",
+    "priority": "必去"
+  },
+  {
+    "name": "Pizzeria Brandi",
+    "city": "拿坡里",
+    "category": "美食",
+    "query": "Pizzeria Brandi Napoli",
+    "videoUrl": "",
+    "videoTitle": "",
+    "ytber": "金魚腦 Goldfish Brain",
+    "seconds": 1270,
+    "timeLabel": "21:10",
+    "summary": "自1780年起的瑪格麗特披薩發源地代表店，餅皮偏厚實帶嚼勁、醬汁濃郁濕潤，品嚐瑪格麗特與香料風味口味，具歷史傳承與經典拿坡里披薩特色。",
+    "priority": "想去"
+  },
+  {
+    "name": "Testaccio Mercato 羅馬市場",
+    "city": "羅馬",
+    "category": "購物",
+    "query": "Mercato Testaccio Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1170,
+    "timeLabel": "19:30",
+    "summary": "離市中心稍遠但非常乾淨無異味的在地傳統市場，販售新鮮蔬果、火腿起司、海鮮熟食與酒吧，中央設有座位區方便買完直接坐下享用。"
+  },
+  {
+    "name": "Carrefour 家樂福（羅馬）",
+    "city": "羅馬",
+    "category": "購物",
+    "query": "Carrefour Market Roma Italy",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 941,
+    "timeLabel": "15:41",
+    "summary": "買到義大利麵與氣泡水造型的可愛冰箱磁鐵，適合送禮或收藏（非每間分店都有）。"
+  },
+  {
+    "name": "羅馬競技場（頂層／地下層視野）",
+    "city": "羅馬",
+    "category": "景點",
+    "query": "Colosseum Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1591,
+    "timeLabel": "26:31",
+    "summary": "影片分享搶到頂層門票搭電梯上樓俯瞰全景的心得（視野極佳），並推薦在一樓外側拱門處拍攝競技場全景合照。"
+  },
+  {
+    "name": "梵蒂岡（梵蒂岡博物館／聖彼得大教堂）",
+    "city": "羅馬",
+    "category": "景點",
+    "query": "Vatican Museums",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1733,
+    "timeLabel": "28:53",
+    "summary": "城中之國朝聖，美術館內可見精緻的食物主題馬賽克地磚與拉斐爾《雅典學院》等經典館藏。"
+  },
+  {
+    "name": "羅馬競技場地下層導覽",
+    "city": "羅馬",
+    "category": "景點",
+    "query": "Colosseum Underground Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 281,
+    "timeLabel": "4:41",
+    "summary": "提前 30 天依導覽時段逐批開賣；開賣若秒殺可隔幾天隨時刷撿漏，搶到義大利文導覽可下載官方多語系導覽說明輔助。"
+  },
+  {
+    "name": "聖彼得大教堂登頂",
+    "city": "羅馬",
+    "category": "景點",
+    "query": "St Peters Basilica Cupola Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=wxsHpAa1L_w",
+    "videoTitle": "第一次去義大利必看 🇮🇹 羅馬競技場搶票、Italo 高鐵選位、我最後悔的行程",
+    "ytber": "妞妞愛麗絲 Alice",
+    "seconds": 452,
+    "timeLabel": "7:32",
+    "summary": "登頂體驗第一名，可俯瞰 360 度梵蒂岡全景；教堂內服裝規定嚴格，短褲／無袖需遮蔽。"
+  },
+  {
+    "name": "Regoli Pasticceria",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "Regoli Pasticceria Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 87,
+    "timeLabel": "1:27",
+    "summary": "羅馬經典早餐店，分成麵包點餐區與隔壁立飲咖啡吧；招牌生乳包（Maritozzo）麵包鬆軟帶淡淡柑橘香，鮮奶油冰涼清爽不膩。"
+  },
+  {
+    "name": "La Carcioferia",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "La Carcioferia Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 194,
+    "timeLabel": "3:14",
+    "summary": "主打羅馬特色朝鮮薊小吃店（可外帶），提供猶太式整朵酥炸（外脆內綿像馬鈴薯泥）與橄欖油蒜香烤朝鮮薊，另有炸菊苣。"
+  },
+  {
+    "name": "Roscioli Salumeria con Cucina",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "Roscioli Salumeria con Cucina Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 492,
+    "timeLabel": "8:12",
+    "summary": "知名熟食火腿起司吧與義式餐廳；推薦生熟火腿與 Burrata 起司拼盤，以及羅馬四大經典義大利麵（如番茄起司豬頰麵 Amatriciana、蛋黃豬頰麵 Carbonara，羊奶起司味濃郁）。"
+  },
+  {
+    "name": "Dar Filettaro a Santa Barbara",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "Dar Filettaro a Santa Barbara Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 846,
+    "timeLabel": "14:06",
+    "summary": "廣場旁在地老字號炸鱈魚店（約 €7–8），現炸鱈魚香酥熱燙；推薦搭配羅馬在地微苦清爽的菊苣鯷魚醬沙拉解膩，以及猶太傳統櫻桃派甜點。"
+  },
+  {
+    "name": "Casa Manco",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "Casa Manco Mercato Testaccio Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1280,
+    "timeLabel": "21:20",
+    "summary": "Testaccio 市場內高人氣秤重方形披薩攤（會幫忙回烤加熱）；餅皮底脆內鬆軟，推薦櫛瓜花鯷魚口味與薄片馬鈴薯甜洋蔥起司口味。"
+  },
+  {
+    "name": "Mordi & Vai",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "Mordi e Vai Mercato Testaccio Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1370,
+    "timeLabel": "22:50",
+    "summary": "Testaccio 市場內排隊名店，主打羅馬平民燉牛肉三明治；麵包沾滿肉汁夾入大塊燉牛肉與醃漬蔬菜（可請店家對半切），風味類似台式刈包。"
+  },
+  {
+    "name": "Checchino Dal 1887",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "Checchino Dal 1887 Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1455,
+    "timeLabel": "24:15",
+    "summary": "市場旁創立於 1887 年的百年經典羅馬菜餐廳，氣氛正式適合約會；招牌「羅馬式燉牛尾」軟爛脫骨富含膠質、番茄醬汁層次豐富，提拉米蘇咖啡香濃且不含酒。"
+  },
+  {
+    "name": "Fuorinorma",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "Fuorinorma Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1700,
+    "timeLabel": "28:20",
+    "summary": "羅馬競技場附近的可步行抵達的自選配料帕里尼（歐式潛艇堡，約 €13 適合兩人分食）；外皮烤得酥脆，可自選烤豬肉、生火腿、櫛瓜、蘑菇、馬鈴薯與芝麻葉。"
+  },
+  {
+    "name": "I Supplì dei Coronari",
+    "city": "羅馬",
+    "category": "美食",
+    "query": "I Suppli dei Coronari Rome",
+    "videoUrl": "https://www.youtube.com/watch?v=1MuvrmO2MtM",
+    "videoTitle": "歐洲世界小吃！首選義大利！隱藏市場的櫛瓜花Pizza！傳說中的朝鮮薊！早餐必吃生乳包！羅馬經典義大利麵！",
+    "ytber": "痛風老饕易胖體質",
+    "seconds": 1805,
+    "timeLabel": "30:05",
+    "summary": "羅馬在地炸飯糰專賣小店（有內用座位，約 €3.5 親民價）；外皮超酥脆、米心保有一點嚼勁，經典番茄起司口味拉絲感十足、酸香順口（另有黑胡椒羊奶起司口味）。"
+  }
+];
+const changelog=[
+  {
+    "version": "v1.8.6-beta-4",
+    "date": "2026-12-19",
+    "summary": "測試版 v1.8.6-beta-4：待辦清單改固定 ID 並補項目、列印自動展開、導覽分組與「今天」按鈕、首頁路線圖與待確認項目整理",
+    "details": [
+      "出國前待辦清單改用固定 ID 記錄勾選（沿用原本 todo0–todo10 的已勾狀態），之後可在任意位置新增項目；新增護照／入境規定、旅平險與 eSIM、海外刷卡、Vespa 駕照保險、住宿稅現金、退稅文件等項目，並依準備順序重新排列。",
+      "列印／存 PDF 前自動展開所有收合區塊，列印後還原。",
+      "側欄／手機底部導覽加入分組標籤（總覽與準備、每日行程、紀錄）與「📍 今天」按鈕（旅行期間跳到當日行程，其餘時間回首頁）；首頁新增出發倒數／旅行第 N 天提示。",
+      "首頁路線圖：多洛米蒂連線改為紫色虛線並在圖例新增「巴士/拼團」。",
+      "Open Items：已完成項目收合為「已定案／已調整」，新增 4/24 多洛米蒂「確認開團與當晚回程」待確認項目。"
+    ]
+  },
+  {
+    "version": "v1.8.6-beta-3",
+    "date": "2026-12-19",
+    "summary": "測試版 v1.8.6-beta-3：多洛米蒂行程同步全站、修正影片時間點／同步／城市標註，景點牆改以雲端試算表為主",
+    "details": [
+      "4/24 多洛米蒂山一日遊同步全站：首頁路線圖與區域說明的 Murano/Burano 改為多洛米蒂；行前搶票表與待辦清單新增 KKday 預訂項目。",
+      "側欄導覽列標題改由 navTitle 欄位控制，避免 4/24 等標題被截斷；4/24 與 4/30 的 Google Maps 交通模式改由行程資料 travelMode 欄位決定（4/24 driving、4/30 改為 transit），4/30「暫定」標記改由 tentative 欄位控制。",
+      "影片快捷點：試算表／預設資料把 MM:SS 誤匯成 HH:MM:SS（如 14:31:00 實為 14:31）的問題，normalizeSheetTimeLabel 改為一律還原（含 :59 進位誤差），並自動修正本機快取舊資料。",
+      "交通站點城市修正並合併重複條目（威尼斯聖露西亞、佛羅倫斯 SMN、拿坡里、蘇連多車站）；每日頁面改用城市欄位精確比對，4/26 不再帶出威尼斯。",
+      "景點牆改以 Google 試算表為主：移除每列「編輯／刪除」按鈕；試算表同步時保留本機「新增／批次匯入」的預覽項目，不再整份覆蓋。",
+      "行前搶票表順序修正：4/25 烏菲茲排在 4/26 百花大教堂之前。"
+    ]
+  },
+  {
+    "version": "v1.8.6-beta-2",
+    "date": "2026-12-19",
+    "summary": "測試版 v1.8.6-beta-2：修正 4/24 多洛米蒂 Google Maps 路線查詢字串與預設交通模式",
+    "details": [
+      "將 Day 03（4/24）路線端點與中途點簡化為 Venezia Santa Lucia、Pieve di Cadore、Lago di Auronzo、Lago di Misurina、Cortina d'Ampezzo，避免 Google Maps 多點路線在特定湖泊關鍵字（如 Lago di Auronzo Italy）出現找不到地點。",
+      "將 Day 03（4/24）Google Maps 路線預設 travelmode 改為 driving（與 4/30 相同），避免山區路線預設套用 transit 查無結果。"
+    ]
+  },
+  {
+    "version": "v1.8.6-beta-1",
+    "date": "2026-12-19",
+    "summary": "測試版 v1.8.6-beta-1：威尼斯第二天（4/24）由離島改為多洛米蒂山一日遊",
+    "details": [
+      "將 Day 03（4/24 六）原訂的 Murano ＋ Burano 離島行程替換為「多洛米蒂山一日遊（米蘇里納湖＆科爾蒂納）」，參考 KKday 產品 589425 中文團路線：威尼斯 07:45 集合 → 皮耶韋-迪卡多雷 → 奧龍佐湖 → 米蘇里納湖 → 科爾蒂納丹佩佐。",
+      "更新當日 Google 地圖路線點（places）、行程步驟（steps）、注意事項（note）與山區溫差／暈車／不含餐實戰提醒（tips）。",
+      "於「移除景點紀錄」補登 4/24 Murano ＋ Burano 離島行程替換原因，並更新全站版本標示與 KML 匯出檔名為 v1.8.6-beta-1。"
+    ]
+  },
+  {
+    "version": "v1.8.5",
+    "date": "2026-12-19",
+    "summary": "正式進版 v1.8.5：整合 Google 試算表經緯度直讀與 KML 匯出防呆機制",
+    "details": [
+      "同步試算表時（syncFromGoogleSheet）新增讀取「經緯度」欄（相容逗號分隔 lat, lng 及分欄「緯度」「經度」）與「KML匯出」標記欄，直接帶入每筆地點座標。",
+      "KML 匯出（yt-export-kml）改為優先採用試算表座標（自動轉為 KML 規定之經度,緯度,0），其次才查閱前端 coordsLookup／queryCoordsLookup，並正式移除會導致大量地標重疊的城市預設中心點（cityFallback）。",
+      "自動略過「KML匯出 = N」的非實體提醒或泛稱列，以及缺座標的項目；匯出後自動提示實際匯出筆數與略過清單，並動態修正 Document 與 Folder 的數量描述。",
+      "更新全站版本標示與 KML 匯出檔名為 v1.8.5。"
+    ]
+  },
+  {
+    "version": "v1.8.4",
+    "date": "2026-12-18",
+    "summary": "正式進版 v1.8.4：修正 KML 座標、升級多選篩選與同步試算表最新分類／優先度",
+    "details": [
+      "擴充 KML 匯出座標對照（coordsLookup、queryCoordsLookup 與正規化比對）及交通站點城市防呆，修正佛羅倫斯美食、拿坡里與車站定位錯位。",
+      "景點牆分類、城市與優先等級篩選改為可多選的點擊展開下拉選單，並與地圖分頁及路線連結連動。",
+      "同步 Google 試算表最新分類（景點、餐廳、點心、購物、交通、其他）與優先等級順序（必去、想去、備選、普通、避雷、未指定）；KML 匯出保留 6 組分類圖標，顏色改為預設黑色、僅「必去」為紅色。"
+    ]
+  },
+  {
+    "version": "v1.8.3",
+    "date": "2026-12-17",
+    "summary": "正式進版 v1.8.3：由 v1.8.3-beta 升版為正式版，支援試算表純網址欄直接同步影片連結",
+    "details": [
+      "正式由 v1.8.3-beta 升版為正式版 v1.8.3，納入 syncFromGoogleSheet() 純網址欄自動辨識與列內 YouTube 網址擷取邏輯，讓試算表新增的純網址欄位可直接帶出 videoUrl 並搭配時間秒數產生跳轉連結。",
+      "更新全站版本標示與 KML 匯出檔名為 v1.8.3，並於變更紀錄保存測試版與正式版歷程。"
+    ]
+  },
+  {
+    "version": "v1.8.3-beta",
+    "date": "2026-12-17",
+    "summary": "同步邏輯支援試算表純網址欄直接帶出影片連結（含金魚腦 Goldfish Brain 等項目）",
+    "details": [
+      "在 syncFromGoogleSheet() 中新增純網址欄位自動辨識與列內 YouTube 網址擷取邏輯，支援讀取試算表新增的純網址欄（如含「純網址」「影片網址」「YouTube 網址」「連結」等欄名，或直接寫入／抓出的完整 YouTube 網址）。",
+      "同步時優先採用試算表純網址欄提供的影片連結作為 videoUrl，並搭配時間秒數自動組出跳轉時間軸，解決 CSV 只匯出「▶ 觀看片段」顯示文字導致部分影片快捷連結消失的問題。",
+      "更新全站版本標示與 KML 匯出檔名為 v1.8.3-beta，並記錄此測試版變更至變更明細。"
+    ]
+  },
+  {
+    "version": "v1.8.2",
+    "date": "2026-12-17",
+    "summary": "正式進版 v1.8.2：由 v1.8.2-beta_2 升版為正式版（影片時間格式由 Google 試算表直接處理）",
+    "details": [
+      "直接由 v1.8.2-beta_2 升版為正式版 v1.8.2，保留統一每日行程區塊階級與收合開關、新增「🏨 住宿資訊」卡片與威尼斯 Airbnb 住宿資料、支援 Google 試算表「住宿」分頁同步，以及當日經過地圖集總表「預設／全選／自訂」分類篩選按鈕。",
+      "影片時間欄位格式問題已由 Google 試算表端直接解決，HTML 旅遊書本體維持既有機制不另行修改。",
+      "更新全站版本標示與 KML 匯出檔名為 v1.8.2。"
+    ]
+  },
+  {
+    "version": "v1.8.2-beta_2",
+    "date": "2026-12-17",
+    "summary": "當日經過地圖集總表新增「預設／全選／自訂」分類篩選按鈕",
+    "details": [
+      "在每日行程「📌 當日經過地圖集總表」標題旁新增「預設」、「全選」、「自訂」三個篩選按鈕。",
+      "預設：篩選並顯示除「交通」以外的所有分類項目。",
+      "全選：顯示包含「交通」在內的全部項目。",
+      "自訂：點擊展開該日出現的所有分類選項（多選膠囊標籤），使用者可自由勾選要顯示的分類；再次點擊「自訂」可收合選項列。"
+    ]
+  },
+  {
+    "version": "v1.8.2-beta",
+    "date": "2026-12-17",
+    "summary": "住宿資訊鍵入每日行程並支援 Google 試算表新分頁（住宿）同步更新",
+    "details": [
+      "將已擷取的威尼斯 Airbnb 住宿資訊（房東 Mara E Eugenio、Calle Priuli dei Cavaletti, 105、4/22 15:00 入住、4/25 10:00 退房、centro storico / vista tetti / ascensore / A/C）鍵入 4/22–4/24 入住夜與 4/25 退房日之「🏨 住宿資訊」卡片。",
+      "新增住宿資料結構（defaultStays）與本地快取同步機制，支援從 Google 試算表「住宿」分頁（或含住宿欄位的 CSV）抓取並在按下「🔄 立即同步」時統一更新各日行程的住宿卡片。",
+      "提供住宿分頁 CSV 範本與欄位說明，方便後續在 Google 試算表「住宿」分頁維護並一鍵同步至旅遊書。"
+    ]
+  },
+  {
+    "version": "v1.8.2-beta",
+    "date": "2026-12-17",
+    "summary": "正式進版 v1.8.2-beta：統一每日行程區塊階級與收合開關，並新增「🏨 住宿資訊」卡片",
+    "details": [
+      "將每日行程頁（Day 01 – Day 14）中的「📖 當日行程」、「⚠️ 注意事項」、「💡 現場實戰與避雷提醒」與「📌 當日經過地圖集總表」統一調整為同一層級標題與內容容器樣式，每個區塊右側新增上下切換箭頭開關（▴ / ▾）。",
+      "在每日「📖 當日行程與提醒」下方、「📌 當日經過地圖集總表」上方，新增可收合的「🏨 住宿資訊」卡片，自動帶入當晚入住城市並預留飯店名稱／地址與 Check-in / Out 欄位（5/5 返程日顯示無住宿需求）。",
+      "正式由 v1.8.2-beta-beta 進版為 v1.8.2-beta，更新全站版本標示與 KML 匯出檔名。"
+    ]
+  },
+  {
+    "version": "v1.8",
+    "date": "2026-12-17",
+    "summary": "正式進版 v1.8：同步最新共享景點牆資料庫（58 筆、新增交通站點與優先度標記），並於總表與每日地圖集最後面加上「優先等級」欄位",
+    "details": [
+      "正式由 1.8BETA 進版為 v1.8，更新全站版本標示與 KML 匯出檔名。",
+      "從共享景點牆資料庫同步最新 58 筆地點（含米蘭中央車站、威尼斯聖露西亞車站、佛羅倫斯新聖母瑪利亞車站、蘇連多車站、拿坡里、羅馬特米尼車站等交通站點與美食／景點／購物項目）。",
+      "在「影片地點總表」與每日行程「當日經過地圖集總表」最後面加上獨立「優先等級」欄位與篩選選單，支援「必去」、「想去」、「備選」、「避雷」標籤顯示。"
+    ]
+  },
+  {
+    "version": "v1.80-beta",
+    "date": "2026-12-16",
+    "summary": "景點牆串接 Google 試算表 CSV 自動同步（含優先度、排入日期與共同備註標籤）",
+    "details": [
+      "開啟旅遊書時自動從已發佈的 Google 試算表 CSV 抓取最新地點清單，並同步更新「景點牆」與每日行程下方的「當日經過地圖集總表」。",
+      "在試算表填寫的「想去程度／優先度（必去／想去／備選／避雷）」、「排入日期」與「共同備註」會自動以彩色膠囊標籤顯示於摘要上方。",
+      "內建離線快取防呆：若處於無網路環境或瀏覽器阻擋本機連線，會自動退回顯示上次同步的本機快取或內建清單，並可隨時按「🔄 立即同步」手動更新。"
+    ]
+  },
+  {
+    "version": "v1.79-beta",
+    "date": "2026-12-16",
+    "summary": "景點牆置頂 Google 地圖新增「開啟 / 隱藏地圖」切換鈕（狀態自動記憶）",
+    "details": [
+      "在景點牆「總覽 Google 地圖」標題列右側新增「🙈 隱藏地圖 / 🗺️ 開啟地圖」切換按鈕，隱藏地圖時保留分類分頁並自動加大下方總表可視高度。",
+      "若地圖處於隱藏狀態時點擊總表任一地點名稱，會自動展開地圖並定位至該地點；展開/隱藏狀態同步保存於本機瀏覽器。"
+    ]
+  },
+  {
+    "version": "v1.78",
+    "date": "2026-12-16",
+    "summary": "正式進版 v1.78：景點牆置頂地圖＋可捲動總表、摘要單行點擊展開、修正羅馬家樂福定位",
+    "details": [
+      "將「總覽 Google 地圖」設為置頂固定（sticky），下方緊接篩選器與獨立可向下捲動的「影片地點總表」（表頭固定），滑動瀏覽時地圖持續保持在上方。",
+      "將「景點牆工具列」與「如何存成一個專屬 Google 地圖集」折疊說明移至最下方卡片。",
+      "總表與每日地圖集總表的「影片介紹摘要」改為預設單行顯示，點擊即可展開／收合完整內容。",
+      "修正「Carrefour 家樂福（羅馬）」地圖查詢關鍵字（Carrefour Market Roma Italy），避免誤定位至巴黎 Carrefour de Rome。"
+    ]
+  },
+  {
+    "version": "v1.76",
+    "date": "2026-12-15",
+    "summary": "正式進版 v1.76：景點牆「Google 地圖集」說明改為預設收合折疊區塊",
+    "details": [
+      "將前版（v1.7.5-v2）調整的「景點牆」上方『如何存成一個專屬 Google 地圖集』說明折疊區塊正式納入 v1.76 版本。",
+      "預設收合（<details class=\"tips\">），點擊標題列可展開或收合方法一、方法二與方法三，減少手機瀏覽滑動負擔。",
+      "更新全書版本標示、KML 匯出檔名與版本變更紀錄。"
+    ]
+  },
+  {
+    "version": "v1.7.5",
+    "date": "2026-12-15",
+    "summary": "正式進版 v1.7.5：收斂 4/30 阿瑪菲海岸大眾運輸為主、Vespa 現地選配定案",
+    "details": [
+      "將前版（v1.7.4-beta-v4）確認的 4/30 阿瑪菲海岸規劃（先以渡輪／巴士往返，Vespa 改為當天抵達海岸後視況選擇的加碼方案）正式納入 v1.7.5 穩定版本。",
+      "更新全書版本標示、KML 匯出檔名與版本變更紀錄。"
+    ]
+  },
+  {
+    "version": "v1.7.4-beta-v4",
+    "date": "2026-12-15",
+    "summary": "4/30 往返阿瑪菲海岸改以大眾運輸為主，Vespa 調整為當日可選方案",
+    "details": [
+      "將 4/30（五）阿瑪菲海岸行程調整為先以大眾運輸（渡輪／巴士）往返，Vespa 改列為當天抵達後依天氣、路況與興致選擇的加碼項目，不再預先暫定綁定。",
+      "同步更新 4/30 當日行程、首頁提醒、訂票時程表、Open Items 與待辦清單。"
+    ]
+  },
+  {
+    "version": "v1.7.4-beta-v3",
+    "date": "2026-12-15",
+    "summary": "烏菲茲美術館改至週日（4/25）參觀，避開 4/26 週一休館",
+    "details": [
+      "將烏菲茲美術館（Uffizi Gallery）由原本待調整的 4/26（一）改排至 4/25（日），並同步更新 4/25 與 4/26 當日行程、訂票時程表、首頁提醒與待辦清單。",
+      "提醒 4/25 適逢週日與義大利解放日，預約烏菲茲時段時請留足高鐵抵達與寄放行李的緩衝時間。"
+    ]
+  },
+  {
+    "version": "v1.7.4-beta",
+    "date": "2026-12-15",
+    "summary": "首頁地圖簡圖改為極簡線條與色塊手繪風，保留城市／景點階層與交通分色",
+    "details": [
+      "去除漸層與投影，改以微斜剖面底紋、奶油白陸地色塊與俐落深墨線勾勒手繪旅遊手札感，羅馬終點站以赤陶紅純色塊標示。",
+      "完整保留 5 大起訖／住宿城市大點、拿坡里與周邊景點小點階層，以及高鐵（橘）、區間／私鐵（藍）、渡輪／水上巴士＋Vespa（水藍）、市區地鐵／步行（綠）連線配色。"
+    ]
+  },
+  {
+    "version": "v1.7.3-beta",
+    "date": "2026-12-15",
+    "summary": "首頁路線圖改將拿坡里設為順遊小點，並依交通方式以顏色區分移動連線",
+    "details": [
+      "將「拿坡里（順遊）」調整為小點，大點聚焦 5 大主要起訖／住宿城市（米蘭、威尼斯、佛羅倫斯、Sorrento、羅馬）。",
+      "城市與景點連線依交通工具分色：橘色實線為城際高鐵（Italo／義鐵）、藍色實線／虛線為區間車與私鐵（比薩、龐貝、拿坡里↔Sorrento）、水藍色虛線為渡輪／水上巴士與 Vespa（離島、阿瑪菲海岸）、深綠色虛線為市區地鐵／步行。"
+    ]
+  },
+  {
+    "version": "v1.7.2-beta",
+    "date": "2026-12-15",
+    "summary": "優化首頁義大利地圖視覺階層：大點標示城市並互相連線、小點標示景點並連回所屬城市",
+    "details": [
+      "將首頁地圖改為 Hub & Spoke 階層結構：大圓點標示主要城市（米蘭、威尼斯、佛羅倫斯、拿坡里、Sorrento、羅馬）並以橘色主線串聯城市間移動路徑。",
+      "小圓點標示周邊重點景點（Murano/Burano、比薩斜塔、梵蒂岡、龐貝古城、阿瑪菲/波西塔諾），並以虛線各自連回所屬城市。"
+    ]
+  },
+  {
+    "version": "v1.7.1-beta",
+    "date": "2026-12-15",
+    "summary": "暫緩自駕並納入首頁 Open Items 清單；首頁新增義大利全行程路線標註地圖",
+    "details": [
+      "首頁新增「🗺️ 義大利蜜月路線總覽地圖」，以視覺化路線圖標示 8 處重點城市與住宿／順遊據點，並附上 Google Maps 多點路線連結。",
+      "首頁新增「📌 Open Items（待確認／保留彈性事項）」區塊，將「義大利自駕計畫（托斯卡尼／鄉間延伸）」納入待定項目，與烏菲茲週一休館對調、4/30 Amalfi Vespa 雙載等事項集中追蹤。"
+    ]
+  },
+  {
+    "version": "v1.7-beta",
+    "date": "2026-12-15",
+    "summary": "加入「妞妞愛麗絲 Alice」義大利旅遊分享影片（wxsHpAa1L_w）9 筆地點／購物重點與摘要粗體標註",
+    "details": [
+      "新增羅馬競技場地下層導覽、聖彼得大教堂登頂、聖母百花大教堂登頂、喬托鐘樓登頂（避雷）、米蘭大教堂登頂等 5 筆景點與 4 筆購物資訊至地圖集。",
+      "摘要欄位支援 **粗體** 重點標註渲染，並於總表與每日行程地圖集同步呈現。",
+      "於工具列新增「📄 匯出地圖 CSV」按鈕，支援依目前篩選匯出分層 KML 檔（Folder 對應圖層）以便匯入 Google 我的地圖（My Maps）。"
+    ]
+  },
+  {
+    "version": "v1.5",
+    "date": "2026-12-14",
+    "summary": "保留 v1.4 完整版面與樣式，更新地圖集資料（22 筆）並於每日行程下方加入當日經過地圖集總表",
+    "details": [
+      "完整保留 v1.4 視覺設計、分頁架構與本機儲存邏輯（localStorage 鍵名 italy-book-2027-v1）。",
+      "將已整理的佛羅倫斯 17 處 YouTube 美食／景點與跨城路線地點更新至預設地圖集（defaultYtSpots）。",
+      "於每日行程頁面下方新增「📌 當日經過地圖集總表」，依當日經過城市／關鍵字自動列出相關地圖集地點、地圖連結與影片時間點快捷跳轉。"
+    ]
+  },
+  {
+    "version": "v1.4",
+    "date": "2026-12-14",
+    "summary": "新增「YouTube 影片懶人包與地圖集」分頁，支援 Google 地圖標註、總表與影片時間軸快捷跳轉",
+    "details": [
+      "新增專屬分頁「🎬 YouTube 影片懶人包與地圖集」（#page-ytmap），內建地點 Google 地圖預覽、全點路線連結與儲存成「Google 地圖集」操作指引。",
+      "建立「影片地點總表」，包含名稱、分類、地圖連結、影片快捷點（點擊直接跳轉影片對應時間軸）與摘要，並支援搜尋、分類篩選與新增自訂影片地點（存於本機）。"
+    ]
+  },
+  {
+    "version": "v1.3",
+    "date": "2026-12-14",
+    "summary": "重作「實用 APP」分頁並移至總表之後，新增 TwoDeerMan 旅遊導覽與精簡航班資訊",
+    "details": [
+      "將「實用 APP」分頁重作並安排在「首頁・總表」之後，新增「TwoDeerMan 旅遊導覽」介紹、下載連結與功能重點。",
+      "首頁「已確認航班資訊」僅保留去程與回程航班內容，移除票務行李與住宿分配方塊。"
+    ]
+  },
+  {
+    "version": "v1.2",
+    "date": "2026-12-14",
+    "summary": "4/27 改排比薩斜塔，並新增「移除景點紀錄」分頁",
+    "details": [
+      "將 4/27 行程調整為比薩斜塔（Pisa），並於訂票時程表補充比薩斜塔預約資訊。",
+      "新增獨立分頁「🗑️ 移除景點紀錄」，記錄移除的「托斯卡尼葡萄園品酒（Chianti 酒莊）」與調整原因。"
+    ]
+  },
+  {
+    "version": "v1.1",
+    "date": "2026-12-14",
+    "summary": "正式發布 1.1 版：確認航班資訊、建立依參觀順序的訂票日期表與行前／現場提醒",
+    "details": [
+      "確認直飛航班資訊：去程 04/21 23:15 出發 → 04/22 07:50 抵米蘭 MXP（14.6h）；回程 05/05 11:15 羅馬 FCO 起飛 → 05/06 05:40 抵達（12.5h），官網分開買、每人 2×23kg 託運。",
+      "獨立出「📋 行前準備與搶票攻略」分頁，依參觀順序建立「景點門票與高鐵搶票時程表」，列出各項開放搶票日期（含 2027/04/02 台灣 14:45 競技場搶票時差）與官方網站。",
+      "於每日行程頁面下方新增「💡 現場實戰與避雷提醒」區塊（涵蓋教堂登頂推薦與喬托鐘樓避雷、17:00 入場限制、高鐵一人一機存票與購物情報）。"
+    ]
+  },
+  {
+    "version": "v1.0",
+    "date": "2026-12-14",
+    "summary": "建立初始版本（Italy_Honeymoon_Travel_Book_2027.html）",
+    "details": [
+      "載入 14 天 13 晚義大利蜜月基礎行程（威尼斯 3 晚、佛羅倫斯 3 晚、Sorrento 3 晚、羅馬 4 晚）。",
+      "建立互動旅遊書功能與「更改紀錄」追蹤頁。"
+    ]
+  }
+];
+let openItems=[
+  {
+    id:'oi-self-drive',
+    status:'🟡 暫緩／待評估',
+    title:'義大利自駕行程（托斯卡尼小鎮／鄉間延伸）',
+    note:'目前先不排入正式每日行程，保留彈性；若後續決定加入，建議安排在佛羅倫斯期間（避開市區 ZTL 限行區）或南義特定路段，並提前備妥國際駕照與確認住宿停車位。'
+  },
+  {
+    id:'oi-uffizi-mon',
+    done:true,
+    status:'✅ 已調整（4/25 日）',
+    title:'烏菲茲美術館避開週一休館 → 改至 4/25（日）',
+    note:'已將烏菲茲美術館改排至 4/25（日）前往佛羅倫斯當日／後續安排，避開 4/26 週一休館，下訂門票時請選 4/25 場次。'
+  },
+  {
+    id:'oi-pisa-scope',
+    status:'🟡 待定',
+    title:'4/27 比薩斜塔登塔預約與順遊安排',
+    note:'已確定主軸為比薩斜塔，尚待決定是否購買登塔時段票，以及午後是否順遊周邊小鎮或直接回佛羅倫斯。'
+  },
+  {
+    id:'oi-dolomites',
+    status:'🟡 待確認',
+    title:'4/24 多洛米蒂山一日遊：確認開團與當晚回程',
+    note:'KKday 中文團、威尼斯 07:45 集合。付款前確認 4/24 有出團、取消規則與季節性路況；回程時間不確定，請避免當晚排其他票券，並留意 4/25 早班高鐵＋烏菲茲的緩衝。'
+  },
+  {
+    id:'oi-amalfi-vespa',
+    status:'🚌 大眾運輸為主・Vespa 現地選配',
+    title:'4/30 阿瑪菲海岸改以大眾運輸為主，Vespa 列為當日可選方案',
+    note:'往返先暫定搭渡輪或巴士，Vespa 放在當天抵達海岸後依天氣、路況與興致再決定是否租借，不預先綁定。'
+  }
+];
+let todos=[
+  {id:'todo-passport',t:'確認護照效期，並查證最新入境規定（含 ETIAS／EES 實施時程）'},
+  {id:'todo-insurance-sim',t:'投保旅平險／不便險，準備 eSIM 或網路方案'},
+  {id:'todo-cards',t:'設定海外刷卡（開通海外交易、備用卡分開放、確認 PIN）'},
+  {id:'todo0',t:'預訂威尼斯、佛羅倫斯、Sorrento、羅馬共 13 晚住宿'},
+  {id:'todo1',t:'註冊 Italo 會員並訂購 4 段城際高鐵票（2026/12 底–2027/01 月中早鳥開賣，優先選 Prima）'},
+  {id:'todo10',t:'預訂 4/24 多洛米蒂山一日遊（KKday 中文團）：先確認該日有開團、集合地點與取消規則'},
+  {id:'todo2',t:'預訂 4/25（日）佛羅倫斯烏菲茲美術館門票（已避開 4/26 週一休館）'},
+  {id:'todo3',t:'2027/01/23 起預訂威尼斯總督宮門票'},
+  {id:'todo4',t:'2027/02/22–02/26 依序預訂米蘭大教堂登頂、聖馬可大教堂、佛羅倫斯百花大教堂登頂'},
+  {id:'todo5',t:'2027/03/04 起（提前 60 天）搶訂梵蒂岡博物館第一批入場時段'},
+  {id:'todo6',t:'2027/03 月中起留意比薩斜塔預約；2027/03/29 起預訂龐貝古城門票；留意 4/30 阿瑪菲海岸春季船班（Vespa 留待當日視況選擇）'},
+  {id:'todo7',t:'🔥 2027/04/02 台灣 14:45 起（提前 30 天）搶「羅馬競技場／地下層導覽」門票'},
+  {id:'todo8',t:'確認 5/1 義大利勞動節高鐵與景點營業班次'},
+  {id:'todo-vespa-license',t:'若 4/30 現場想租 Vespa：事先確認國際駕照與雙載保險'},
+  {id:'todo-city-tax',t:'預留歐元現金：部分住宿的城市住宿稅（city tax）需現場繳付，依各住宿通知為準'},
+  {id:'todo-tax-refund',t:'準備退稅文件（護照、購物單據、未使用商品），5/5 08:15 前到機場辦理'},
+  {id:'todo9',t:'下載 Rick Steves Audio Europe（預載語音導覽）、TheFork（餐廳訂位折扣）與 TwoDeerMan 旅遊導覽'}
+];
+const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vROOSESeTvNT5YbD18d8N0B2yDhppKtEeYt9_AyBgPUGw7D7OyQMMiiaZeoHtI4vXbzqkS9YKddXsu1/pub?gid=0&single=true&output=csv';
+const KNOWN_YT_IDS=['wxsHpAa1L_w','GhJsnoFpda4','1MuvrmO2MtM'];
+const STATION_CITY_RULES=[[/venezia santa lucia/i,'威尼斯'],[/firenze santa maria novella/i,'佛羅倫斯'],[/napoli centrale/i,'拿坡里'],[/sorrento train station|sorrento railway/i,'蘇連多'],[/milano centrale/i,'米蘭'],[/giovanni giolitti|roma termini/i,'羅馬']];
+function parseCsvRows(text){
+  const rows=[];
+  let row=[],cell='',inQuotes=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i],next=text[i+1];
+    if(inQuotes){
+      if(ch==='"'&&next==='"'){cell+='"';i++;}
+      else if(ch==='"'){inQuotes=false;}
+      else{cell+=ch;}
+    }else{
+      if(ch==='"'){inQuotes=true;}
+      else if(ch===','){row.push(cell);cell='';}
+      else if(ch==='\r'&&next==='\n'){row.push(cell);rows.push(row);row=[];cell='';i++;}
+      else if(ch==='\n'||ch==='\r'){row.push(cell);rows.push(row);row=[];cell='';}
+      else{cell+=ch;}
+    }
+  }
+  if(cell.length||row.length){row.push(cell);rows.push(row);}
+  return rows;
+}
+function normalizeSheetTimeLabel(raw){
+  const s=String(raw||'').trim();
+  if(!s||s==='—'||s==='-')return '';
+  // Google Sheets exports MM:SS as HH:MM:SS (e.g. 24:07:00 = 24m07s); a trailing :59 is a rounding artefact of the same bug (9:32:59 = 9m33s)
+  const m=s.match(/^(\d{1,2}):(\d{2}):(00|59)$/);
+  if(m){
+    let mm=parseInt(m[1],10),ss=parseInt(m[2],10);
+    if(m[3]==='59'){ss+=1;if(ss===60){ss=0;mm+=1}}
+    return mm+':'+String(ss).padStart(2,'0');
+  }
+  return s;
+}
+function parseSecondsInput(val){
+  if(typeof val==='number'&&!isNaN(val))return Math.max(0,Math.floor(val));
+  let s=String(val||'').trim();
+  if(!s)return 0;
+  if(/^\d+$/.test(s))return parseInt(s,10);
+  let parts=s.split(':').map(n=>parseInt(n,10));
+  if(parts.some(isNaN))return 0;
+  if(parts.length===2)return parts[0]*60+parts[1];
+  if(parts.length===3)return parts[0]*3600+parts[1]*60+parts[2];
+  return 0;
+}
+function normalizeSpotsList(list){
+  const out=[],seen=new Map();
+  (list||[]).forEach(sp0=>{
+    if(!sp0||!sp0.name)return;
+    let sp=sp0;
+    if(!sp.local){
+      if(/^\d{1,2}:\d{2}:(00|59)$/.test(sp.timeLabel||'')&&KNOWN_YT_IDS.some(v=>(sp.videoUrl||'').includes(v)||!sp.videoUrl)){
+        const nl=normalizeSheetTimeLabel(sp.timeLabel);
+        sp=Object.assign({},sp,{timeLabel:nl,seconds:parseSecondsInput(nl)});
+      }
+      if((sp.category||'').trim()==='交通'){
+        const r=STATION_CITY_RULES.find(x=>x[0].test(sp.query||''));
+        if(r)sp=Object.assign({},sp,{city:r[1]});
+        const prev=seen.get(sp.name.trim());
+        if(prev){
+          if(sp.summary&&!(prev.summary||'').includes(sp.summary))prev.summary=((prev.summary||'')+' ／ '+sp.summary).replace(/^ ／ /,'');
+          return;
+        }
+        seen.set(sp.name.trim(),sp);
+      }
+    }
+    out.push(sp);
+  });
+  return out;
+}
+const NEWLOG=[{version:"v2.0.1-beta-1",date:"2026-12-21",summary:"待辦加上「開始」與「期限」、會賣完的排前面",details:["試算表「待辦」分頁新增「會賣完」欄（E），填 Y 的項目（限量票券、搶位）在進行中排最前面並標「🔥 會賣完」；沒有時間壓力、不會賣完的排在後面。","試算表「待辦」分頁新增兩欄：開始（C）、期限（D），格式 2027/01/23；只填月/日也可以（1–6 月視為 2027，7–12 月視為 2026）。","待辦清單依狀態排序：進行中（依期限先後）→ 尚未開始（淡色，顯示幾天後開始）→ 已完成；每項顯示「開始」「期限」，期限 14 天內顯示剩幾天、逾期或當天截止以警示色標出。","「今天」頁的待辦卡片顯示逾期／14 天內到期的項數，下一步 3 項改成進行中、期限最近的項目並附期限。"]},{version:"v2.0.0",date:"2026-12-20",summary:"全新介面重製：底部四分頁、資料改由試算表管理、離線可用",details:["介面：底部四分頁（今天／行程／景點／工具），支援深色模式；「今天」首頁旅途中顯示當日行程與明天預覽，行前顯示倒數、待辦進度與預訂提醒；行程頁右下角浮動日期選單；每日行程可一鍵帶入當日經過城市的景點。","景點牆：搜尋與多選篩選（城市、分類、優先度）固定在畫面最上方；同一地點的多位 YouTuber 介紹合併成一張可左右滑動的卡片，影片按鈕顯示 YouTuber 名稱並跳到對應時間點；卡片有「📍地圖」與「附近」連結。","附近景點：以任一景點或「📍 我附近」為中心，列出 300 m／500 m／1 km／2 km 內的景點，顯示距離與步行分鐘（定位只在手機上計算，不上傳）。","在地圖上看：把目前篩選結果依 11 個一批用 Google 地圖開啟（1–11、12–22…，11 個以內顯示「全部」）；試算表「KML匯出」欄填 N 的列會略過。搜尋、篩選與地圖連結的位置經過調整，單手可用。","工具頁：匯出全部景點 KML（分類圖層、圖示、必去紅色，可匯入 Google My Maps）、待辦、搶票表、待確認、備份匯出／匯入、更改紀錄。","票券與住宿、緊急資訊：票券（預約編號、連結）與住宿（地址、聯絡電話、確認信）集中在一頁，一鍵複製、撥號、開地圖；緊急資訊內建 112／118／113／115、外交部急難救助專線與駐義代表處資料，沒網路也能看。另有「實用 APP」「移除景點紀錄」。","資料來源：景點、行程、搶票、待辦、待確認、票券、住宿、緊急資訊、實用APP、移除紀錄皆由 Google 試算表同步（下拉即可同步，同步狀態只在下拉時顯示）；每份都有備援，讀不到時沿用上次同步或內建內容。","電腦版面：寬螢幕（900px 以上）改成左側選單、景點兩欄、影片來源直向展開，右上角有「🔄 同步」按鈕；手機版不變。","離線可用（PWA）：第一次連線載入後，沒有網路也能開啟；可加入手機主畫面。需要 sw.js、manifest.webmanifest、icon-180／192／512.png 與網頁放在同一個資料夾。","試算表端：景點影片欄位整併、6 筆車站城市更正、新增經緯度與 KML匯出欄位、新增行程／搶票／待辦／待確認／票券／緊急資訊／實用APP／移除紀錄分頁，住宿分頁新增預約編號、聯絡電話、確認信欄。"]}];
+let DAYC={'4/22':['米蘭','威尼斯'],'4/23':['威尼斯'],'4/24':['威尼斯'],'4/25':['佛羅倫斯','威尼斯'],'4/26':['佛羅倫斯'],'4/27':['佛羅倫斯'],'4/28':['拿坡里','蘇連多'],'4/29':['拿坡里','蘇連多'],'4/30':['蘇連多'],'5/1':['羅馬'],'5/2':['羅馬'],'5/3':['羅馬'],'5/4':['羅馬'],'5/5':['羅馬']};
+const $=s=>document.querySelector(s);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function A(h,x,c){const a=el('a','btn'+(c?' '+c:''),x);a.href=h;a.target='_blank';a.rel='noopener';return a}
+const KEY='italy-book-2027-v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const qs=new URLSearchParams(location.search);
+const now=()=>qs.get('d')?new Date(qs.get('d')+'T12:00:00'):new Date();
+const todayIdx=()=>{const n=now();return n.getFullYear()!==2027?-1:trip.findIndex(d=>d.date===(n.getMonth()+1)+'/'+n.getDate())};
+const mapQ=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s);
+function routeUrl(d){const p=d.places||[];if(p.length<2)return mapQ(p[0]||d.title);let u='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(p[0])+'&destination='+encodeURIComponent(p[p.length-1])+'&travelmode='+(d.travelMode||'transit');return p.length>2?u+'&waypoints='+encodeURIComponent(p.slice(1,-1).join('|')):u}
+function dayCard(d,full){
+  const c=el('div','card');c.append(el('h3','',d.date+'（'+d.weekday+'）'+d.title));
+  const m=el('p','sub','住宿：'+d.stay+(d.planB?'':''));if(d.tentative)m.append(' ',el('span','pill w','暫定'));c.append(m);
+  const ol=el('ul','steps');(d.steps||[]).forEach(s=>ol.append(el('li','',s)));c.append(ol);
+  if(d.note)c.append(el('p','mut','📝 '+d.note));
+  if(d.planB)c.append(el('p','','🅱️ Plan B：'+d.planB));
+  const row=el('div','row');row.append(A(routeUrl(d),'🧭 全日路線','p'));(d.places||[]).slice(0,full?9:3).forEach(p=>row.append(A(mapQ(p),'📍 '+p.split(/[,（(]/)[0].slice(0,18))));c.append(row);
+  const dc=DAYC[d.date]||[];if(dc.length){const k=el('a','lnk','🍝 當日經過城市的景點：'+dc.join('、')+' →');k.onclick=()=>{spotCities=new Set(dc);spotCats=new Set();spotPris=new Set();spotQ='';filtOpen=true;go('spots')};c.append(k)}
+  if((d.tips||[]).length){const t=el('details');t.append(el('summary','','💡 小提醒（'+d.tips.length+'）'));d.tips.forEach(x=>t.append(el('p','mut',x)));c.append(t)}
+  return c}
+const pd=x=>{x=String(x||'').trim();let m=x.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);if(m)return new Date(+m[1],m[2]-1,+m[3],12);m=x.match(/^(\d{1,2})[\/\-.](\d{1,2})$/);if(m)return new Date(+m[1]<=6?2027:2026,m[1]-1,+m[2],12);return null};
+const mdl=d=>(d.getMonth()+1)+'/'+d.getDate();
+const dd=(a,b)=>Math.round((a-b)/864e5);
+function tdInfo(t){const n=now();n.setHours(12,0,0,0);const st=pd(t.start),du=pd(t.due),done=!!S[t.id];let g=done?2:0,pills=[];
+  if(st){const k=dd(st,n);pills.push(['開始 '+mdl(st)+(k>0&&!done?'（'+k+' 天後）':''),'']);if(k>0&&!done)g=1}
+  if(du){const k=dd(du,n);let w=false,x='期限 '+mdl(du);if(!done){if(k<0){x+='・逾期 '+(-k)+' 天';w=true}else if(k===0){x+='・今天截止';w=true}else if(k<=14){x+='・剩 '+k+' 天';w=true}}pills.push([x,w?'w':''])}
+  if(t.hot&&!done)pills.unshift(['🔥 會賣完','w']);return{g,pills,du,due:du?du.getTime():9e15,hot:t.hot?0:1}}
+const todoSorted=()=>todos.map((t,i)=>({t,i,f:tdInfo(t)})).sort((a,b)=>a.f.g-b.f.g||(a.f.g===0?a.f.hot-b.f.hot:0)||a.f.due-b.f.due||a.i-b.i);
+function viewToday(r){
+  quickBtns(r);
+  const i=todayIdx(),n=now(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),diff=Math.round((new Date(2027,3,21)-t0)/864e5),h=el('section','hero');
+  if(i>=0){h.append(el('p','eyebrow','第 '+(i+1)+' 天・'+trip[i].date+'（'+trip[i].weekday+'）'),el('h1','',trip[i].title));r.append(h,dayCard(trip[i],true));
+    if(trip[i+1]){const c=el('div','card');c.append(el('p','eyebrow','明天'),el('h3','',trip[i+1].date+' '+trip[i+1].title));r.append(c)}return}
+  if(t0>new Date(2027,4,5)){h.append(el('p','eyebrow','旅程結束'),el('h1','','🏁 歡迎回家'));r.append(h);return}
+  h.append(el('p','eyebrow','2027 義大利蜜月 · 4/22 – 5/5'),el('h1','',diff>0?'距出發 '+diff+' 天':'今晚出發 ✈️'),el('p','sub','4/21 晚班機 → 4/22 抵達米蘭 · 米蘭→威尼斯→佛羅倫斯→Sorrento→羅馬'));r.append(h);
+  const done=todos.filter(t=>S[t.id]).length,c=el('div','card');c.append(el('h3','','✅ 行前待辦 '+done+' / '+todos.length));
+  const pr=el('div');pr.style.cssText='height:8px;border-radius:8px;background:var(--soft);margin:10px 0';const b=el('div');b.style.cssText='height:100%;border-radius:8px;background:var(--acc);width:'+Math.round(done/todos.length*100)+'%';pr.append(b);c.append(pr);
+  const ts=todoSorted(),od=ts.filter(x=>x.f.g===0&&x.f.pills.some(p=>/逾期|截止/.test(p[0]))).length,sn=ts.filter(x=>x.f.g===0&&x.f.pills.some(p=>/剩 /.test(p[0]))).length;if(od||sn)c.append(el('p','sub',(od?'⚠️ 逾期／今天截止 '+od+' 項':'')+(od&&sn?'・':'')+(sn?'⏳ 14 天內到期 '+sn+' 項':'')));const nx=ts.filter(x=>x.f.g===0).slice(0,3);nx.forEach(x=>{const p=el('p','mut','・'+x.t.t);const w=x.f.pills.find(q=>/期限/.test(q[0]));if(w){const sp=el('span','pill'+(w[1]?' w':''),w[0]);sp.style.marginLeft='6px';p.append(sp)}c.append(p)});const row=el('div','row'),bt=el('button','btn p','查看全部待辦');bt.onclick=()=>go('tools');row.append(bt);c.append(row);r.append(c);
+  const bk=el('div','card');bk.append(el('h3','','🎟️ 需要提早訂'));bookings.slice(0,4).forEach(x=>{const p=el('p','','');p.append(el('b','',x.date+' '+x.item),document.createElement('br'),el('span','mut','開賣：'+x.openDate));bk.append(p)});r.append(bk);
+  r.append(el('h2','','第一天預覽'),dayCard(trip[0],false))}
+let curDay=Math.max(0,todayIdx());
+function viewTrip(r){
+  r.append(dayCard(trip[curDay],true));r.style.paddingBottom='56px';
+  const b=el('button','daybtn',trip[curDay].date+'（'+trip[curDay].weekday+'）▾');b.id='daybtn';const m=el('div','daymenu');m.id='daymenu';m.hidden=true;
+  trip.forEach((d,i)=>{const o=el('button','dayopt'+(i===curDay?' on':'')+(i===todayIdx()?' now':''),d.date+'（'+d.weekday+'）'+(d.navTitle||d.title.split(/[（(]/)[0].slice(0,9)));o.onclick=()=>{curDay=i;scrollTo(0,0);render()};m.append(o)});
+  b.onclick=()=>{m.hidden=!m.hidden;if(!m.hidden){const on=m.querySelector('.on');if(on)m.scrollTop=on.offsetTop-80}};r.append(b,m)}
+document.addEventListener('click',e=>{const m=$('#daymenu');if(m&&!m.hidden&&!e.target.closest('#daymenu,#daybtn'))m.hidden=true});
+const PLK='italy-v2-plan',PLAN_GIDS={trip:2001,book:2002,todo:2003,open:2004,tix:2005,sos:2006,stay:1204128882,apps:2007,rem:2008};
+const SOS_DEF=[{cat:'緊急電話',name:'歐盟通用緊急電話 112',tel:'112',desc:'義大利全境免費、不用加區碼；接線員會轉接警察／救護／消防。不確定打哪個時就打這個。'},{cat:'緊急電話',name:'救護車 118',tel:'118',desc:'緊急醫療與山區救援。'},{cat:'緊急電話',name:'警察 113',tel:'113',desc:'國家警察（遭竊、車禍）；憲兵也可透過 112 找到。'},{cat:'緊急電話',name:'消防 115',tel:'115',desc:'火災、天災。'},{cat:'台灣官方',name:'外交部旅外國人急難救助專線（24 小時）',tel:'+886-800-085-095',desc:'在義大利撥 00-886-800-085-095（需付國際電話費）。'},{cat:'台灣官方',name:'駐義大利代表處（羅馬）',tel:'+39-06-9826-2800',desc:'Viale Liegi 17, 00198 Roma。週一至五 09:00–17:00，領務需預約。'},{cat:'台灣官方',name:'駐義大利代表處 緊急聯絡專線',tel:'+39-366-806-6434',desc:'僅限重大天災或危及生命的緊急狀況，通話會錄音；護照、簽證問題不受理。'},{cat:'護照遺失',name:'護照遺失／被偷怎麼辦',tel:'',desc:'1) 向警察局（Questura／Carabinieri）報案取得報案證明 2) 聯絡駐義代表處（ita@boca.gov.tw）預約補件或申請入國證明書 3) 事先在雲端或信箱留一份護照影本與備用大頭照。'},{cat:'提醒',name:'官方電話可能變動',tel:'',desc:'出發前一週請再到外交部領事事務局網站確認。',url:'https://www.boca.gov.tw/'}];
+const APPS_DEF=[{"cat": "旅遊 APP", "name": "🦌 TwoDeerMan 旅遊導覽", "url": "https://apps.apple.com/tw/app/twodeerman-%E6%97%85%E9%81%8A%E5%B0%8E%E8%A6%BD/id6812467144", "desc": "iPhone 旅遊導覽 App：拍照語音導覽、菜單翻譯、群組分帳、離線匯率／天氣與行程票夾。"}, {"cat": "旅遊 APP", "name": "🎧 免費語音導覽 Rick Steves Audio Europe", "url": "https://www.ricksteves.com/watch-read-listen/audio/audio-tours", "desc": "先離線下載梵蒂岡、羅馬音檔（會指引方位）。"}, {"cat": "訂位", "name": "🍽️ 餐廳訂位折扣 TheFork", "url": "https://www.thefork.com/", "desc": "預訂指定晚餐時段常享單點 8 折。"}, {"cat": "交通", "name": "🚆 機場快線 Malpensa Express", "url": "https://www.malpensaexpress.it/", "desc": "MXP 機場往返米蘭中央車站。"}, {"cat": "TwoDeerMan 重點", "name": "拍照語音導覽與菜單翻譯", "url": "", "desc": "對著景點、建築、雕像或展品拍照即可聽語音解說；拍菜單可翻譯、換算幣別並標示豬肉、牛肉、堅果、麩質、奶、蛋等成分，也能放大整張點菜單給店員看。"}, {"cat": "TwoDeerMan 重點", "name": "群組分帳與旅途小幫手", "url": "", "desc": "內建「分帳」可用邀請碼加入同一趟旅程記帳、自動算分帳（免註冊、離線可先記）；另有附近廁所回報、離線匯率換算、當地天氣、票夾與回憶牆。"}, {"cat": "TwoDeerMan 重點", "name": "點數與使用提醒", "url": "", "desc": "拍照導覽／翻譯等 AI 功能依點數或訂閱方案運作（分帳、附近、匯率、天氣、票夾、回憶牆等基礎工具免費），建議出發前先安裝並測試離線與帳號設定。"}],REM_DEF=[{"date": "4/24 (六)", "name": "威尼斯離島（Murano 玻璃島 ＋ Burano 彩色島）", "repl": "改排多洛米蒂山一日遊（米蘇里納湖＆科爾蒂納・KKday 中文團）", "ver": "v1.8.6-beta-1", "reason": "威尼斯第二天不想去離島，改安排威尼斯出發的多洛米蒂山一日遊（皮耶韋-迪卡多雷、奧龍佐湖、米蘇里納湖、科爾蒂納丹佩佐）。"}, {"date": "4/27 (二)", "name": "托斯卡尼葡萄園品酒（Chianti 酒莊）", "repl": "改排比薩斜塔（Leaning Tower of Pisa）", "ver": "v1.2", "reason": "葡萄園品酒興趣普通，改將 4/27 調整為前往比薩斜塔，減少品酒接駁需求並聚焦經典地標。"}];
+let tix=[],sos=SOS_DEF,stays=[],appsL=APPS_DEF,remL=REM_DEF;
+function applyPlan(p){if(p.trip&&p.trip.length){trip=p.trip;DAYC=p.DAYC||DAYC;if(typeof curDay!=='undefined')curDay=Math.min(curDay,trip.length-1)}if(p.bookings&&p.bookings.length)bookings=p.bookings;if(p.todos&&p.todos.length)todos=p.todos;if(p.openItems&&p.openItems.length)openItems=p.openItems;if(p.tix&&p.tix.length)tix=p.tix;if(p.sos&&p.sos.length)sos=p.sos;if(p.stays&&p.stays.length)stays=p.stays;if(p.appsL&&p.appsL.length)appsL=p.appsL;if(p.remL&&p.remL.length)remL=p.remL}
+try{const c=JSON.parse(localStorage.getItem(PLK));if(c)applyPlan(c)}catch(e){}
+const tabObjs=(t,hk)=>{let rs=parseCsvRows(t).filter(r=>r.some(c=>c.trim()));if(hk){const i=rs.findIndex(r=>r.map(c=>c.trim()).includes(hk));if(i<0)return [];rs=rs.slice(i)}if(rs.length<2)return [];const hd=rs[0].map(c=>c.trim());return rs.slice(1).map(r=>{const o={};hd.forEach((k,i)=>o[k]=(r[i]||'').trim());return o})};
+const LN=s=>String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),YES=s=>/^(y|yes|是|v|1|true|✓|✔)/i.test(String(s||'').trim());
+const md=s=>{const m=String(s).match(/^\d{4}[-\/](\d{1,2})[-\/](\d{1,2})$/);return m?(+m[1])+'/'+(+m[2]):s};
+const hsh=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))|0;return Math.abs(x).toString(36)};
+function planFrom(raw){const p={};
+  const tr=(raw.trip||[]).filter(o=>o['日期']&&o['標題']);
+  if(tr.length){p.DAYC={};p.trip=tr.map(o=>{const d=md(o['日期']);p.DAYC[d]=String(o['經過城市']||'').split(/[、,，]/).map(s=>s.trim()).filter(Boolean);
+    const x={date:d,weekday:o['星期'],title:o['標題'],stay:o['住宿'],level:+o['強度']||0,places:LN(o['地圖地點']),steps:LN(o['行程步驟']),tips:LN(o['小提醒']),note:o['備註']};
+    if(o['導覽標題'])x.navTitle=o['導覽標題'];if(YES(o['暫定']))x.tentative=true;if(o['交通模式'])x.travelMode=o['交通模式'];if(o['Plan B'])x.planB=o['Plan B'];return x})}
+  const bk=(raw.book||[]).filter(o=>o['項目']);
+  if(bk.length)p.bookings=bk.map(o=>({date:o['日期'],item:o['項目'],openDate:o['開賣時間'],links:LN(o['連結']).map(s=>{const i=s.indexOf('|');return i<0?{name:'連結',url:s}:{name:s.slice(0,i).trim(),url:s.slice(i+1).trim()}}).filter(l=>/^https?:\/\//.test(l.url)),note:o['備註'],hot:YES(o['重要'])}));
+  const td=(raw.todo||[]).filter(o=>o['待辦']);
+  if(td.length)p.todos=td.map(o=>({id:o['編號']||'td-'+hsh(o['待辦']),t:o['待辦'],start:(o['開始']||'').trim(),due:(o['期限']||o['截止']||'').trim(),hot:/^(y|yes|是|v|1|✓|🔥)/i.test((o['會賣完']||'').trim())}));
+  const oi=(raw.open||[]).filter(o=>o['標題']);
+  if(oi.length)p.openItems=oi.map(o=>({id:o['編號']||'oi-'+hsh(o['標題']),status:o['狀態'],title:o['標題'],note:o['說明'],done:YES(o['已完成'])}));
+  const tq=(raw.tix||[]).filter(o=>o['項目']);
+  if(tq.length)p.tix=tq.map(o=>({date:o['日期'],time:o['時間'],item:o['項目'],type:o['類型'],status:o['狀態'],ref:o['預約編號'],pax:o['人數'],links:LN(o['連結']).map(s=>{const i=s.indexOf('|');return i<0?{name:'開啟',url:s}:{name:s.slice(0,i).trim(),url:s.slice(i+1).trim()}}).filter(l=>/^https?:\/\//.test(l.url)),note:o['備註']}));
+  const sq=(raw.sos||[]).filter(o=>o['名稱']);
+  if(sq.length)p.sos=sq.map(o=>({cat:o['分類']||'其他',name:o['名稱'],tel:o['電話'],desc:o['說明'],url:/^https?:\/\//.test(o['連結']||'')?o['連結']:''}));
+  const st=(raw.stay||[]).filter(o=>o['城市']);
+  if(st.length)p.stays=st.map(o=>({city:o['城市'],name:o['飯店名稱'],platform:o['平台'],addr:o['地址'],inT:o['入住時間'],outT:o['退房時間'],nights:o['晚數'],feat:o['房源特色'],note:o['備註'],ref:o['預約編號'],tel:o['聯絡電話'],link:/^https?:\/\//.test(o['確認信／連結']||'')?o['確認信／連結']:''}));
+  const ap=(raw.apps||[]).filter(o=>o['名稱']);
+  if(ap.length)p.appsL=ap.map(o=>({cat:o['分類']||'其他',name:o['名稱'],url:/^https?:\/\//.test(o['連結']||'')?o['連結']:'',desc:o['說明']}));
+  const rm=(raw.rem||[]).filter(o=>o['移除項目']);
+  if(rm.length)p.remL=rm.map(o=>({date:o['原排日期'],name:o['移除項目'],repl:o['替代或調整'],ver:o['異動版本'],reason:o['原因']}));
+  return p}
+async function syncPlan(){const raw={},miss=[],names={trip:'行程',book:'搶票',todo:'待辦',open:'待確認',tix:'票券',sos:'緊急資訊',stay:'住宿',apps:'實用APP',rem:'移除紀錄'};
+  await Promise.all(Object.entries(PLAN_GIDS).map(async([k,g])=>{try{const r=await fetch(SHEET_CSV_URL.replace(/gid=\d+/,'gid='+g)+'&_ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw 0;raw[k]=tabObjs(t,k==='stay'?'城市':'')}catch(e){miss.push(names[k])}}));
+  const p=planFrom(raw);const got=Object.keys(p).filter(k=>k!=='DAYC');
+  Object.entries({trip:'trip',book:'bookings',todo:'todos',open:'openItems',tix:'tix',sos:'sos',stay:'stays',apps:'appsL',rem:'remL'}).forEach(([k,v])=>{if(raw[k]&&!p[v]&&!miss.includes(names[k]))miss.push(names[k]+'（沒有資料列）')});
+  if(got.length){applyPlan(p);try{const c=JSON.parse(localStorage.getItem(PLK)||'{}');localStorage.setItem(PLK,JSON.stringify(Object.assign(c,p)))}catch(e){}}
+  return miss.length?'・⚠️ '+miss.join('、')+' 分頁沒讀到，沿用舊資料（請確認試算表已「發布到網路」整份文件）':(got.length?'・行程資料已同步':'')}
+const SPK='italy-v2-spots';let spots,spotCities=new Set(),spotCats=new Set(),spotPris=new Set(),filtOpen=false,spotQ='',syncMsg='',nearC=null,nearR=500,nearMsg='';
+try{spots=JSON.parse(localStorage.getItem(SPK))}catch(e){}
+if(!Array.isArray(spots)||!spots.length)spots=defaultYtSpots;spots=normalizeSpotsList(spots);
+const PRK=['必去','想去','備選','普通','避雷'],prk=p=>{const i=PRK.indexOf(p);return i<0?9:i};
+const nameKey=s=>String(s.name||'').toLowerCase().replace(/[\s\u3000'’"“”()（）\-–—·.,，、&]/g,'');
+const parseLL=s=>{const m=String(s||'').match(/(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)/);if(!m)return null;const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?[a,b]:null};
+const hav=(a,b,c,d)=>{const R=6371000,t=x=>x*Math.PI/180,p=t(c-a),q=t(d-b),k=Math.sin(p/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(q/2)**2;return 2*R*Math.asin(Math.sqrt(k))};
+const fmtD=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(m<10000?1:0)+' km',walkMin=m=>Math.max(1,Math.round(m*1.3/80));
+const NEAR_SKIP=['交通','其他'],RADII=[[300,'300 m'],[500,'500 m'],[1000,'1 km'],[2000,'2 km']];
+function groupSpots(list){const m=new Map();
+  list.forEach(s=>{if(!s||!s.name)return;const key=(s.city||'')+'|'+nameKey(s);let g=m.get(key);
+    if(!g){g={name:s.name.trim(),city:s.city||'',category:s.category||'',priority:s.priority||'',query:s.query||'',lat:s.lat==null?null:s.lat,lng:s.lng==null?null:s.lng,srcs:[],_n:!!s.kml};m.set(key,g)}
+    else{g._n=g._n&&!!s.kml;if(!g.category)g.category=s.category||'';if(!g.query)g.query=s.query||'';if(g.lat==null&&s.lat!=null){g.lat=s.lat;g.lng=s.lng}if(s.priority&&(!g.priority||prk(s.priority)<prk(g.priority)))g.priority=s.priority}
+    const x={by:(s.ytber||'').trim(),url:vurl(s),sum:(s.summary||'').trim()};
+    if((x.by||x.url||x.sum)&&!g.srcs.some(y=>y.by===x.by&&y.url===x.url&&y.sum===x.sum))g.srcs.push(x)});
+  return [...m.values()]}
+const vurl=s=>{if(!s.videoUrl)return '';const u=s.videoUrl.replace(/[&?]t=\d+s?/,'');return s.seconds>0?u+(u.includes('?')?'&':'?')+'t='+s.seconds+'s':u};
+let ft=0;function flash(m,ms){ptr.style.transition='opacity .3s';ptr.style.transform='';ptr.textContent=m;ptr.style.opacity=1;clearTimeout(ft);ft=setTimeout(()=>{ptr.style.opacity=0},ms)}
+async function sync(manual){if(!navigator.onLine){syncMsg='';render();if(manual)flash('📴 離線中，無法同步',2500);return}syncMsg='⏳ 同步試算表中…';render();const pm=await syncPlan().catch(()=>'');
+  try{const res=await fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes('?')?'&':'?')+'_ts='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
+    const rows=parseCsvRows(await res.text()),hi=rows.findIndex(r=>r.some(c=>c.trim()==='名稱')&&r.some(c=>c.trim()==='城市'));if(hi<0)throw new Error('找不到表頭');
+    const hd=rows[hi].map(c=>c.trim()),ix=l=>hd.findIndex(h=>h===l),ixp=(...a)=>{for(const l of a){const k=ix(l);if(k>=0)return k}return -1},
+    iU=ix('影片連結')>=0?ix('影片連結'):hd.findIndex(h=>/(純網址|影片網址|youtube.*網址)/i.test(h)),iN=ix('名稱'),iC=ix('城市'),iK=ix('分類'),iS=ix('影片介紹摘要'),iQ=ix('Google 地圖搜尋關鍵字'),iT=ix('影片時間點'),iP=ixp('想去程度／優先度','優先度','優先等級'),iY=ix('YTber'),iG=ix('經緯度'),iX=ix('KML匯出'),
+    dv=new Map(defaultYtSpots.map(s=>[s.name,s.videoUrl])),out=[];
+    rows.slice(hi+1).forEach(r=>{const g=k=>k>=0?(r[k]||'').trim():'';const name=g(iN);if(!name)return;const tl=normalizeSheetTimeLabel(g(iT)),m=g(iU).match(/https?:\/\/[^\s,"')]+/);
+      const ll=parseLL(g(iG));out.push({kml:g(iX).toUpperCase()==='N',name,city:g(iC),lat:ll?ll[0]:null,lng:ll?ll[1]:null,category:g(iK),query:g(iQ)||name,summary:g(iS),priority:g(iP),ytber:g(iY),timeLabel:tl,seconds:parseSecondsInput(tl),videoUrl:m?m[0]:(dv.get(name)||'')})});
+    if(!out.length)throw new Error('沒有資料列');spots=normalizeSpotsList(out);try{localStorage.setItem(SPK,JSON.stringify(spots))}catch(e){}
+    syncMsg='✅ 已同步 '+spots.length+' 筆・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+pm}
+  catch(e){syncMsg='⚠️ 同步失敗，顯示本機資料（'+e.message+'）'+pm}render();if(manual||syncMsg.includes('⚠️'))flash(syncMsg,syncMsg.includes('⚠️')?6000:2500)}
+const mapUrl=pts=>{const c=p=>p.lat+','+p.lng;if(pts.length===1)return 'https://www.google.com/maps/search/?api=1&query='+c(pts[0]);const mid=pts.slice(1,-1).map(c).join('|');return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+c(pts[0])+'&destination='+c(pts[pts.length-1])+(mid?'&waypoints='+encodeURIComponent(mid):'')};
+function cntRow(f,text){const pts=f.filter(g=>g.lat!=null&&!g._n),N=11;
+  const w=el('div');w.style.cssText='background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 16px;margin:0 0 6px';
+  const row=el('div');row.style.cssText='display:flex;align-items:baseline;gap:12px';
+  const lab=el('span','','🗺️ 在地圖上看');lab.style.cssText='font-weight:700;white-space:nowrap';row.append(lab);
+  if(pts.length){const bx0=el('div'),bx=el('div');bx0.style.cssText='display:flex;overflow-x:auto;white-space:nowrap;flex:1;min-width:0;scrollbar-width:none';bx.style.cssText='display:flex;gap:12px;margin-left:auto;align-items:baseline;font-size:14px';bx0.append(bx);
+    const lk=(tx,b)=>{const a=el('a','mp',tx);a.href=mapUrl(b);a.target='_blank';a.rel='noopener';return a};
+    if(pts.length<=N)bx.append(lk('全部',pts));
+    else for(let s=0;s<pts.length;s+=N){const b=pts.slice(s,s+N);bx.append(lk((s+1)+'–'+(s+b.length),b))}
+    row.append(bx0)}else{const n=el('span','mut','沒有可顯示的地點');n.style.cssText='margin-left:auto;font-size:13px';row.append(n)}
+  w.append(row);
+  if(text){const t=el('div','mut',text);t.style.cssText='font-size:12px;line-height:1.4;margin-top:2px';w.append(t)}
+  return w}
+const KML_ICON={景點:'1899',餐廳:'1577',美食:'1577',點心:'1567',購物:'1684',交通:'1716',其他:'1576'},KML_ORDER=['景點','餐廳','點心','購物','交通','其他'];
+function buildKml(){const X=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  const gs=groupSpots(spots),flag=gs.filter(g=>g._n),noC=gs.filter(g=>!g._n&&g.lat==null),ok=gs.filter(g=>!g._n&&g.lat!=null);
+  const href='https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png',defs=[];
+  ['1899','1577','1567','1684','1716','1576'].forEach(i=>[['000000','ff000000'],['DB4436','ff3644db']].forEach(([hx,col])=>defs.push({id:'icon-'+i+'-'+hx+'-nodesc',color:col,hot:i==='1899'})));
+  const sty=(st,k,sc)=>{const hs=st.hot?'\n        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>':'';return ['    <Style id="'+st.id+'-'+k+'">','      <IconStyle>','        <color>'+st.color+'</color>','        <scale>1</scale>','        <Icon><href>'+href+'</href></Icon>'+hs,'      </IconStyle>','      <LabelStyle><scale>'+sc+'</scale></LabelStyle>','      <BalloonStyle><text><![CDATA[<h3>$[name]</h3>]]></text></BalloonStyle>','    </Style>'].join('\n')};
+  const styles=defs.map(st=>[sty(st,'normal',0),sty(st,'highlight',1),'    <StyleMap id="'+st.id+'">','      <Pair><key>normal</key><styleUrl>#'+st.id+'-normal</styleUrl></Pair>','      <Pair><key>highlight</key><styleUrl>#'+st.id+'-highlight</styleUrl></Pair>','    </StyleMap>'].join('\n')).join('\n');
+  const by=new Map();ok.forEach(g=>{const c=g.category||'景點';if(!by.has(c))by.set(c,[]);by.get(c).push(g)});
+  const cats=[...by.keys()].sort((a,b)=>{const i=KML_ORDER.indexOf(a),j=KML_ORDER.indexOf(b);return (i<0?99:i)-(j<0?99:j)});
+  const folders=cats.map(c=>{const pm=by.get(c).map(g=>{
+      const desc=[g.city?'城市：'+g.city:'',g.priority?'優先度：'+g.priority:'','分類：'+c];
+      g.srcs.forEach(x=>{if(x.by)desc.push('YTber：'+x.by);if(x.url)desc.push('YouTube 連結：'+x.url);if(x.sum)desc.push('重點摘要：'+x.sum.replace(/\*\*/g,''))});
+      desc.push('Google 地圖搜尋：'+(g.query||g.name));
+      const sid='#icon-'+(KML_ICON[c]||'1576')+'-'+(g.priority==='必去'?'DB4436':'000000')+'-nodesc',yt=g.srcs.filter(x=>x.by).map(x=>x.by).join('、'),yu=(g.srcs.find(x=>x.url)||{}).url||'';
+      return ['      <Placemark>','        <name>'+X(g.name)+'</name>','        <styleUrl>'+sid+'</styleUrl>','        <description>'+X(desc.join('\n'))+'</description>','        <ExtendedData>',
+        '          <Data name="city"><value>'+X(g.city)+'</value></Data>','          <Data name="category"><value>'+X(c)+'</value></Data>','          <Data name="priority"><value>'+X(g.priority)+'</value></Data>','          <Data name="ytber"><value>'+X(yt)+'</value></Data>','          <Data name="youtube_url"><value>'+X(yu)+'</value></Data>','          <Data name="map_query"><value>'+X(g.query||g.name)+'</value></Data>','        </ExtendedData>',
+        '        <Point>','          <coordinates>'+g.lng+','+g.lat+',0</coordinates>','        </Point>','      </Placemark>'].join('\n')}).join('\n');
+    return ['    <Folder>','      <name>'+X('【'+c+'】')+'</name>','      <description>'+X(c+'分類地點（共 '+by.get(c).length+' 處）')+'</description>',pm,'    </Folder>'].join('\n')}).join('\n');
+  const kml=['<?xml version="1.0" encoding="utf-8"?>','<kml xmlns="http://www.opengis.net/kml/2.2">','  <Document>','    <name>'+X('2027 義大利蜜月｜地圖集（全部）')+'</name>','    <description>'+X('依分類建立獨立圖層（Folder）與分類 Pin 樣式（共 '+ok.length+' 處），可直接匯入 Google 我的地圖（My Maps）。')+'</description>',styles,folders,'  </Document>','</kml>'].join('\n');
+  return {kml,ok,noC,flag}}
+let kmlMsg='';
+function exportKml(){const r=buildKml();if(!r.ok.length){kmlMsg='⚠️ 沒有可匯出的地點（尚未取得座標，請先下拉同步）';render();return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.kml],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'}));a.download='italy_honeymoon_2027_map_all_v2.0.1-beta-1.kml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  kmlMsg='✅ 已匯出 '+r.ok.length+' 處'+(r.flag.length?'・略過（KML匯出=N）'+r.flag.length+' 筆':'')+(r.noC.length?'・缺座標未匯出 '+r.noC.length+' 筆：'+r.noC.slice(0,8).map(g=>g.name).join('、'):'');render()}
+function locate(){nearMsg='⏳ 定位中…';render();
+  if(!navigator.geolocation){nearMsg='⚠️ 這個瀏覽器不支援定位';render();return}
+  navigator.geolocation.getCurrentPosition(p=>{const a=p.coords.latitude,b=p.coords.longitude;
+    let best=1e12;groupSpots(spots).forEach(g=>{if(g.lat!=null)best=Math.min(best,hav(a,b,g.lat,g.lng))});
+    if(best===1e12){nearMsg='⚠️ 目前的資料沒有座標，請先下拉同步試算表'}
+    else if(best>100000){nearC=null;nearMsg='📍 你目前不在義大利（離最近的景點約 '+fmtD(best)+'），出發前請改用卡片上的「附近」連結測試'}
+    else{nearC={lat:a,lng:b,label:'我的位置',me:true};nearMsg='';filtOpen=false}
+    render();scrollTo(0,0)},
+    e=>{nearMsg=e.code===1?'⚠️ 沒有定位權限。iPhone 請到「設定 → 隱私權與安全性 → 定位服務 → Safari 網站」開啟，再回來重試':'⚠️ 無法取得位置（'+(e.message||e.code)+'）';render()},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
+function viewSpots(r){
+  const tools=el('div','spottools');const r0=r;r=tools;
+  if(nearC){const bn=el('div','card near');const t=el('p','',nearC.me?'📍 以「我的位置」為中心':'📍 以「'+nearC.label+'」為中心');t.style.cssText='margin:0 0 8px;font-weight:700';
+    const x=el('button','btn','✕ 結束');x.style.cssText='float:right;padding:3px 12px;font-size:13px';x.onclick=()=>{nearC=null;nearMsg='';render()};t.prepend(x);bn.append(t);
+    const w=el('div','chipw');w.style.paddingBottom='0';RADII.forEach(([v,l])=>{const b=el('button','chip'+(nearR===v?' on':''),l);b.onclick=()=>{nearR=v;render()};w.append(b)});bn.append(w);
+    if(nearC.me){const rl=el('button','btn','🔄 重新定位');rl.style.margin='10px 0 0';rl.onclick=locate;bn.append(rl)}r.append(bn)}
+  if(nearMsg)r.append(el('p','mut',nearMsg));
+  r=r0;r.append(tools);
+  const bar=el('div','spotbar');r.append(bar);const inp=el('input');inp.type='search';inp.placeholder='搜尋景點、餐廳、分類…';inp.value=spotQ;inp.oninput=()=>{spotQ=inp.value;list()};bar.append(inp);
+  const uq=k=>[...new Set(spots.map(s=>s[k]).filter(Boolean))],
+  cities=[...new Set([...uq('city'),...spotCities])],cats=[...new Set([...uq('category'),...spotCats])],pris=[...new Set([...uq('priority'),...spotPris])].sort((a,b)=>prk(a)-prk(b)),
+  actv=[...spotCities,...spotCats,...spotPris],fp=el('details','');fp.open=filtOpen;fp.addEventListener('toggle',()=>{filtOpen=fp.open});
+  const sm=el('summary','');sm.style.cssText='display:flex;align-items:baseline;gap:10px';const sl0=el('span','',(nearC?'📍附近・':'')+'🔎 篩選'+(actv.length?(actv.length>3?'（已選 '+actv.length+' 項）':'：'+actv.join('、')):''));sl0.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';const cs=el('span','mut','');cs.style.cssText='font-size:13px;font-weight:400;white-space:nowrap';sm.append(sl0,cs);fp.append(sm);
+  
+  const grp=(lb,vals,set)=>{fp.append(el('p','hint',lb+'（可複選）'));const w=el('div','chipw');vals.forEach(v=>{const b=el('button','chip'+(set.has(v)?' on':''),v);b.onclick=()=>{set.has(v)?set.delete(v):set.add(v);filtOpen=true;render()};w.append(b)});fp.append(w)};
+  const lb=el('button','btn p','📍 我附近');lb.style.cssText='margin:8px 0 4px;display:block';lb.onclick=locate;fp.append(lb);
+  grp('城市',cities,spotCities);grp('分類',cats,spotCats);grp('優先度',pris,spotPris);
+  if(actv.length){const cl=el('button','btn','清除全部篩選');cl.style.margin='4px 0 12px';cl.onclick=()=>{spotCities.clear();spotCats.clear();spotPris.clear();render()};fp.append(cl)}
+  bar.append(fp);
+  const cnt=el('div'),lst=el('div','g2');tools.append(cnt);lst.style.minHeight='100vh';r.append(lst);
+  function list(){lst.textContent='';cnt.textContent='';const k=spotQ.trim().toLowerCase(),
+    f0=groupSpots(spots),f1=f0.filter(g=>(!spotCities.size||spotCities.has(g.city))&&(!spotCats.size||spotCats.has(g.category))&&(!spotPris.size||spotPris.has(g.priority))&&(!k||[g.name,g.city,g.category,...g.srcs.map(x=>x.by+' '+x.sum)].join(' ').toLowerCase().includes(k)));
+    let f=f1,nol=0;
+    if(nearC){const ck=nameKey({name:nearC.label});f=[];f1.forEach(g=>{if(!nearC.me&&g.city===nearC.city&&nameKey(g)===ck)return;if(!spotCats.size&&NEAR_SKIP.includes(g.category))return;
+        if(g.lat==null){nol++;return}const d=hav(nearC.lat,nearC.lng,g.lat,g.lng);if(d<=nearR)f.push(Object.assign({},g,{dist:d}))});f.sort((a,b)=>a.dist-b.dist)}
+    cs.textContent=f.length+' 個地點';const ex=(nearC?'（'+(RADII.find(x=>x[0]===nearR)[1])+' 內，由近到遠'+(spotCats.size?'':'，已略過交通／其他')+'）':'')+(nol?(nearC?'・':'')+'有 '+nol+' 個沒有座標':'');cnt.append(cntRow(f,(nearC||nol)?ex:''));
+    if(nearC&&!f.length)lst.append(el('p','mut','這個範圍內沒有景點，試試放大半徑。'));
+    f.slice(0,60).forEach(g=>{const c=el('div','card');const ttl=el('h3','',g.name+' ');const mp=el('a','mp','📍地圖');mp.href=mapQ(g.query||g.name);mp.target='_blank';mp.rel='noopener';mp.setAttribute('aria-label','在 Google 地圖開啟 '+g.name);ttl.append(mp);if(g.lat!=null){const nb=el('a','mp','附近');nb.style.cssText='margin-left:10px;cursor:pointer';nb.setAttribute('role','button');nb.tabIndex=0;nb.onclick=()=>{nearC={lat:g.lat,lng:g.lng,label:g.name,city:g.city};nearMsg='';render();scrollTo(0,0)};ttl.append(nb)}c.append(ttl);const m=el('p','sub','');if(nearC&&g.dist!=null)m.append(el('span','pill dist','📏 '+fmtD(g.dist)+'・步行約 '+walkMin(g.dist)+' 分'));[g.city,g.category,g.priority].filter(Boolean).forEach(x=>m.append(el('span','pill',x)));c.append(m);
+      if(g.srcs.length>1)c.append(el('p','hint','👈 左右滑動，共 '+g.srcs.length+' 則介紹'));
+      if(g.srcs.length){const sl=el('div','srcs'+(g.srcs.length===1?' one':''));
+        g.srcs.forEach(x=>{const it=el('div','src');if(x.url){it.append(A(x.url,'▶ '+(x.by||'觀看影片')))}else if(x.by){it.append(el('span','pill',x.by))}
+          if(x.sum)it.append(el('p','mut',x.sum));sl.append(it)});c.append(sl)}
+      lst.append(c)});
+    if(f.length>60)lst.append(el('p','mut','僅顯示前 60 個，請用搜尋或篩選縮小範圍'))}
+  list()}
+
+let toolsSub='';
+const cpy=(t,b)=>{try{navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='✅ 已複製';setTimeout(()=>b.textContent=o,1500)})}catch(e){b.textContent='⚠️ 無法複製'}};
+const fmtT=s=>String(s||'').replace(/^\d{4}-(\d{1,2})-(\d{1,2})/,(m,a,b)=>(+a)+'/'+(+b));
+function openSub(k){toolsSub=k;cur='tools';history.replaceState(null,'','#tools');render();scrollTo(0,0)}
+function quickBtns(r){const w=el('div');w.style.cssText='display:flex;gap:10px;margin:0 0 12px';
+  [['🎫 票券與住宿','tix'],['🆘 緊急資訊','sos']].forEach(([t,k])=>{const b=el('button','btn'+(k==='sos'?'':' p'),t);b.style.cssText='flex:1;padding:12px 8px;font-size:15px;font-weight:700';b.onclick=()=>openSub(k);w.append(b)});r.append(w)}
+function subHead(r,t){const b=el('button','btn','← 回工具');b.style.margin='0 0 8px';b.onclick=()=>{toolsSub='';render();scrollTo(0,0)};r.append(b,el('h2','',t))}
+function viewApps(r){subHead(r,'📱 實用 APP 與旅途工具');
+  [...new Set(appsL.map(x=>x.cat))].forEach(cat=>{const h=el('h3','',cat);h.style.margin='14px 0 6px';r.append(h);
+    appsL.filter(x=>x.cat===cat).forEach(x=>{const c=el('div','card');c.append(el('h3','',x.name));if(x.desc)c.append(el('p','mut',x.desc));if(x.url){const w=el('div');w.style.margin='6px 0 0';w.append(A(x.url,'🔗 開啟'));c.append(w)}r.append(c)})});
+  r.append(el('p','mut','內容在試算表「實用APP」分頁維護。'))}
+function viewRem(r){subHead(r,'🗑️ 移除景點紀錄');
+  r.append(el('p','mut','討論過程中捨棄或替換的景點與原因，方便日後回顧或重新納入。試算表「移除紀錄」分頁維護。'));
+  remL.forEach(x=>{const c=el('div','card');c.append(el('h3','',x.name));const m=el('p','sub','');[x.date,x.ver].filter(Boolean).forEach(t=>m.append(el('span','pill',t)));c.append(m);
+    if(x.repl)c.append(el('p','','➡️ '+x.repl));if(x.reason)c.append(el('p','mut',x.reason));r.append(c)})}
+function moreBtns(r){const w=el('div');w.style.cssText='display:flex;gap:10px;margin:0 0 12px';
+  [['📱 實用 APP','apps'],['🗑️ 移除景點紀錄','rem']].forEach(([t,k])=>{const b=el('button','btn',t);b.style.cssText='flex:1;padding:10px 8px;font-size:14px';b.onclick=()=>openSub(k);w.append(b)});r.append(w)}
+function viewTix(r){subHead(r,'🎫 票券與住宿');
+  const got=tix.filter(x=>/已購|已訂|已買|完成/.test(x.status)).length,need=tix.filter(x=>!/免預約/.test(x.status)).length;
+  r.append(el('p','mut',tix.length?'已購 '+got+' ／ 需購 '+need+'・票券在試算表「票券」分頁維護，預約編號與連結填進去，同步後離線也看得到。':'試算表「票券」分頁還沒有資料，或尚未發布到網路。'));
+  const stH=el('h3','','🏨 住宿');stH.style.margin='14px 0 6px';r.append(stH);
+  if(!stays.length)r.append(el('p','mut','試算表「住宿」分頁沒讀到資料（請確認已發布到網路）。'));
+  stays.forEach(x=>{const c=el('div','card');c.append(el('h3','',x.city+(x.name?'｜'+x.name:'')));
+    const m=el('p','sub','');[x.platform,(fmtT(x.inT)||'?')+' 入住 → '+(fmtT(x.outT)||'?')+' 退房',x.nights?x.nights+' 晚':''].filter(Boolean).forEach(t=>m.append(el('span','pill',t)));c.append(m);
+    if(x.addr){const p=el('p','','📍 '+x.addr);c.append(p);const w=el('div');w.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:4px 0';w.append(A(mapQ(x.addr),'在地圖開啟'));const cb=el('button','btn','複製地址');cb.onclick=()=>cpy(x.addr,cb);w.append(cb);c.append(w)}else c.append(el('p','mut','地址尚未填（試算表「住宿」分頁）'));
+    if(x.tel){const w=el('div');w.style.cssText='margin:4px 0';w.append(A('tel:'+x.tel.replace(/[^\d+]/g,''),'📞 '+x.tel));c.append(w)}
+    if(x.ref){const p=el('p','','預約編號：'+x.ref+' ');const cb=el('button','btn','複製');cb.style.cssText='padding:2px 10px;font-size:13px';cb.onclick=()=>cpy(x.ref,cb);p.append(cb);c.append(p)}
+    if(x.link){const w=el('div');w.style.margin='4px 0';w.append(A(x.link,'📄 確認信／連結'));c.append(w)}
+    if(x.feat)c.append(el('p','mut',x.feat));if(x.note)c.append(el('p','mut','📝 '+x.note));r.append(c)});
+  const tH=el('h3','','🎟️ 票券');tH.style.margin='14px 0 6px';r.append(tH);
+  tix.forEach(x=>{const c=el('div','card');const ok=/已購|已訂|已買|完成/.test(x.status);
+    const h=el('h3','',x.item);c.append(h);const m=el('p','sub','');
+    [[(x.date||'')+(x.time?' '+x.time:''),''],[x.type,''],[x.status||'待填',ok?'':'w'],[x.pax?x.pax+' 人':'','']].forEach(([t,k])=>{if(t.trim())m.append(el('span','pill'+(k?' '+k:''),t))});c.append(m);
+    if(x.ref){const p=el('p','','預約編號：'+x.ref+' ');const cb=el('button','btn','複製');cb.style.cssText='padding:2px 10px;font-size:13px';cb.onclick=()=>cpy(x.ref,cb);p.append(cb);c.append(p)}
+    if(x.links.length){const w=el('div');w.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:4px 0';x.links.forEach(l=>w.append(A(l.url,'🔗 '+l.name)));c.append(w)}
+    if(x.note)c.append(el('p','mut',x.note));r.append(c)});
+  r.append(el('p','mut','提醒：試算表發布到網路後等於公開網址，請不要在票券／住宿欄位放護照號碼或信用卡號。'))}
+function viewSos(r){subHead(r,'🆘 緊急資訊');
+  const cats=[...new Set(sos.map(x=>x.cat))];
+  cats.forEach(cat=>{const h=el('h3','',cat);h.style.margin='14px 0 6px';r.append(h);
+    sos.filter(x=>x.cat===cat).forEach(x=>{const c=el('div','card');c.append(el('h3','',x.name));
+      if(x.tel){const w=el('div');w.style.margin='6px 0';const a=A('tel:'+x.tel.replace(/[^\d+]/g,''),'📞 '+x.tel,'p');a.style.cssText='font-size:18px;font-weight:700;display:inline-block;padding:10px 18px';w.append(a);c.append(w)}
+      if(x.desc)c.append(el('p','mut',x.desc));if(x.url){const w=el('div');w.append(A(x.url,'🔗 開啟網站'));c.append(w)}r.append(c)})})}
+
+function viewTools(r){
+  if(toolsSub==='tix')return viewTix(r);if(toolsSub==='sos')return viewSos(r);if(toolsSub==='apps')return viewApps(r);if(toolsSub==='rem')return viewRem(r);quickBtns(r);moreBtns(r);
+  const D=(t,open)=>{const d=el('details');if(open)d.open=true;d.append(el('summary','',t));r.append(d);return d};
+  {const d0=D('📲 離線與安裝');const sw=navigator.serviceWorker&&navigator.serviceWorker.controller,st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+    d0.append(el('p','','離線快取：'+(sw?'✅ 已啟用，沒有網路也能開啟':'⏳ 尚未啟用（需用 https 網址開啟，且 sw.js 與網頁放在同一個資料夾；第一次載入後重開一次就會啟用）')));
+    d0.append(el('p','','主畫面：'+(st?'✅ 目前以 App 模式開啟':'尚未加到主畫面')));
+    d0.append(el('p','mut','iPhone：用 Safari 開啟 → 分享 → 加入主畫面。Android：Chrome 選單 → 安裝應用程式。'));
+    d0.append(el('p','mut','離線時行程、景點、待辦、搶票都可看；待辦勾選會存在這支手機。地圖與影片連結需要網路，建議出發前把重要地點先在 Google 地圖下載離線地圖。'))}
+  {const dk=D('🗺️ 匯出地圖檔（Google My Maps）');
+    dk.append(el('p','','把景點牆全部景點匯出成 KML 檔，依分類分圖層、用不同圖示，「必去」顯示紅色。同一個地點被多位 YouTuber 介紹時合併成一個圖釘。'));
+    const kb=el('button','btn p','⬇️ 匯出全部景點 KML');kb.onclick=exportKml;dk.append(kb);
+    if(kmlMsg)dk.append(el('p','mut',kmlMsg));
+    dk.append(el('p','mut','匯入：電腦開 Google 我的地圖（mymaps.google.com）→ 建立新地圖 → 匯入 → 選這個 KML 檔。之後在手機 Google 地圖「已儲存 → 地圖」就能看，也可下載離線地圖。'));
+    dk.append(el('p','mut','試算表「KML匯出」欄填 N 的列（例如提醒類、不是實際地點）會被略過；沒有座標的地點也不會匯出。'))}
+  let d=D('✅ 行前待辦（'+todos.filter(t=>S[t.id]).length+'/'+todos.length+'）',1);
+  todoSorted().forEach(({t,f})=>{const l=el('label','ck'+(S[t.id]?' d':'')+(f.g===1?' fut':'')),c=el('input');c.type='checkbox';c.checked=!!S[t.id];c.onchange=()=>{S[t.id]=c.checked;save();render()};const sp=el('span','');sp.append(t.t);if(f.pills.length){const pr=el('div');pr.style.cssText='margin-top:3px';f.pills.forEach(([x,k])=>pr.append(el('span','pill'+(k?' '+k:''),x)));sp.append(pr)}l.append(c,sp);d.append(l)});
+  d=D('🎟️ 搶票時程（'+bookings.length+'）');bookings.forEach(x=>{const c=el('div','card');c.append(el('h3','',x.date+' '+x.item),el('p','sub','開賣：'+x.openDate),el('p','mut',x.note||''));const row=el('div','row');(x.links||[]).forEach(l=>row.append(A(l.url,l.name)));c.append(row);d.append(c)});
+  d=D('🧩 待確認事項（'+openItems.filter(x=>!x.done).length+'）');openItems.forEach(x=>{const l=el('label','ck'+(x.done||S[x.id]?' d':'')),c=el('input');c.type='checkbox';c.checked=!!(x.done||S[x.id]);c.onchange=()=>{S[x.id]=c.checked;save();render()};const s=el('span','');s.append(el('b','',x.status+' '+x.title),document.createElement('br'),el('span','mut',x.note));l.append(c,s);d.append(l)});
+  d=D('💾 備份與還原');d.append(el('p','mut','勾選與備註只存在這支手機的瀏覽器，建議出發前匯出備份。'));const row=el('div','row'),ex=el('button','btn p','匯出 JSON'),im=el('button','btn','匯入 JSON');
+  ex.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='italy-book-backup.json';a.click()};
+  im.onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>{const fr=new FileReader();fr.onload=()=>{try{S=Object.assign(S,JSON.parse(fr.result));save();render()}catch(e){alert('檔案格式錯誤')}};fr.readAsText(f.files[0])};f.click()};row.append(ex,im);d.append(row);
+  d=D('📝 更改紀錄');NEWLOG.concat(changelog).forEach(x=>{const c=el('div','card');c.append(el('h3','',x.version+'　'+x.date),el('p','sub',x.summary));const ul=el('ul');(x.details||[]).forEach(t=>ul.append(el('li','mut',t)));c.append(ul);d.append(c)})}
+const TABS=[['today','📍','今天',viewToday],['trip','🗓️','行程',viewTrip],['spots','🍝','景點',viewSpots],['tools','🧰','工具',viewTools]];
+let cur=(location.hash||'#today').slice(1);if(!TABS.some(t=>t[0]===cur))cur='today';
+function hideTools(){if(matchMedia('(min-width:900px)').matches)return;const f=()=>{const t=document.querySelector('.spotbar');if(t&&cur==='spots'&&t.getBoundingClientRect().top+scrollY>0)scrollTo(0,t.getBoundingClientRect().top+scrollY)};f();setTimeout(f,120)}
+function go(k){cur=k;if(k!=='tools')toolsSub='';history.replaceState(null,'','#'+k);render();scrollTo(0,0);if(k==='spots')hideTools()}
+function render(){const r=el('div');TABS.find(t=>t[0]===cur)[3](r);if(!navigator.onLine){const ob=el('p','pill w','📴 離線中・顯示上次同步的資料');ob.style.cssText='display:block;margin:0 0 10px;text-align:center';r.prepend(ob)}$('#app').replaceChildren(r);$('#tabs').replaceChildren(...TABS.map(t=>{const b=el('button',t[0]===cur?'on':'');b.append(el('b','',t[1]),t[2]);b.onclick=()=>go(t[0]);return b}))}
+{const sb=el('button','syncbtn','🔄 同步');sb.title='同步試算表';sb.onclick=()=>sync(true);document.body.append(sb)}document.body.append(el('div','topstrip'));let py=null,pull=0;const ptr=el('div','ptr');ptr.id='ptr';document.body.append(ptr);
+document.addEventListener('touchstart',e=>{py=(scrollY<=0&&!document.querySelector('#daymenu:not([hidden])'))?e.touches[0].clientY:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(py==null)return;pull=e.touches[0].clientY-py;if(pull>0){ptr.style.transform='translateY('+Math.min(pull,90)/2+'px)';ptr.style.opacity=Math.min(1,pull/80);ptr.style.transition='none';ptr.textContent=(pull>80?'↑ 放開同步試算表':'↓ 下拉同步試算表')+(syncMsg&&!syncMsg.startsWith('⏳')?'\n'+syncMsg:'')}},{passive:true});
+document.addEventListener('touchend',()=>{if(py==null)return;const go2=pull>80;py=null;pull=0;ptr.style.transition='opacity .3s,transform .2s';ptr.style.transform='';if(go2){ptr.textContent='⏳ 同步試算表中…';ptr.style.opacity=1;sync(true)}else ptr.style.opacity=0},{passive:true});
+addEventListener('offline',render);addEventListener('online',()=>{sync()});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{const u=location.href.split('#')[0];return caches.open('italy-book-v1').then(c=>c.match(u,{ignoreSearch:true}).then(x=>x||c.add(u)))}).then(()=>{if(cur==='tools')render()}).catch(()=>{})}
+render();sync();if(cur==="spots")hideTools();
+</script></body></html>
