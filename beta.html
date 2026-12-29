@@ -1420,7 +1420,7 @@ function normalizeSpotsList(list){
   });
   return out;
 }
-const NEWLOG=[{version:"v2.0.2-beta-2",date:"2026-12-29",summary:"「今天」頁新增醒目的「隨身必帶」提醒（項目與說明分行對齊）",details:["「今天」頁最上方新增橘框提醒卡「🎒 出門前確認：隨身必帶」，列出護照、國際駕照＋國內駕照、駕駛人信用卡等；行前與旅途中每天都會顯示，重要項目以 ⚠️ 加大字標示。","清單由試算表新分頁「隨身必帶」管理（欄位：項目、說明、重要；重要填 Y 會加 ⚠️ 並放大）；讀不到時使用內建清單。"]},{version:"v2.0.2-beta-1",date:"2026-12-28",summary:"待辦可在試算表標示完成",details:["試算表「待辦」分頁新增「完成」欄（F），填 Y 的項目網頁會顯示為已完成（勾選框鎖定、計入完成數、排到清單最後）；不論哪台裝置或誰開啟都看得到。","網頁上的勾選仍只存在這支手機（本機），與試算表的「完成」欄合併計算：兩者任一為完成就算完成。"]},{version:"v2.0.1",date:"2026-12-27",summary:"待辦加上開始與期限、待辦整理、附近模式與地圖路線修正",details:["待辦：試算表「待辦」分頁新增「開始」（C）、「期限」（D）、「會賣完」（E）三欄，格式 2027/01/23，只填月/日也可以（1–6 月視為 2027，7–12 月視為 2026）。清單依狀態排序：進行中（依期限先後，會賣完的排最前並標「🔥 會賣完」）→ 尚未開始（淡色，顯示幾天後開始）→ 已完成；期限 14 天內顯示剩幾天，逾期或當天截止以警示色標出。「今天」頁的待辦卡片顯示逾期／14 天內到期的項數，下一步 3 項改成進行中、期限最近的項目並附期限。","待辦整理：高鐵票拆成 4 段（4/22、4/25、4/28、5/1）；票券項目縮成一行，細節只放在「搶票」分頁。","「在地圖上看」修正：路線連結改成 Google 地圖的「站點串接」格式（依序列出每個座標），電腦與手機都會顯示完整路線；步行模式維持不變。","附近模式：用「附近」或「我附近」時，每一段路線都把中心點（該景點或你的位置）放在第一站，後面接範圍內的地點；附近只有一個點時也會顯示步行路線；分段改成每段中心點加 10 個地點。","「在地圖上看」與 KML 匯出仍會略過試算表「KML匯出」填 N 的列。"]},{version:"v2.0.0",date:"2026-12-20",summary:"全新介面重製：底部四分頁、資料改由試算表管理、離線可用",details:["介面：底部四分頁（今天／行程／景點／工具），支援深色模式；「今天」首頁旅途中顯示當日行程與明天預覽，行前顯示倒數、待辦進度與預訂提醒；行程頁右下角浮動日期選單；每日行程可一鍵帶入當日經過城市的景點。","景點牆：搜尋與多選篩選（城市、分類、優先度）固定在畫面最上方；同一地點的多位 YouTuber 介紹合併成一張可左右滑動的卡片，影片按鈕顯示 YouTuber 名稱並跳到對應時間點；卡片有「📍地圖」與「附近」連結。","附近景點：以任一景點或「📍 我附近」為中心，列出 300 m／500 m／1 km／2 km 內的景點，顯示距離與步行分鐘（定位只在手機上計算，不上傳）。","在地圖上看：把目前篩選結果依 11 個一批用 Google 地圖開啟（1–11、12–22…，11 個以內顯示「全部」）；試算表「KML匯出」欄填 N 的列會略過。搜尋、篩選與地圖連結的位置經過調整，單手可用。","工具頁：匯出全部景點 KML（分類圖層、圖示、必去紅色，可匯入 Google My Maps）、待辦、搶票表、待確認、備份匯出／匯入、更改紀錄。","票券與住宿、緊急資訊：票券（預約編號、連結）與住宿（地址、聯絡電話、確認信）集中在一頁，一鍵複製、撥號、開地圖；緊急資訊內建 112／118／113／115、外交部急難救助專線與駐義代表處資料，沒網路也能看。另有「實用 APP」「移除景點紀錄」。","資料來源：景點、行程、搶票、待辦、待確認、票券、住宿、緊急資訊、實用APP、移除紀錄皆由 Google 試算表同步（下拉即可同步，同步狀態只在下拉時顯示）；每份都有備援，讀不到時沿用上次同步或內建內容。","電腦版面：寬螢幕（900px 以上）改成左側選單、景點兩欄、影片來源直向展開，右上角有「🔄 同步」按鈕；手機版不變。","離線可用（PWA）：第一次連線載入後，沒有網路也能開啟；可加入手機主畫面。需要 sw.js、manifest.webmanifest、icon-180／192／512.png 與網頁放在同一個資料夾。","試算表端：景點影片欄位整併、6 筆車站城市更正、新增經緯度與 KML匯出欄位、新增行程／搶票／待辦／待確認／票券／緊急資訊／實用APP／移除紀錄分頁，住宿分頁新增預約編號、聯絡電話、確認信欄。"]}];
+const NEWLOG=[{version:"v2.0.2-beta-3",date:"2026-12-29",summary:"新手導覽、同步提示白話化、工具頁依使用時機分類",details:["第一次開啟會出現 3 步導覽（四個分頁各做什麼、怎麼更新資料、怎麼加到主畫面）；之後可在「工具 → 進階 → 使用說明」重看。網址加 ?guide=0 可略過。","同步提示改成白話：成功顯示「已更新・時間」，失敗或部分資料沒讀到才顯示一句警告；詳細的分頁狀態移到「工具 → 進階 → 同步狀態」。","工具頁分成三區：🧭 行前準備（待辦、搶票時程、待確認事項、離線與安裝）、🧳 行程中（票券與住宿、緊急資訊、實用 APP）、⚙️ 進階（匯出地圖檔、備份與還原、同步狀態、移除景點紀錄、更改紀錄、使用說明）；旅途中（行程日期內）會自動把「行程中」排到最上面。"]},{version:"v2.0.2-beta-2",date:"2026-12-29",summary:"「今天」頁新增醒目的「隨身必帶」提醒（項目與說明分行對齊）",details:["「今天」頁最上方新增橘框提醒卡「🎒 出門前確認：隨身必帶」，列出護照、國際駕照＋國內駕照、駕駛人信用卡等；行前與旅途中每天都會顯示，重要項目以 ⚠️ 加大字標示。","清單由試算表新分頁「隨身必帶」管理（欄位：項目、說明、重要；重要填 Y 會加 ⚠️ 並放大）；讀不到時使用內建清單。"]},{version:"v2.0.2-beta-1",date:"2026-12-28",summary:"待辦可在試算表標示完成",details:["試算表「待辦」分頁新增「完成」欄（F），填 Y 的項目網頁會顯示為已完成（勾選框鎖定、計入完成數、排到清單最後）；不論哪台裝置或誰開啟都看得到。","網頁上的勾選仍只存在這支手機（本機），與試算表的「完成」欄合併計算：兩者任一為完成就算完成。"]},{version:"v2.0.1",date:"2026-12-27",summary:"待辦加上開始與期限、待辦整理、附近模式與地圖路線修正",details:["待辦：試算表「待辦」分頁新增「開始」（C）、「期限」（D）、「會賣完」（E）三欄，格式 2027/01/23，只填月/日也可以（1–6 月視為 2027，7–12 月視為 2026）。清單依狀態排序：進行中（依期限先後，會賣完的排最前並標「🔥 會賣完」）→ 尚未開始（淡色，顯示幾天後開始）→ 已完成；期限 14 天內顯示剩幾天，逾期或當天截止以警示色標出。「今天」頁的待辦卡片顯示逾期／14 天內到期的項數，下一步 3 項改成進行中、期限最近的項目並附期限。","待辦整理：高鐵票拆成 4 段（4/22、4/25、4/28、5/1）；票券項目縮成一行，細節只放在「搶票」分頁。","「在地圖上看」修正：路線連結改成 Google 地圖的「站點串接」格式（依序列出每個座標），電腦與手機都會顯示完整路線；步行模式維持不變。","附近模式：用「附近」或「我附近」時，每一段路線都把中心點（該景點或你的位置）放在第一站，後面接範圍內的地點；附近只有一個點時也會顯示步行路線；分段改成每段中心點加 10 個地點。","「在地圖上看」與 KML 匯出仍會略過試算表「KML匯出」填 N 的列。"]},{version:"v2.0.0",date:"2026-12-20",summary:"全新介面重製：底部四分頁、資料改由試算表管理、離線可用",details:["介面：底部四分頁（今天／行程／景點／工具），支援深色模式；「今天」首頁旅途中顯示當日行程與明天預覽，行前顯示倒數、待辦進度與預訂提醒；行程頁右下角浮動日期選單；每日行程可一鍵帶入當日經過城市的景點。","景點牆：搜尋與多選篩選（城市、分類、優先度）固定在畫面最上方；同一地點的多位 YouTuber 介紹合併成一張可左右滑動的卡片，影片按鈕顯示 YouTuber 名稱並跳到對應時間點；卡片有「📍地圖」與「附近」連結。","附近景點：以任一景點或「📍 我附近」為中心，列出 300 m／500 m／1 km／2 km 內的景點，顯示距離與步行分鐘（定位只在手機上計算，不上傳）。","在地圖上看：把目前篩選結果依 11 個一批用 Google 地圖開啟（1–11、12–22…，11 個以內顯示「全部」）；試算表「KML匯出」欄填 N 的列會略過。搜尋、篩選與地圖連結的位置經過調整，單手可用。","工具頁：匯出全部景點 KML（分類圖層、圖示、必去紅色，可匯入 Google My Maps）、待辦、搶票表、待確認、備份匯出／匯入、更改紀錄。","票券與住宿、緊急資訊：票券（預約編號、連結）與住宿（地址、聯絡電話、確認信）集中在一頁，一鍵複製、撥號、開地圖；緊急資訊內建 112／118／113／115、外交部急難救助專線與駐義代表處資料，沒網路也能看。另有「實用 APP」「移除景點紀錄」。","資料來源：景點、行程、搶票、待辦、待確認、票券、住宿、緊急資訊、實用APP、移除紀錄皆由 Google 試算表同步（下拉即可同步，同步狀態只在下拉時顯示）；每份都有備援，讀不到時沿用上次同步或內建內容。","電腦版面：寬螢幕（900px 以上）改成左側選單、景點兩欄、影片來源直向展開，右上角有「🔄 同步」按鈕；手機版不變。","離線可用（PWA）：第一次連線載入後，沒有網路也能開啟；可加入手機主畫面。需要 sw.js、manifest.webmanifest、icon-180／192／512.png 與網頁放在同一個資料夾。","試算表端：景點影片欄位整併、6 筆車站城市更正、新增經緯度與 KML匯出欄位、新增行程／搶票／待辦／待確認／票券／緊急資訊／實用APP／移除紀錄分頁，住宿分頁新增預約編號、聯絡電話、確認信欄。"]}];
 let DAYC={'4/22':['米蘭','威尼斯'],'4/23':['威尼斯'],'4/24':['威尼斯'],'4/25':['佛羅倫斯','威尼斯'],'4/26':['佛羅倫斯'],'4/27':['佛羅倫斯'],'4/28':['拿坡里','蘇連多'],'4/29':['拿坡里','蘇連多'],'4/30':['蘇連多'],'5/1':['羅馬'],'5/2':['羅馬'],'5/3':['羅馬'],'5/4':['羅馬'],'5/5':['羅馬']};
 const $=s=>document.querySelector(s);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -1512,7 +1512,7 @@ async function syncPlan(){const raw={},miss=[],names={trip:'行程',book:'搶票
   Object.entries({trip:'trip',book:'bookings',todo:'todos',open:'openItems',tix:'tix',sos:'sos',stay:'stays',apps:'appsL',rem:'remL',carry:'carryL'}).forEach(([k,v])=>{if(raw[k]&&!p[v]&&!miss.includes(names[k]))miss.push(names[k]+'（沒有資料列）')});
   if(got.length){applyPlan(p);try{const c=JSON.parse(localStorage.getItem(PLK)||'{}');localStorage.setItem(PLK,JSON.stringify(Object.assign(c,p)))}catch(e){}}
   return miss.length?'・⚠️ '+miss.join('、')+' 分頁沒讀到，沿用舊資料（請確認試算表已「發布到網路」整份文件）':(got.length?'・行程資料已同步':'')}
-const SPK='italy-v2-spots';let spots,spotCities=new Set(),spotCats=new Set(),spotPris=new Set(),filtOpen=false,spotQ='',syncMsg='',nearC=null,nearR=500,nearMsg='';
+const SPK='italy-v2-spots';let spots,spotCities=new Set(),spotCats=new Set(),spotPris=new Set(),filtOpen=false,spotQ='',syncMsg='',syncNice='',nearC=null,nearR=500,nearMsg='';
 try{spots=JSON.parse(localStorage.getItem(SPK))}catch(e){}
 if(!Array.isArray(spots)||!spots.length)spots=defaultYtSpots;spots=normalizeSpotsList(spots);
 const PRK=['必去','想去','備選','普通','避雷'],prk=p=>{const i=PRK.indexOf(p);return i<0?9:i};
@@ -1539,8 +1539,8 @@ async function sync(manual){if(!navigator.onLine){syncMsg='';render();if(manual)
     rows.slice(hi+1).forEach(r=>{const g=k=>k>=0?(r[k]||'').trim():'';const name=g(iN);if(!name)return;const tl=normalizeSheetTimeLabel(g(iT)),m=g(iU).match(/https?:\/\/[^\s,"')]+/);
       const ll=parseLL(g(iG));out.push({kml:g(iX).toUpperCase()==='N',name,city:g(iC),lat:ll?ll[0]:null,lng:ll?ll[1]:null,category:g(iK),query:g(iQ)||name,summary:g(iS),priority:g(iP),ytber:g(iY),timeLabel:tl,seconds:parseSecondsInput(tl),videoUrl:m?m[0]:(dv.get(name)||'')})});
     if(!out.length)throw new Error('沒有資料列');spots=normalizeSpotsList(out);try{localStorage.setItem(SPK,JSON.stringify(spots))}catch(e){}
-    syncMsg='✅ 已同步 '+spots.length+' 筆・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+pm}
-  catch(e){syncMsg='⚠️ 同步失敗，顯示本機資料（'+e.message+'）'+pm}render();if(manual||syncMsg.includes('⚠️'))flash(syncMsg,syncMsg.includes('⚠️')?6000:2500)}
+    syncMsg='✅ 已同步 '+spots.length+' 筆・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})+pm;syncNice=pm.includes('⚠️')?'⚠️ 部分資料沒更新，先顯示上次的內容':'✅ 已更新・'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})}
+  catch(e){syncMsg='⚠️ 同步失敗，顯示本機資料（'+e.message+'）'+pm;syncNice='⚠️ 目前連不上，先顯示上次的內容'}render();if(manual||syncNice.includes('⚠️'))flash(syncNice,syncNice.includes('⚠️')?5000:2500)}
 const mapUrl=pts=>{const c=p=>p.lat+','+p.lng;if(pts.length===1)return 'https://www.google.com/maps/search/?api=1&query='+c(pts[0]);return 'https://www.google.com/maps/dir/'+pts.map(c).join('/')+'/data=!4m2!4m1!3e2'};
 function cntRow(f,text,ctr){const pts=f.filter(g=>g.lat!=null&&!g._n),N=ctr?10:11,wc=b=>ctr?[ctr].concat(b):b;
   const w=el('div');w.style.cssText='background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 16px;margin:0 0 6px';
@@ -1576,7 +1576,7 @@ function buildKml(){const X=s=>String(s==null?'':s).replace(/&/g,'&amp;').replac
   return {kml,ok,noC,flag}}
 let kmlMsg='';
 function exportKml(){const r=buildKml();if(!r.ok.length){kmlMsg='⚠️ 沒有可匯出的地點（尚未取得座標，請先下拉同步）';render();return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.kml],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'}));a.download='italy_honeymoon_2027_map_all_v2.0.2-beta-2.kml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.kml],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'}));a.download='italy_honeymoon_2027_map_all_v2.0.2-beta-3.kml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   kmlMsg='✅ 已匯出 '+r.ok.length+' 處'+(r.flag.length?'・略過（KML匯出=N）'+r.flag.length+' 筆':'')+(r.noC.length?'・缺座標未匯出 '+r.noC.length+' 筆：'+r.noC.slice(0,8).map(g=>g.name).join('、'):'');render()}
 function locate(){nearMsg='⏳ 定位中…';render();
   if(!navigator.geolocation){nearMsg='⚠️ 這個瀏覽器不支援定位';render();return}
@@ -1668,28 +1668,53 @@ function viewSos(r){subHead(r,'🆘 緊急資訊');
       if(x.tel){const w=el('div');w.style.margin='6px 0';const a=A('tel:'+x.tel.replace(/[^\d+]/g,''),'📞 '+x.tel,'p');a.style.cssText='font-size:18px;font-weight:700;display:inline-block;padding:10px 18px';w.append(a);c.append(w)}
       if(x.desc)c.append(el('p','mut',x.desc));if(x.url){const w=el('div');w.append(A(x.url,'🔗 開啟網站'));c.append(w)}r.append(c)})})}
 
+function showGuide(force){
+  if(!force&&/[?&]guide=0/.test(location.search))return;
+  try{if(!force&&localStorage.getItem('italy-v2-guide'))return}catch(e){}
+  const st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  const pages=[
+    {h:'👋 歡迎！先認識四個分頁',b:[['📍 今天','出發前顯示倒數與待辦；旅途中顯示今天的行程'],['🗓️ 行程','每天做什麼、怎麼走'],['🍝 景點','想吃想逛的店，可篩選、看附近、一鍵開地圖'],['🧰 工具','待辦、票券、住宿、緊急電話都在這裡']]},
+    {h:'🔄 資料怎麼更新',b:[['下拉同步','在最上面往下拉，或按右上角「🔄 同步」，就會抓最新的行程與待辦'],['沒網路也能看','上次同步的內容會存在手機裡，離線時也能打開']]}
+  ];
+  if(!st)pages.push({h:'📲 加到主畫面',b:[['iPhone','用 Safari 開這個網頁 → 點下方分享 → 「加入主畫面」'],['Android','用 Chrome 開 → 右上選單 → 「安裝應用程式」'],['好處','像 App 一樣一鍵開啟，不用再找網址']]});
+  let i=0;const ov=el('div');ov.style.cssText='position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:18px';
+  const draw=()=>{const p=pages[i],c=el('div');c.style.cssText='background:var(--card);color:var(--ink);border-radius:20px;padding:22px 20px;max-width:420px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)';
+    c.append(el('h2','',p.h));p.b.forEach(([t,d])=>{const w=el('div');w.style.cssText='margin:12px 0';const a=el('div','',t);a.style.cssText='font-weight:700;font-size:17px';const b=el('div','mut',d);b.style.cssText='font-size:15px;line-height:1.5;margin-top:2px';w.append(a,b);c.append(w)});
+    const dots=el('div','',pages.map((_,k)=>k===i?'●':'○').join(' '));dots.style.cssText='text-align:center;color:var(--acc);margin:14px 0 10px;letter-spacing:4px';c.append(dots);
+    const row=el('div');row.style.cssText='display:flex;gap:10px';const done=()=>{try{localStorage.setItem('italy-v2-guide','1')}catch(e){}ov.remove()};
+    const sk=el('button','btn',i<pages.length-1?'略過':'關閉');sk.style.cssText='flex:1;padding:12px';sk.onclick=done;
+    const nx=el('button','btn p',i<pages.length-1?'下一步':'開始使用');nx.style.cssText='flex:2;padding:12px;font-weight:700';nx.onclick=()=>{if(i<pages.length-1){i++;draw()}else done()};
+    row.append(sk,nx);c.append(row);ov.replaceChildren(c)};
+  draw();document.body.append(ov)}
 function viewTools(r){
-  if(toolsSub==='tix')return viewTix(r);if(toolsSub==='sos')return viewSos(r);if(toolsSub==='apps')return viewApps(r);if(toolsSub==='rem')return viewRem(r);quickBtns(r);moreBtns(r);
-  const D=(t,open)=>{const d=el('details');if(open)d.open=true;d.append(el('summary','',t));r.append(d);return d};
-  {const d0=D('📲 離線與安裝');const sw=navigator.serviceWorker&&navigator.serviceWorker.controller,st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(toolsSub==='tix')return viewTix(r);if(toolsSub==='sos')return viewSos(r);if(toolsSub==='apps')return viewApps(r);if(toolsSub==='rem')return viewRem(r);
+  const pre=el('div'),dur=el('div'),adv=el('details');adv.append(el('summary','','⚙️ 進階（一般用不到）'));
+  const D=(t,open,par)=>{const d=el('details');if(open)d.open=true;d.append(el('summary','',t));(par||pre).append(d);return d};
+  {const d0=D('📲 離線與安裝',0,pre);const sw=navigator.serviceWorker&&navigator.serviceWorker.controller,st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
     d0.append(el('p','','離線快取：'+(sw?'✅ 已啟用，沒有網路也能開啟':'⏳ 尚未啟用（需用 https 網址開啟，且 sw.js 與網頁放在同一個資料夾；第一次載入後重開一次就會啟用）')));
     d0.append(el('p','','主畫面：'+(st?'✅ 目前以 App 模式開啟':'尚未加到主畫面')));
     d0.append(el('p','mut','iPhone：用 Safari 開啟 → 分享 → 加入主畫面。Android：Chrome 選單 → 安裝應用程式。'));
     d0.append(el('p','mut','離線時行程、景點、待辦、搶票都可看；待辦勾選會存在這支手機。地圖與影片連結需要網路，建議出發前把重要地點先在 Google 地圖下載離線地圖。'))}
-  {const dk=D('🗺️ 匯出地圖檔（Google My Maps）');
+  {const dk=D('🗺️ 匯出地圖檔（Google My Maps）',0,adv);
     dk.append(el('p','','把景點牆全部景點匯出成 KML 檔，依分類分圖層、用不同圖示，「必去」顯示紅色。同一個地點被多位 YouTuber 介紹時合併成一個圖釘。'));
     const kb=el('button','btn p','⬇️ 匯出全部景點 KML');kb.onclick=exportKml;dk.append(kb);
     if(kmlMsg)dk.append(el('p','mut',kmlMsg));
     dk.append(el('p','mut','匯入：電腦開 Google 我的地圖（mymaps.google.com）→ 建立新地圖 → 匯入 → 選這個 KML 檔。之後在手機 Google 地圖「已儲存 → 地圖」就能看，也可下載離線地圖。'));
     dk.append(el('p','mut','試算表「KML匯出」欄填 N 的列（例如提醒類、不是實際地點）會被略過；沒有座標的地點也不會匯出。'))}
-  let d=D('✅ 行前待辦（'+todos.filter(tdDone).length+'/'+todos.length+'）',1);
+  let d=D('✅ 行前待辦（'+todos.filter(tdDone).length+'/'+todos.length+'）',1,pre);
   todoSorted().forEach(({t,f})=>{const l=el('label','ck'+(tdDone(t)?' d':'')+(f.g===1?' fut':'')),c=el('input');c.type='checkbox';c.checked=tdDone(t);if(t.sd){c.disabled=true;l.title='試算表已標為完成'}c.onchange=()=>{if(t.sd){c.checked=true;return}S[t.id]=c.checked;save();render()};const sp=el('span','');sp.append(t.t);if(f.pills.length){const pr=el('div');pr.style.cssText='margin-top:3px';f.pills.forEach(([x,k])=>pr.append(el('span','pill'+(k?' '+k:''),x)));sp.append(pr)}l.append(c,sp);d.append(l)});
-  d=D('🎟️ 搶票時程（'+bookings.length+'）');bookings.forEach(x=>{const c=el('div','card');c.append(el('h3','',x.date+' '+x.item),el('p','sub','開賣：'+x.openDate),el('p','mut',x.note||''));const row=el('div','row');(x.links||[]).forEach(l=>row.append(A(l.url,l.name)));c.append(row);d.append(c)});
-  d=D('🧩 待確認事項（'+openItems.filter(x=>!x.done).length+'）');openItems.forEach(x=>{const l=el('label','ck'+(x.done||S[x.id]?' d':'')),c=el('input');c.type='checkbox';c.checked=!!(x.done||S[x.id]);c.onchange=()=>{S[x.id]=c.checked;save();render()};const s=el('span','');s.append(el('b','',x.status+' '+x.title),document.createElement('br'),el('span','mut',x.note));l.append(c,s);d.append(l)});
-  d=D('💾 備份與還原');d.append(el('p','mut','勾選與備註只存在這支手機的瀏覽器，建議出發前匯出備份。'));const row=el('div','row'),ex=el('button','btn p','匯出 JSON'),im=el('button','btn','匯入 JSON');
+  d=D('🎟️ 搶票時程（'+bookings.length+'）',0,pre);bookings.forEach(x=>{const c=el('div','card');c.append(el('h3','',x.date+' '+x.item),el('p','sub','開賣：'+x.openDate),el('p','mut',x.note||''));const row=el('div','row');(x.links||[]).forEach(l=>row.append(A(l.url,l.name)));c.append(row);d.append(c)});
+  d=D('🧩 待確認事項（'+openItems.filter(x=>!x.done).length+'）',0,pre);openItems.forEach(x=>{const l=el('label','ck'+(x.done||S[x.id]?' d':'')),c=el('input');c.type='checkbox';c.checked=!!(x.done||S[x.id]);c.onchange=()=>{S[x.id]=c.checked;save();render()};const s=el('span','');s.append(el('b','',x.status+' '+x.title),document.createElement('br'),el('span','mut',x.note));l.append(c,s);d.append(l)});
+  d=D('💾 備份與還原',0,adv);d.append(el('p','mut','勾選與備註只存在這支手機的瀏覽器，建議出發前匯出備份。'));const row=el('div','row'),ex=el('button','btn p','匯出 JSON'),im=el('button','btn','匯入 JSON');
   ex.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='italy-book-backup.json';a.click()};
   im.onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='.json';f.onchange=()=>{const fr=new FileReader();fr.onload=()=>{try{S=Object.assign(S,JSON.parse(fr.result));save();render()}catch(e){alert('檔案格式錯誤')}};fr.readAsText(f.files[0])};f.click()};row.append(ex,im);d.append(row);
-  d=D('📝 更改紀錄');NEWLOG.concat(changelog).forEach(x=>{const c=el('div','card');c.append(el('h3','',x.version+'　'+x.date),el('p','sub',x.summary));const ul=el('ul');(x.details||[]).forEach(t=>ul.append(el('li','mut',t)));c.append(ul);d.append(c)})}
+  d=D('📝 更改紀錄',0,adv);NEWLOG.concat(changelog).forEach(x=>{const c=el('div','card');c.append(el('h3','',x.version+'　'+x.date),el('p','sub',x.summary));const ul=el('ul');(x.details||[]).forEach(t=>ul.append(el('li','mut',t)));c.append(ul);d.append(c)})
+  {const ds=D('🔄 同步狀態',0,adv);ds.append(el('p','',syncMsg||'尚未同步'));ds.append(el('p','mut','在最上面往下拉，或按「🔄 同步」可重新抓試算表。若提示某分頁沒讀到，請確認試算表已「發布到網路」整份文件。'))}
+  {const rb=el('button','btn','🗑️ 移除景點紀錄');rb.style.cssText='display:block;margin:8px 0;width:100%';rb.onclick=()=>openSub('rem');adv.append(rb);const gb=el('button','btn','❓ 使用說明（重看導覽）');gb.style.cssText='display:block;margin:8px 0;width:100%';gb.onclick=()=>showGuide(true);adv.append(gb)}
+  const hd=(t,sub)=>{const w=el('div');const h=el('h2','',t);h.style.cssText='margin:18px 0 2px';w.append(h,el('p','sub',sub));return w};
+  pre.prepend(hd('🧭 行前準備','出發前要做的事'));dur.append(hd('🧳 行程中','旅途中常用'));
+  {const w=el('div');w.style.cssText='display:flex;gap:10px;margin:8px 0 12px';[['🎫 票券與住宿','tix'],['🆘 緊急資訊','sos'],['📱 實用 APP','apps']].forEach(([t,k])=>{const b=el('button','btn'+(k==='tix'?' p':''),t);b.style.cssText='flex:1;padding:12px 6px;font-size:14px;font-weight:700';b.onclick=()=>openSub(k);w.append(b)});dur.append(w)}
+  if(todayIdx()>=0)r.append(dur,pre,adv);else r.append(pre,dur,adv)}
 const TABS=[['today','📍','今天',viewToday],['trip','🗓️','行程',viewTrip],['spots','🍝','景點',viewSpots],['tools','🧰','工具',viewTools]];
 let cur=(location.hash||'#today').slice(1);if(!TABS.some(t=>t[0]===cur))cur='today';
 function hideTools(){if(matchMedia('(min-width:900px)').matches)return;const f=()=>{const t=document.querySelector('.spotbar');if(t&&cur==='spots'&&t.getBoundingClientRect().top+scrollY>0)scrollTo(0,t.getBoundingClientRect().top+scrollY)};f();setTimeout(f,120)}
@@ -1701,5 +1726,5 @@ document.addEventListener('touchmove',e=>{if(py==null)return;pull=e.touches[0].c
 document.addEventListener('touchend',()=>{if(py==null)return;const go2=pull>80;py=null;pull=0;ptr.style.transition='opacity .3s,transform .2s';ptr.style.transform='';if(go2){ptr.textContent='⏳ 同步試算表中…';ptr.style.opacity=1;sync(true)}else ptr.style.opacity=0},{passive:true});
 addEventListener('offline',render);addEventListener('online',()=>{sync()});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{const u=location.href.split('#')[0];return caches.open('italy-book-v1').then(c=>c.match(u,{ignoreSearch:true}).then(x=>x||c.add(u)))}).then(()=>{if(cur==='tools')render()}).catch(()=>{})}
-render();sync();if(cur==="spots")hideTools();
+render();sync();if(cur==="spots")hideTools();showGuide();
 </script></body></html>
