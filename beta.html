@@ -157,10 +157,10 @@ let trip=[
     "places": ["Malpensa Airport", "Milano Centrale", "Duomo di Milano", "Galleria Vittorio Emanuele II", "Venezia Santa Lucia"],
     "steps": [
       "07:50 抵達 MXP，入境領行李後搭 Malpensa Express 到 Milano Centrale。",
-      "在米蘭中央車站寄放行李，前往米蘭大教堂登頂（教堂 17:00 後僅限禱告，須在 17:00 前入場）。",
-      "回中央車站取行李，搭 16:00 或 18:00 班次高速列車至 Venezia Santa Lucia，入住威尼斯。"
+      "車站寄放行李，前往米蘭大教堂（登頂）、拱廊與精品街，購物以市中心為主。",
+      "下午取行李，搭高速列車至 Venezia Santa Lucia，入住威尼斯。"
     ],
-    "note": "當天只排寄放行李＋米蘭大教堂登頂，購物為順路加分、非必排。車次以 16:00 為主、18:00 為備案；訂票前先確認兩班的票價與改簽規則，入境或登頂延誤時可改搭 18:00。",
+    "note": "長途飛行後不要把購物排太滿；火車票與機場入境時間保留緩衝。",
     "tips": [
       "米蘭大教堂推薦登頂（上下分流路線順暢、可走在大理石屋簷上）；注意教堂 17:00 後僅限禱告者進入，一般觀光務必在 17:00 前入場。",
       "米蘭 Goyard 分店包款顏色齊全，但排隊消化慢，須視時間斟酌。",
@@ -993,14 +993,6 @@ const defaultYtSpots=[
 ];
 const changelog=[
   {
-    "version": "v1.8.6-beta-5",
-    "date": "2026-12-19",
-    "summary": "測試版 v1.8.6-beta-5：4/22 米蘭行程改為實際安排（寄放行李＋大教堂登頂，16:00／18:00 班次高鐵）",
-    "details": [
-      "4/22 當日行程、注意事項與首頁旅行重要提醒改為：中央車站寄放行李 → 米蘭大教堂登頂 → 取行李搭 16:00 或 18:00 班次高鐵至威尼斯（18:00 為備案）；購物改為非必排。"
-    ]
-  },
-  {
     "version": "v1.8.6-beta-4",
     "date": "2026-12-19",
     "summary": "測試版 v1.8.6-beta-4：待辦清單改固定 ID 並補項目、列印自動展開、導覽分組與「今天」按鈕、首頁路線圖與待確認項目整理",
@@ -1428,7 +1420,7 @@ function normalizeSpotsList(list){
   });
   return out;
 }
-const NEWLOG=[{version:"v2.0.2-beta-5",date:"2026-12-29",summary:"工具頁全部收合並顯示進度、要買票的待辦移到搶票、住宿等改成展開式",details:["所有項目預設收合，標題後面顯示完成進度，例如「待辦（3/4）」。","待辦裡「要預訂／購買票券」的項目移到「搶票」底下（可勾選），開賣時程卡片接在後面。","住宿、票券、緊急資訊、實用 APP 改成和待辦同樣的展開樣式，不用再跳到另一頁。"]},{version:"v2.0.2-beta-4",date:"2026-12-29",summary:"工具頁各項目拉成同一層",details:["行前準備：行程待確認、待辦、搶票、訂房（各住宿訂了沒）、進階，全部同一層。","行程中：住宿、票券、緊急資訊、實用 APP 各自一個入口（原本「票券與住宿」拆成兩頁）。","進階移到行前準備底下，離線與安裝收進進階。"]},{version:"v2.0.2-beta-3",date:"2026-12-29",summary:"新手導覽、同步提示白話化、工具頁依使用時機分類",details:["第一次開啟會出現 3 步導覽（四個分頁各做什麼、怎麼更新資料、怎麼加到主畫面）；之後可在「工具 → 進階 → 使用說明」重看。網址加 ?guide=0 可略過。","同步提示改成白話：成功顯示「已更新・時間」，失敗或部分資料沒讀到才顯示一句警告；詳細的分頁狀態移到「工具 → 進階 → 同步狀態」。","工具頁分成三區：🧭 行前準備（待辦、搶票時程、待確認事項、離線與安裝）、🧳 行程中（票券與住宿、緊急資訊、實用 APP）、⚙️ 進階（匯出地圖檔、備份與還原、同步狀態、移除景點紀錄、更改紀錄、使用說明）；旅途中（行程日期內）會自動把「行程中」排到最上面。"]},{version:"v2.0.2-beta-2",date:"2026-12-29",summary:"「今天」頁新增醒目的「隨身必帶」提醒（項目與說明分行對齊）",details:["「今天」頁最上方新增橘框提醒卡「🎒 出門前確認：隨身必帶」，列出護照、國際駕照＋國內駕照、駕駛人信用卡等；行前與旅途中每天都會顯示，重要項目以 ⚠️ 加大字標示。","清單由試算表新分頁「隨身必帶」管理（欄位：項目、說明、重要；重要填 Y 會加 ⚠️ 並放大）；讀不到時使用內建清單。"]},{version:"v2.0.2-beta-1",date:"2026-12-28",summary:"待辦可在試算表標示完成",details:["試算表「待辦」分頁新增「完成」欄（F），填 Y 的項目網頁會顯示為已完成（勾選框鎖定、計入完成數、排到清單最後）；不論哪台裝置或誰開啟都看得到。","網頁上的勾選仍只存在這支手機（本機），與試算表的「完成」欄合併計算：兩者任一為完成就算完成。"]},{version:"v2.0.1",date:"2026-12-27",summary:"待辦加上開始與期限、待辦整理、附近模式與地圖路線修正",details:["待辦：試算表「待辦」分頁新增「開始」（C）、「期限」（D）、「會賣完」（E）三欄，格式 2027/01/23，只填月/日也可以（1–6 月視為 2027，7–12 月視為 2026）。清單依狀態排序：進行中（依期限先後，會賣完的排最前並標「🔥 會賣完」）→ 尚未開始（淡色，顯示幾天後開始）→ 已完成；期限 14 天內顯示剩幾天，逾期或當天截止以警示色標出。「今天」頁的待辦卡片顯示逾期／14 天內到期的項數，下一步 3 項改成進行中、期限最近的項目並附期限。","待辦整理：高鐵票拆成 4 段（4/22、4/25、4/28、5/1）；票券項目縮成一行，細節只放在「搶票」分頁。","「在地圖上看」修正：路線連結改成 Google 地圖的「站點串接」格式（依序列出每個座標），電腦與手機都會顯示完整路線；步行模式維持不變。","附近模式：用「附近」或「我附近」時，每一段路線都把中心點（該景點或你的位置）放在第一站，後面接範圍內的地點；附近只有一個點時也會顯示步行路線；分段改成每段中心點加 10 個地點。","「在地圖上看」與 KML 匯出仍會略過試算表「KML匯出」填 N 的列。"]},{version:"v2.0.0",date:"2026-12-20",summary:"全新介面重製：底部四分頁、資料改由試算表管理、離線可用",details:["介面：底部四分頁（今天／行程／景點／工具），支援深色模式；「今天」首頁旅途中顯示當日行程與明天預覽，行前顯示倒數、待辦進度與預訂提醒；行程頁右下角浮動日期選單；每日行程可一鍵帶入當日經過城市的景點。","景點牆：搜尋與多選篩選（城市、分類、優先度）固定在畫面最上方；同一地點的多位 YouTuber 介紹合併成一張可左右滑動的卡片，影片按鈕顯示 YouTuber 名稱並跳到對應時間點；卡片有「📍地圖」與「附近」連結。","附近景點：以任一景點或「📍 我附近」為中心，列出 300 m／500 m／1 km／2 km 內的景點，顯示距離與步行分鐘（定位只在手機上計算，不上傳）。","在地圖上看：把目前篩選結果依 11 個一批用 Google 地圖開啟（1–11、12–22…，11 個以內顯示「全部」）；試算表「KML匯出」欄填 N 的列會略過。搜尋、篩選與地圖連結的位置經過調整，單手可用。","工具頁：匯出全部景點 KML（分類圖層、圖示、必去紅色，可匯入 Google My Maps）、待辦、搶票表、待確認、備份匯出／匯入、更改紀錄。","票券與住宿、緊急資訊：票券（預約編號、連結）與住宿（地址、聯絡電話、確認信）集中在一頁，一鍵複製、撥號、開地圖；緊急資訊內建 112／118／113／115、外交部急難救助專線與駐義代表處資料，沒網路也能看。另有「實用 APP」「移除景點紀錄」。","資料來源：景點、行程、搶票、待辦、待確認、票券、住宿、緊急資訊、實用APP、移除紀錄皆由 Google 試算表同步（下拉即可同步，同步狀態只在下拉時顯示）；每份都有備援，讀不到時沿用上次同步或內建內容。","電腦版面：寬螢幕（900px 以上）改成左側選單、景點兩欄、影片來源直向展開，右上角有「🔄 同步」按鈕；手機版不變。","離線可用（PWA）：第一次連線載入後，沒有網路也能開啟；可加入手機主畫面。需要 sw.js、manifest.webmanifest、icon-180／192／512.png 與網頁放在同一個資料夾。","試算表端：景點影片欄位整併、6 筆車站城市更正、新增經緯度與 KML匯出欄位、新增行程／搶票／待辦／待確認／票券／緊急資訊／實用APP／移除紀錄分頁，住宿分頁新增預約編號、聯絡電話、確認信欄。"]}];
+const NEWLOG=[{version:"v2.0.2-beta-6",date:"2026-12-29",summary:"工具頁勾選不再折疊、已完成一律沉到最下面",details:["在待確認、待辦、搶票裡打勾，分類不會再自動收起，畫面也停在原位。","三個清單統一規則：未完成在上、已完成沉到最下面。","其他分類（住宿、票券等）重新整理或同步後，也會維持你上次展開／收合的狀態。"]},{version:"v2.0.2-beta-5",date:"2026-12-29",summary:"工具頁全部收合並顯示進度、要買票的待辦移到搶票、住宿等改成展開式",details:["所有項目預設收合，標題後面顯示完成進度，例如「待辦（3/4）」。","待辦裡「要預訂／購買票券」的項目移到「搶票」底下（可勾選），開賣時程卡片接在後面。","住宿、票券、緊急資訊、實用 APP 改成和待辦同樣的展開樣式，不用再跳到另一頁。"]},{version:"v2.0.2-beta-4",date:"2026-12-29",summary:"工具頁各項目拉成同一層",details:["行前準備：行程待確認、待辦、搶票、訂房（各住宿訂了沒）、進階，全部同一層。","行程中：住宿、票券、緊急資訊、實用 APP 各自一個入口（原本「票券與住宿」拆成兩頁）。","進階移到行前準備底下，離線與安裝收進進階。"]},{version:"v2.0.2-beta-3",date:"2026-12-29",summary:"新手導覽、同步提示白話化、工具頁依使用時機分類",details:["第一次開啟會出現 3 步導覽（四個分頁各做什麼、怎麼更新資料、怎麼加到主畫面）；之後可在「工具 → 進階 → 使用說明」重看。網址加 ?guide=0 可略過。","同步提示改成白話：成功顯示「已更新・時間」，失敗或部分資料沒讀到才顯示一句警告；詳細的分頁狀態移到「工具 → 進階 → 同步狀態」。","工具頁分成三區：🧭 行前準備（待辦、搶票時程、待確認事項、離線與安裝）、🧳 行程中（票券與住宿、緊急資訊、實用 APP）、⚙️ 進階（匯出地圖檔、備份與還原、同步狀態、移除景點紀錄、更改紀錄、使用說明）；旅途中（行程日期內）會自動把「行程中」排到最上面。"]},{version:"v2.0.2-beta-2",date:"2026-12-29",summary:"「今天」頁新增醒目的「隨身必帶」提醒（項目與說明分行對齊）",details:["「今天」頁最上方新增橘框提醒卡「🎒 出門前確認：隨身必帶」，列出護照、國際駕照＋國內駕照、駕駛人信用卡等；行前與旅途中每天都會顯示，重要項目以 ⚠️ 加大字標示。","清單由試算表新分頁「隨身必帶」管理（欄位：項目、說明、重要；重要填 Y 會加 ⚠️ 並放大）；讀不到時使用內建清單。"]},{version:"v2.0.2-beta-1",date:"2026-12-28",summary:"待辦可在試算表標示完成",details:["試算表「待辦」分頁新增「完成」欄（F），填 Y 的項目網頁會顯示為已完成（勾選框鎖定、計入完成數、排到清單最後）；不論哪台裝置或誰開啟都看得到。","網頁上的勾選仍只存在這支手機（本機），與試算表的「完成」欄合併計算：兩者任一為完成就算完成。"]},{version:"v2.0.1",date:"2026-12-27",summary:"待辦加上開始與期限、待辦整理、附近模式與地圖路線修正",details:["待辦：試算表「待辦」分頁新增「開始」（C）、「期限」（D）、「會賣完」（E）三欄，格式 2027/01/23，只填月/日也可以（1–6 月視為 2027，7–12 月視為 2026）。清單依狀態排序：進行中（依期限先後，會賣完的排最前並標「🔥 會賣完」）→ 尚未開始（淡色，顯示幾天後開始）→ 已完成；期限 14 天內顯示剩幾天，逾期或當天截止以警示色標出。「今天」頁的待辦卡片顯示逾期／14 天內到期的項數，下一步 3 項改成進行中、期限最近的項目並附期限。","待辦整理：高鐵票拆成 4 段（4/22、4/25、4/28、5/1）；票券項目縮成一行，細節只放在「搶票」分頁。","「在地圖上看」修正：路線連結改成 Google 地圖的「站點串接」格式（依序列出每個座標），電腦與手機都會顯示完整路線；步行模式維持不變。","附近模式：用「附近」或「我附近」時，每一段路線都把中心點（該景點或你的位置）放在第一站，後面接範圍內的地點；附近只有一個點時也會顯示步行路線；分段改成每段中心點加 10 個地點。","「在地圖上看」與 KML 匯出仍會略過試算表「KML匯出」填 N 的列。"]},{version:"v2.0.0",date:"2026-12-20",summary:"全新介面重製：底部四分頁、資料改由試算表管理、離線可用",details:["介面：底部四分頁（今天／行程／景點／工具），支援深色模式；「今天」首頁旅途中顯示當日行程與明天預覽，行前顯示倒數、待辦進度與預訂提醒；行程頁右下角浮動日期選單；每日行程可一鍵帶入當日經過城市的景點。","景點牆：搜尋與多選篩選（城市、分類、優先度）固定在畫面最上方；同一地點的多位 YouTuber 介紹合併成一張可左右滑動的卡片，影片按鈕顯示 YouTuber 名稱並跳到對應時間點；卡片有「📍地圖」與「附近」連結。","附近景點：以任一景點或「📍 我附近」為中心，列出 300 m／500 m／1 km／2 km 內的景點，顯示距離與步行分鐘（定位只在手機上計算，不上傳）。","在地圖上看：把目前篩選結果依 11 個一批用 Google 地圖開啟（1–11、12–22…，11 個以內顯示「全部」）；試算表「KML匯出」欄填 N 的列會略過。搜尋、篩選與地圖連結的位置經過調整，單手可用。","工具頁：匯出全部景點 KML（分類圖層、圖示、必去紅色，可匯入 Google My Maps）、待辦、搶票表、待確認、備份匯出／匯入、更改紀錄。","票券與住宿、緊急資訊：票券（預約編號、連結）與住宿（地址、聯絡電話、確認信）集中在一頁，一鍵複製、撥號、開地圖；緊急資訊內建 112／118／113／115、外交部急難救助專線與駐義代表處資料，沒網路也能看。另有「實用 APP」「移除景點紀錄」。","資料來源：景點、行程、搶票、待辦、待確認、票券、住宿、緊急資訊、實用APP、移除紀錄皆由 Google 試算表同步（下拉即可同步，同步狀態只在下拉時顯示）；每份都有備援，讀不到時沿用上次同步或內建內容。","電腦版面：寬螢幕（900px 以上）改成左側選單、景點兩欄、影片來源直向展開，右上角有「🔄 同步」按鈕；手機版不變。","離線可用（PWA）：第一次連線載入後，沒有網路也能開啟；可加入手機主畫面。需要 sw.js、manifest.webmanifest、icon-180／192／512.png 與網頁放在同一個資料夾。","試算表端：景點影片欄位整併、6 筆車站城市更正、新增經緯度與 KML匯出欄位、新增行程／搶票／待辦／待確認／票券／緊急資訊／實用APP／移除紀錄分頁，住宿分頁新增預約編號、聯絡電話、確認信欄。"]}];
 let DAYC={'4/22':['米蘭','威尼斯'],'4/23':['威尼斯'],'4/24':['威尼斯'],'4/25':['佛羅倫斯','威尼斯'],'4/26':['佛羅倫斯'],'4/27':['佛羅倫斯'],'4/28':['拿坡里','蘇連多'],'4/29':['拿坡里','蘇連多'],'4/30':['蘇連多'],'5/1':['羅馬'],'5/2':['羅馬'],'5/3':['羅馬'],'5/4':['羅馬'],'5/5':['羅馬']};
 const $=s=>document.querySelector(s);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -1584,7 +1576,7 @@ function buildKml(){const X=s=>String(s==null?'':s).replace(/&/g,'&amp;').replac
   return {kml,ok,noC,flag}}
 let kmlMsg='';
 function exportKml(){const r=buildKml();if(!r.ok.length){kmlMsg='⚠️ 沒有可匯出的地點（尚未取得座標，請先下拉同步）';render();return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.kml],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'}));a.download='italy_honeymoon_2027_map_all_v2.0.2-beta-5.kml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.kml],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'}));a.download='italy_honeymoon_2027_map_all_v2.0.2-beta-6.kml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   kmlMsg='✅ 已匯出 '+r.ok.length+' 處'+(r.flag.length?'・略過（KML匯出=N）'+r.flag.length+' 筆':'')+(r.noC.length?'・缺座標未匯出 '+r.noC.length+' 筆：'+r.noC.slice(0,8).map(g=>g.name).join('、'):'');render()}
 function locate(){nearMsg='⏳ 定位中…';render();
   if(!navigator.geolocation){nearMsg='⚠️ 這個瀏覽器不支援定位';render();return}
@@ -1638,7 +1630,8 @@ const fmtT=s=>String(s||'').replace(/^\d{4}-(\d{1,2})-(\d{1,2})/,(m,a,b)=>(+a)+'
 function openSub(k){toolsSub=k;cur='tools';history.replaceState(null,'','#tools');render();scrollTo(0,0)}
 function quickBtns(r){const w=el('div');w.style.cssText='display:flex;gap:10px;margin:0 0 12px';
   [['🎫 票券與住宿','tix'],['🆘 緊急資訊','sos']].forEach(([t,k])=>{const b=el('button','btn'+(k==='sos'?'':' p'),t);b.style.cssText='flex:1;padding:12px 8px;font-size:15px;font-weight:700';b.onclick=()=>openSub(k);w.append(b)});r.append(w)}
-let inl=false;
+let inl=false;const openSec=new Set();
+const keepRender=()=>{const y=scrollY;render();scrollTo(0,y)};
 function subHead(r,t){if(inl)return;const b=el('button','btn','← 回工具');b.style.margin='0 0 8px';b.onclick=()=>{toolsSub='';render();scrollTo(0,0)};r.append(b,el('h2','',t))}
 function viewApps(r){subHead(r,'📱 實用 APP 與旅途工具');
   [...new Set(appsL.map(x=>x.cat))].forEach(cat=>{const h=el('h3','',cat);h.style.margin='14px 0 6px';r.append(h);
@@ -1698,7 +1691,7 @@ function showGuide(force){
 function viewTools(r){
   if(toolsSub==='tix')return viewTix(r);if(toolsSub==='stay')return viewStay(r);if(toolsSub==='sos')return viewSos(r);if(toolsSub==='apps')return viewApps(r);if(toolsSub==='rem')return viewRem(r);
   const pre=el('div'),dur=el('div'),adv=el('details');adv.append(el('summary','','⚙️ 進階'));
-  const D=(t,open,par)=>{const d=el('details');if(open)d.open=true;d.append(el('summary','',t));(par||pre).append(d);return d};
+  const D=(t,open,par)=>{const d=el('details'),key=t.replace(/（.*$/,'');if(open||openSec.has(key))d.open=true;d.addEventListener('toggle',()=>{if(d.open)openSec.add(key);else openSec.delete(key)});d.append(el('summary','',t));(par||pre).append(d);return d};
   {const d0=D('📲 離線與安裝',0,adv);const sw=navigator.serviceWorker&&navigator.serviceWorker.controller,st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
     d0.append(el('p','','離線快取：'+(sw?'✅ 已啟用，沒有網路也能開啟':'⏳ 尚未啟用（需用 https 網址開啟，且 sw.js 與網頁放在同一個資料夾；第一次載入後重開一次就會啟用）')));
     d0.append(el('p','','主畫面：'+(st?'✅ 目前以 App 模式開啟':'尚未加到主畫面')));
@@ -1711,10 +1704,10 @@ function viewTools(r){
     dk.append(el('p','mut','匯入：電腦開 Google 我的地圖（mymaps.google.com）→ 建立新地圖 → 匯入 → 選這個 KML 檔。之後在手機 Google 地圖「已儲存 → 地圖」就能看，也可下載離線地圖。'));
     dk.append(el('p','mut','試算表「KML匯出」欄填 N 的列（例如提醒類、不是實際地點）會被略過；沒有座標的地點也不會匯出。'))}
   const isTix=t=>!/^(暫定|下載)/.test(t.t)&&(t.hot||(/(門票|票|登頂|導覽|一日遊|入場|船班)/.test(t.t)&&/(預訂|訂購|搶|預約|購|訂|註冊)/.test(t.t)));
-  const todoRow=({t,f})=>{const l=el('label','ck'+(tdDone(t)?' d':'')+(f.g===1?' fut':'')),c=el('input');c.type='checkbox';c.checked=tdDone(t);if(t.sd){c.disabled=true;l.title='試算表已標為完成'}c.onchange=()=>{if(t.sd){c.checked=true;return}S[t.id]=c.checked;save();render()};const sp=el('span','');sp.append(t.t);if(f.pills.length){const pr=el('div');pr.style.cssText='margin-top:3px';f.pills.forEach(([x,k])=>pr.append(el('span','pill'+(k?' '+k:''),x)));sp.append(pr)}l.append(c,sp);return l};
+  const todoRow=({t,f})=>{const l=el('label','ck'+(tdDone(t)?' d':'')+(f.g===1?' fut':'')),c=el('input');c.type='checkbox';c.checked=tdDone(t);if(t.sd){c.disabled=true;l.title='試算表已標為完成'}c.onchange=()=>{if(t.sd){c.checked=true;return}S[t.id]=c.checked;save();keepRender()};const sp=el('span','');sp.append(t.t);if(f.pills.length){const pr=el('div');pr.style.cssText='margin-top:3px';f.pills.forEach(([x,k])=>pr.append(el('span','pill'+(k?' '+k:''),x)));sp.append(pr)}l.append(c,sp);return l};
   const srt=todoSorted(),tixT=srt.filter(x=>isTix(x.t)),plainT=srt.filter(x=>!isTix(x.t));
   const prog=a=>'（'+a.filter(x=>tdDone(x.t)).length+'/'+a.length+'）';
-  let d=D('🧩 行程待確認'+'（'+openItems.filter(x=>x.done||S[x.id]).length+'/'+openItems.length+'）',0,pre);openItems.forEach(x=>{const l=el('label','ck'+(x.done||S[x.id]?' d':'')),c=el('input');c.type='checkbox';c.checked=!!(x.done||S[x.id]);c.onchange=()=>{S[x.id]=c.checked;save();render()};const s=el('span','');s.append(el('b','',x.status+' '+x.title),document.createElement('br'),el('span','mut',x.note));l.append(c,s);d.append(l)});
+  let d=D('🧩 行程待確認'+'（'+openItems.filter(x=>x.done||S[x.id]).length+'/'+openItems.length+'）',0,pre);openItems.map((x,i)=>[x,i]).sort((a,b)=>(!!(a[0].done||S[a[0].id])-!!(b[0].done||S[b[0].id]))||a[1]-b[1]).map(a=>a[0]).forEach(x=>{const l=el('label','ck'+(x.done||S[x.id]?' d':'')),c=el('input');c.type='checkbox';c.checked=!!(x.done||S[x.id]);c.onchange=()=>{S[x.id]=c.checked;save();keepRender()};const s=el('span','');s.append(el('b','',x.status+' '+x.title),document.createElement('br'),el('span','mut',x.note));l.append(c,s);d.append(l)});
   d=D('✅ 待辦'+prog(plainT),0,pre);plainT.forEach(x=>d.append(todoRow(x)));
   d=D('🎟️ 搶票'+prog(tixT),0,pre);tixT.forEach(x=>d.append(todoRow(x)));
   if(bookings.length){const h=el('h3','','📅 開賣時程（'+bookings.length+'）');h.style.margin='14px 0 6px';d.append(h)}
