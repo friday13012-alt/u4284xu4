@@ -1420,7 +1420,7 @@ function normalizeSpotsList(list){
   });
   return out;
 }
-const NEWLOG=[{version:"v2.0.2-beta-3",date:"2026-12-29",summary:"新手導覽、同步提示白話化、工具頁依使用時機分類",details:["第一次開啟會出現 3 步導覽（四個分頁各做什麼、怎麼更新資料、怎麼加到主畫面）；之後可在「工具 → 進階 → 使用說明」重看。網址加 ?guide=0 可略過。","同步提示改成白話：成功顯示「已更新・時間」，失敗或部分資料沒讀到才顯示一句警告；詳細的分頁狀態移到「工具 → 進階 → 同步狀態」。","工具頁分成三區：🧭 行前準備（待辦、搶票時程、待確認事項、離線與安裝）、🧳 行程中（票券與住宿、緊急資訊、實用 APP）、⚙️ 進階（匯出地圖檔、備份與還原、同步狀態、移除景點紀錄、更改紀錄、使用說明）；旅途中（行程日期內）會自動把「行程中」排到最上面。"]},{version:"v2.0.2-beta-2",date:"2026-12-29",summary:"「今天」頁新增醒目的「隨身必帶」提醒（項目與說明分行對齊）",details:["「今天」頁最上方新增橘框提醒卡「🎒 出門前確認：隨身必帶」，列出護照、國際駕照＋國內駕照、駕駛人信用卡等；行前與旅途中每天都會顯示，重要項目以 ⚠️ 加大字標示。","清單由試算表新分頁「隨身必帶」管理（欄位：項目、說明、重要；重要填 Y 會加 ⚠️ 並放大）；讀不到時使用內建清單。"]},{version:"v2.0.2-beta-1",date:"2026-12-28",summary:"待辦可在試算表標示完成",details:["試算表「待辦」分頁新增「完成」欄（F），填 Y 的項目網頁會顯示為已完成（勾選框鎖定、計入完成數、排到清單最後）；不論哪台裝置或誰開啟都看得到。","網頁上的勾選仍只存在這支手機（本機），與試算表的「完成」欄合併計算：兩者任一為完成就算完成。"]},{version:"v2.0.1",date:"2026-12-27",summary:"待辦加上開始與期限、待辦整理、附近模式與地圖路線修正",details:["待辦：試算表「待辦」分頁新增「開始」（C）、「期限」（D）、「會賣完」（E）三欄，格式 2027/01/23，只填月/日也可以（1–6 月視為 2027，7–12 月視為 2026）。清單依狀態排序：進行中（依期限先後，會賣完的排最前並標「🔥 會賣完」）→ 尚未開始（淡色，顯示幾天後開始）→ 已完成；期限 14 天內顯示剩幾天，逾期或當天截止以警示色標出。「今天」頁的待辦卡片顯示逾期／14 天內到期的項數，下一步 3 項改成進行中、期限最近的項目並附期限。","待辦整理：高鐵票拆成 4 段（4/22、4/25、4/28、5/1）；票券項目縮成一行，細節只放在「搶票」分頁。","「在地圖上看」修正：路線連結改成 Google 地圖的「站點串接」格式（依序列出每個座標），電腦與手機都會顯示完整路線；步行模式維持不變。","附近模式：用「附近」或「我附近」時，每一段路線都把中心點（該景點或你的位置）放在第一站，後面接範圍內的地點；附近只有一個點時也會顯示步行路線；分段改成每段中心點加 10 個地點。","「在地圖上看」與 KML 匯出仍會略過試算表「KML匯出」填 N 的列。"]},{version:"v2.0.0",date:"2026-12-20",summary:"全新介面重製：底部四分頁、資料改由試算表管理、離線可用",details:["介面：底部四分頁（今天／行程／景點／工具），支援深色模式；「今天」首頁旅途中顯示當日行程與明天預覽，行前顯示倒數、待辦進度與預訂提醒；行程頁右下角浮動日期選單；每日行程可一鍵帶入當日經過城市的景點。","景點牆：搜尋與多選篩選（城市、分類、優先度）固定在畫面最上方；同一地點的多位 YouTuber 介紹合併成一張可左右滑動的卡片，影片按鈕顯示 YouTuber 名稱並跳到對應時間點；卡片有「📍地圖」與「附近」連結。","附近景點：以任一景點或「📍 我附近」為中心，列出 300 m／500 m／1 km／2 km 內的景點，顯示距離與步行分鐘（定位只在手機上計算，不上傳）。","在地圖上看：把目前篩選結果依 11 個一批用 Google 地圖開啟（1–11、12–22…，11 個以內顯示「全部」）；試算表「KML匯出」欄填 N 的列會略過。搜尋、篩選與地圖連結的位置經過調整，單手可用。","工具頁：匯出全部景點 KML（分類圖層、圖示、必去紅色，可匯入 Google My Maps）、待辦、搶票表、待確認、備份匯出／匯入、更改紀錄。","票券與住宿、緊急資訊：票券（預約編號、連結）與住宿（地址、聯絡電話、確認信）集中在一頁，一鍵複製、撥號、開地圖；緊急資訊內建 112／118／113／115、外交部急難救助專線與駐義代表處資料，沒網路也能看。另有「實用 APP」「移除景點紀錄」。","資料來源：景點、行程、搶票、待辦、待確認、票券、住宿、緊急資訊、實用APP、移除紀錄皆由 Google 試算表同步（下拉即可同步，同步狀態只在下拉時顯示）；每份都有備援，讀不到時沿用上次同步或內建內容。","電腦版面：寬螢幕（900px 以上）改成左側選單、景點兩欄、影片來源直向展開，右上角有「🔄 同步」按鈕；手機版不變。","離線可用（PWA）：第一次連線載入後，沒有網路也能開啟；可加入手機主畫面。需要 sw.js、manifest.webmanifest、icon-180／192／512.png 與網頁放在同一個資料夾。","試算表端：景點影片欄位整併、6 筆車站城市更正、新增經緯度與 KML匯出欄位、新增行程／搶票／待辦／待確認／票券／緊急資訊／實用APP／移除紀錄分頁，住宿分頁新增預約編號、聯絡電話、確認信欄。"]}];
+const NEWLOG=[{version:"v2.0.2-beta-4",date:"2026-12-29",summary:"工具頁各項目拉成同一層",details:["行前準備：行程待確認、待辦、搶票、訂房（各住宿訂了沒）、進階，全部同一層。","行程中：住宿、票券、緊急資訊、實用 APP 各自一個入口（原本「票券與住宿」拆成兩頁）。","進階移到行前準備底下，離線與安裝收進進階。"]},{version:"v2.0.2-beta-3",date:"2026-12-29",summary:"新手導覽、同步提示白話化、工具頁依使用時機分類",details:["第一次開啟會出現 3 步導覽（四個分頁各做什麼、怎麼更新資料、怎麼加到主畫面）；之後可在「工具 → 進階 → 使用說明」重看。網址加 ?guide=0 可略過。","同步提示改成白話：成功顯示「已更新・時間」，失敗或部分資料沒讀到才顯示一句警告；詳細的分頁狀態移到「工具 → 進階 → 同步狀態」。","工具頁分成三區：🧭 行前準備（待辦、搶票時程、待確認事項、離線與安裝）、🧳 行程中（票券與住宿、緊急資訊、實用 APP）、⚙️ 進階（匯出地圖檔、備份與還原、同步狀態、移除景點紀錄、更改紀錄、使用說明）；旅途中（行程日期內）會自動把「行程中」排到最上面。"]},{version:"v2.0.2-beta-2",date:"2026-12-29",summary:"「今天」頁新增醒目的「隨身必帶」提醒（項目與說明分行對齊）",details:["「今天」頁最上方新增橘框提醒卡「🎒 出門前確認：隨身必帶」，列出護照、國際駕照＋國內駕照、駕駛人信用卡等；行前與旅途中每天都會顯示，重要項目以 ⚠️ 加大字標示。","清單由試算表新分頁「隨身必帶」管理（欄位：項目、說明、重要；重要填 Y 會加 ⚠️ 並放大）；讀不到時使用內建清單。"]},{version:"v2.0.2-beta-1",date:"2026-12-28",summary:"待辦可在試算表標示完成",details:["試算表「待辦」分頁新增「完成」欄（F），填 Y 的項目網頁會顯示為已完成（勾選框鎖定、計入完成數、排到清單最後）；不論哪台裝置或誰開啟都看得到。","網頁上的勾選仍只存在這支手機（本機），與試算表的「完成」欄合併計算：兩者任一為完成就算完成。"]},{version:"v2.0.1",date:"2026-12-27",summary:"待辦加上開始與期限、待辦整理、附近模式與地圖路線修正",details:["待辦：試算表「待辦」分頁新增「開始」（C）、「期限」（D）、「會賣完」（E）三欄，格式 2027/01/23，只填月/日也可以（1–6 月視為 2027，7–12 月視為 2026）。清單依狀態排序：進行中（依期限先後，會賣完的排最前並標「🔥 會賣完」）→ 尚未開始（淡色，顯示幾天後開始）→ 已完成；期限 14 天內顯示剩幾天，逾期或當天截止以警示色標出。「今天」頁的待辦卡片顯示逾期／14 天內到期的項數，下一步 3 項改成進行中、期限最近的項目並附期限。","待辦整理：高鐵票拆成 4 段（4/22、4/25、4/28、5/1）；票券項目縮成一行，細節只放在「搶票」分頁。","「在地圖上看」修正：路線連結改成 Google 地圖的「站點串接」格式（依序列出每個座標），電腦與手機都會顯示完整路線；步行模式維持不變。","附近模式：用「附近」或「我附近」時，每一段路線都把中心點（該景點或你的位置）放在第一站，後面接範圍內的地點；附近只有一個點時也會顯示步行路線；分段改成每段中心點加 10 個地點。","「在地圖上看」與 KML 匯出仍會略過試算表「KML匯出」填 N 的列。"]},{version:"v2.0.0",date:"2026-12-20",summary:"全新介面重製：底部四分頁、資料改由試算表管理、離線可用",details:["介面：底部四分頁（今天／行程／景點／工具），支援深色模式；「今天」首頁旅途中顯示當日行程與明天預覽，行前顯示倒數、待辦進度與預訂提醒；行程頁右下角浮動日期選單；每日行程可一鍵帶入當日經過城市的景點。","景點牆：搜尋與多選篩選（城市、分類、優先度）固定在畫面最上方；同一地點的多位 YouTuber 介紹合併成一張可左右滑動的卡片，影片按鈕顯示 YouTuber 名稱並跳到對應時間點；卡片有「📍地圖」與「附近」連結。","附近景點：以任一景點或「📍 我附近」為中心，列出 300 m／500 m／1 km／2 km 內的景點，顯示距離與步行分鐘（定位只在手機上計算，不上傳）。","在地圖上看：把目前篩選結果依 11 個一批用 Google 地圖開啟（1–11、12–22…，11 個以內顯示「全部」）；試算表「KML匯出」欄填 N 的列會略過。搜尋、篩選與地圖連結的位置經過調整，單手可用。","工具頁：匯出全部景點 KML（分類圖層、圖示、必去紅色，可匯入 Google My Maps）、待辦、搶票表、待確認、備份匯出／匯入、更改紀錄。","票券與住宿、緊急資訊：票券（預約編號、連結）與住宿（地址、聯絡電話、確認信）集中在一頁，一鍵複製、撥號、開地圖；緊急資訊內建 112／118／113／115、外交部急難救助專線與駐義代表處資料，沒網路也能看。另有「實用 APP」「移除景點紀錄」。","資料來源：景點、行程、搶票、待辦、待確認、票券、住宿、緊急資訊、實用APP、移除紀錄皆由 Google 試算表同步（下拉即可同步，同步狀態只在下拉時顯示）；每份都有備援，讀不到時沿用上次同步或內建內容。","電腦版面：寬螢幕（900px 以上）改成左側選單、景點兩欄、影片來源直向展開，右上角有「🔄 同步」按鈕；手機版不變。","離線可用（PWA）：第一次連線載入後，沒有網路也能開啟；可加入手機主畫面。需要 sw.js、manifest.webmanifest、icon-180／192／512.png 與網頁放在同一個資料夾。","試算表端：景點影片欄位整併、6 筆車站城市更正、新增經緯度與 KML匯出欄位、新增行程／搶票／待辦／待確認／票券／緊急資訊／實用APP／移除紀錄分頁，住宿分頁新增預約編號、聯絡電話、確認信欄。"]}];
 let DAYC={'4/22':['米蘭','威尼斯'],'4/23':['威尼斯'],'4/24':['威尼斯'],'4/25':['佛羅倫斯','威尼斯'],'4/26':['佛羅倫斯'],'4/27':['佛羅倫斯'],'4/28':['拿坡里','蘇連多'],'4/29':['拿坡里','蘇連多'],'4/30':['蘇連多'],'5/1':['羅馬'],'5/2':['羅馬'],'5/3':['羅馬'],'5/4':['羅馬'],'5/5':['羅馬']};
 const $=s=>document.querySelector(s);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -1576,7 +1576,7 @@ function buildKml(){const X=s=>String(s==null?'':s).replace(/&/g,'&amp;').replac
   return {kml,ok,noC,flag}}
 let kmlMsg='';
 function exportKml(){const r=buildKml();if(!r.ok.length){kmlMsg='⚠️ 沒有可匯出的地點（尚未取得座標，請先下拉同步）';render();return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.kml],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'}));a.download='italy_honeymoon_2027_map_all_v2.0.2-beta-3.kml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.kml],{type:'application/vnd.google-earth.kml+xml;charset=utf-8'}));a.download='italy_honeymoon_2027_map_all_v2.0.2-beta-4.kml';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   kmlMsg='✅ 已匯出 '+r.ok.length+' 處'+(r.flag.length?'・略過（KML匯出=N）'+r.flag.length+' 筆':'')+(r.noC.length?'・缺座標未匯出 '+r.noC.length+' 筆：'+r.noC.slice(0,8).map(g=>g.name).join('、'):'');render()}
 function locate(){nearMsg='⏳ 定位中…';render();
   if(!navigator.geolocation){nearMsg='⚠️ 這個瀏覽器不支援定位';render();return}
@@ -1641,10 +1641,17 @@ function viewRem(r){subHead(r,'🗑️ 移除景點紀錄');
     if(x.repl)c.append(el('p','','➡️ '+x.repl));if(x.reason)c.append(el('p','mut',x.reason));r.append(c)})}
 function moreBtns(r){const w=el('div');w.style.cssText='display:flex;gap:10px;margin:0 0 12px';
   [['📱 實用 APP','apps'],['🗑️ 移除景點紀錄','rem']].forEach(([t,k])=>{const b=el('button','btn',t);b.style.cssText='flex:1;padding:10px 8px;font-size:14px';b.onclick=()=>openSub(k);w.append(b)});r.append(w)}
-function viewTix(r){subHead(r,'🎫 票券與住宿');
+function viewTix(r){subHead(r,'🎟️ 票券');
   const got=tix.filter(x=>/已購|已訂|已買|完成/.test(x.status)).length,need=tix.filter(x=>!/免預約/.test(x.status)).length;
   r.append(el('p','mut',tix.length?'已購 '+got+' ／ 需購 '+need+'・票券在試算表「票券」分頁維護，預約編號與連結填進去，同步後離線也看得到。':'試算表「票券」分頁還沒有資料，或尚未發布到網路。'));
-  const stH=el('h3','','🏨 住宿');stH.style.margin='14px 0 6px';r.append(stH);
+  tix.forEach(x=>{const c=el('div','card');const ok=/已購|已訂|已買|完成/.test(x.status);
+    const h=el('h3','',x.item);c.append(h);const m=el('p','sub','');
+    [[(x.date||'')+(x.time?' '+x.time:''),''],[x.type,''],[x.status||'待填',ok?'':'w'],[x.pax?x.pax+' 人':'','']].forEach(([t,k])=>{if(t.trim())m.append(el('span','pill'+(k?' '+k:''),t))});c.append(m);
+    if(x.ref){const p=el('p','','預約編號：'+x.ref+' ');const cb=el('button','btn','複製');cb.style.cssText='padding:2px 10px;font-size:13px';cb.onclick=()=>cpy(x.ref,cb);p.append(cb);c.append(p)}
+    if(x.links.length){const w=el('div');w.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:4px 0';x.links.forEach(l=>w.append(A(l.url,'🔗 '+l.name)));c.append(w)}
+    if(x.note)c.append(el('p','mut',x.note));r.append(c)});
+  r.append(el('p','mut','提醒：試算表發布到網路後等於公開網址，請不要在票券欄位放護照號碼或信用卡號。'))}
+function viewStay(r){subHead(r,'🏨 住宿');
   if(!stays.length)r.append(el('p','mut','試算表「住宿」分頁沒讀到資料（請確認已發布到網路）。'));
   stays.forEach(x=>{const c=el('div','card');c.append(el('h3','',x.city+(x.name?'｜'+x.name:'')));
     const m=el('p','sub','');[x.platform,(fmtT(x.inT)||'?')+' 入住 → '+(fmtT(x.outT)||'?')+' 退房',x.nights?x.nights+' 晚':''].filter(Boolean).forEach(t=>m.append(el('span','pill',t)));c.append(m);
@@ -1653,14 +1660,7 @@ function viewTix(r){subHead(r,'🎫 票券與住宿');
     if(x.ref){const p=el('p','','預約編號：'+x.ref+' ');const cb=el('button','btn','複製');cb.style.cssText='padding:2px 10px;font-size:13px';cb.onclick=()=>cpy(x.ref,cb);p.append(cb);c.append(p)}
     if(x.link){const w=el('div');w.style.margin='4px 0';w.append(A(x.link,'📄 確認信／連結'));c.append(w)}
     if(x.feat)c.append(el('p','mut',x.feat));if(x.note)c.append(el('p','mut','📝 '+x.note));r.append(c)});
-  const tH=el('h3','','🎟️ 票券');tH.style.margin='14px 0 6px';r.append(tH);
-  tix.forEach(x=>{const c=el('div','card');const ok=/已購|已訂|已買|完成/.test(x.status);
-    const h=el('h3','',x.item);c.append(h);const m=el('p','sub','');
-    [[(x.date||'')+(x.time?' '+x.time:''),''],[x.type,''],[x.status||'待填',ok?'':'w'],[x.pax?x.pax+' 人':'','']].forEach(([t,k])=>{if(t.trim())m.append(el('span','pill'+(k?' '+k:''),t))});c.append(m);
-    if(x.ref){const p=el('p','','預約編號：'+x.ref+' ');const cb=el('button','btn','複製');cb.style.cssText='padding:2px 10px;font-size:13px';cb.onclick=()=>cpy(x.ref,cb);p.append(cb);c.append(p)}
-    if(x.links.length){const w=el('div');w.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:4px 0';x.links.forEach(l=>w.append(A(l.url,'🔗 '+l.name)));c.append(w)}
-    if(x.note)c.append(el('p','mut',x.note));r.append(c)});
-  r.append(el('p','mut','提醒：試算表發布到網路後等於公開網址，請不要在票券／住宿欄位放護照號碼或信用卡號。'))}
+  r.append(el('p','mut','住宿資料在試算表「住宿」分頁維護。提醒：請不要放護照號碼或信用卡號。'))}
 function viewSos(r){subHead(r,'🆘 緊急資訊');
   const cats=[...new Set(sos.map(x=>x.cat))];
   cats.forEach(cat=>{const h=el('h3','',cat);h.style.margin='14px 0 6px';r.append(h);
@@ -1687,10 +1687,10 @@ function showGuide(force){
     row.append(sk,nx);c.append(row);ov.replaceChildren(c)};
   draw();document.body.append(ov)}
 function viewTools(r){
-  if(toolsSub==='tix')return viewTix(r);if(toolsSub==='sos')return viewSos(r);if(toolsSub==='apps')return viewApps(r);if(toolsSub==='rem')return viewRem(r);
-  const pre=el('div'),dur=el('div'),adv=el('details');adv.append(el('summary','','⚙️ 進階（一般用不到）'));
+  if(toolsSub==='tix')return viewTix(r);if(toolsSub==='stay')return viewStay(r);if(toolsSub==='sos')return viewSos(r);if(toolsSub==='apps')return viewApps(r);if(toolsSub==='rem')return viewRem(r);
+  const pre=el('div'),dur=el('div'),adv=el('details');adv.append(el('summary','','⚙️ 進階'));
   const D=(t,open,par)=>{const d=el('details');if(open)d.open=true;d.append(el('summary','',t));(par||pre).append(d);return d};
-  {const d0=D('📲 離線與安裝',0,pre);const sw=navigator.serviceWorker&&navigator.serviceWorker.controller,st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  {const d0=D('📲 離線與安裝',0,adv);const sw=navigator.serviceWorker&&navigator.serviceWorker.controller,st=navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches);
     d0.append(el('p','','離線快取：'+(sw?'✅ 已啟用，沒有網路也能開啟':'⏳ 尚未啟用（需用 https 網址開啟，且 sw.js 與網頁放在同一個資料夾；第一次載入後重開一次就會啟用）')));
     d0.append(el('p','','主畫面：'+(st?'✅ 目前以 App 模式開啟':'尚未加到主畫面')));
     d0.append(el('p','mut','iPhone：用 Safari 開啟 → 分享 → 加入主畫面。Android：Chrome 選單 → 安裝應用程式。'));
@@ -1713,8 +1713,15 @@ function viewTools(r){
   {const rb=el('button','btn','🗑️ 移除景點紀錄');rb.style.cssText='display:block;margin:8px 0;width:100%';rb.onclick=()=>openSub('rem');adv.append(rb);const gb=el('button','btn','❓ 使用說明（重看導覽）');gb.style.cssText='display:block;margin:8px 0;width:100%';gb.onclick=()=>showGuide(true);adv.append(gb)}
   const hd=(t,sub)=>{const w=el('div');const h=el('h2','',t);h.style.cssText='margin:18px 0 2px';w.append(h,el('p','sub',sub));return w};
   pre.prepend(hd('🧭 行前準備','出發前要做的事'));dur.append(hd('🧳 行程中','旅途中常用'));
-  {const w=el('div');w.style.cssText='display:flex;gap:10px;margin:8px 0 12px';[['🎫 票券與住宿','tix'],['🆘 緊急資訊','sos'],['📱 實用 APP','apps']].forEach(([t,k])=>{const b=el('button','btn'+(k==='tix'?' p':''),t);b.style.cssText='flex:1;padding:12px 6px;font-size:14px;font-weight:700';b.onclick=()=>openSub(k);w.append(b)});dur.append(w)}
-  if(todayIdx()>=0)r.append(dur,pre,adv);else r.append(pre,dur,adv)}
+  {const find=p=>[...pre.querySelectorAll(':scope > details')].find(x=>x.firstChild.textContent.startsWith(p));
+   const dBook=D('🏨 訂房（'+stays.filter(x=>x.name).length+'/'+stays.length+' 已訂）',0,pre);
+   if(!stays.length)dBook.append(el('p','mut','試算表「住宿」分頁沒讀到資料。'));
+   stays.forEach(x=>{const ok=!!x.name;const l=el('div','ck'+(ok?' d':''));l.style.cssText='display:block;padding:8px 0;border-top:1px solid var(--line)';const a=el('div','',(ok?'✅ ':'⬜ ')+x.city+(x.nights?'・'+x.nights+' 晚':''));a.style.fontWeight='700';l.append(a,el('div','mut',(ok?x.name+'・':'尚未訂・')+(fmtT(x.inT)||'?')+' → '+(fmtT(x.outT)||'?')));dBook.append(l)});
+   const mb=el('button','btn','看住宿詳細（地址、電話）→');mb.style.margin='8px 0';mb.onclick=()=>openSub('stay');dBook.append(mb);
+   ['🧩','✅','🎟️','🏨'].forEach(p=>{const x=find(p);if(x)pre.append(x)});pre.append(adv)}
+  const lrow=(t,k)=>{const b=el('button','',t);b.style.cssText='display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;font:inherit;font-weight:700;cursor:pointer';b.append(el('span','mut','›'));b.onclick=()=>openSub(k);return b};
+  dur.append(lrow('🏨 住宿','stay'),lrow('🎟️ 票券','tix'),lrow('🆘 緊急資訊','sos'),lrow('📱 實用 APP','apps'));
+  if(todayIdx()>=0)r.append(dur,pre);else r.append(pre,dur)}
 const TABS=[['today','📍','今天',viewToday],['trip','🗓️','行程',viewTrip],['spots','🍝','景點',viewSpots],['tools','🧰','工具',viewTools]];
 let cur=(location.hash||'#today').slice(1);if(!TABS.some(t=>t[0]===cur))cur='today';
 function hideTools(){if(matchMedia('(min-width:900px)').matches)return;const f=()=>{const t=document.querySelector('.spotbar');if(t&&cur==='spots'&&t.getBoundingClientRect().top+scrollY>0)scrollTo(0,t.getBoundingClientRect().top+scrollY)};f();setTimeout(f,120)}
